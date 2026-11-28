@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AX Studio — презентация</title>
+<meta name="description" content="Презентация AX Studio: сайты для мастеров, салонов, кафе и сервисов. Бесплатное демо, сайт за 3 рабочих дня.">
+<meta name="theme-color" content="#0c0610">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23170C1C'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23E8B85A' stroke-width='3.5'/%3E%3Ctext x='32' y='38.5' text-anchor='middle' font-family='Arial' font-size='17' font-weight='700' fill='%23E8B85A'%3EAX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, честный разговор мастера с мастером, без крика
+   IDEA: колода слайдов-суфлёр, где каждый слайд — блок VSL; экран как витрина сайта клиента
+   PICTURE: на каждом слайде один рабочий предмет — телефон с вопросами, сайт-демо, калькулятор, тарифы
+   COLOUR and TYPE: бренд AX Studio — ночной сливовый #0c0610, золото #E8B85A, WhatsApp-зелёный только для кнопок; Inter Tight
+   LAYOUT: один слайд на экран, горизонтальная прокрутка со щелчком, панель суфлёра снизу */
+:root{color-scheme:dark;
+  --ink:#0c0610;--ink2:#170C1C;--card:#1b1120;--card2:#140c18;
+  --gold:#E8B85A;--gold2:#F6E7C8;--wa:#25d366;
+  --t1:#fbf6fc;--t2:rgba(237,229,239,.74);--t3:rgba(237,229,239,.56);--line:rgba(255,255,255,.09);
+  --f:"Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--ink);color:var(--t1);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Колода */
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;position:relative;isolation:isolate;
+  padding:clamp(70px,9vh,96px) max(6vw,18px) clamp(96px,14vh,130px);display:flex;align-items:center}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 0%,#3a2244 0%,#1d1023 45%,var(--ink) 80%)}
+.slide.alt::before{background:radial-gradient(60% 60% at 100% 100%,#3a2244 0%,#1d1023 40%,var(--ink) 78%)}
+.in{width:min(1180px,100%);margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);margin-bottom:18px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance;
+  background:linear-gradient(180deg,#fff 30%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(36px,1rem + 4.6vw,78px)}
+h2{font-size:clamp(30px,1rem + 2.8vw,54px)}
+.lead{margin:20px 0 0;color:var(--t2);font-size:clamp(16px,.95rem + .35vw,20px);max-width:44ch;text-wrap:pretty}
+.big{font-size:clamp(44px,1rem + 6vw,110px)!important}
+
+/* Появление элементов */
+.a{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.slide.on .a{opacity:1;transform:none}
+.slide.on .a:nth-child(2){transition-delay:.08s}.slide.on .a:nth-child(3){transition-delay:.16s}
+.slide.on .a:nth-child(4){transition-delay:.24s}.slide.on .a:nth-child(5){transition-delay:.32s}.slide.on .a:nth-child(6){transition-delay:.4s}
+.d1{transition-delay:.2s!important}.d2{transition-delay:.35s!important}.d3{transition-delay:.5s!important}.d4{transition-delay:.65s!important}
+
+/* Карточки */
+.card{border-radius:20px;background:linear-gradient(180deg,var(--card),var(--card2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -34px rgba(0,0,0,.9);padding:22px}
+.card.hot{background:radial-gradient(120% 70% at 50% 100%,rgba(232,184,90,.34),rgba(140,94,16,.12) 45%,transparent 75%),linear-gradient(180deg,#2a1a31,#1a0f1f);box-shadow:inset 0 0 0 1px rgba(232,184,90,.45),0 30px 70px -30px rgba(232,184,90,.45)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(26px,4vh,44px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(26px,4vh,44px)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid3,.grid4{grid-template-columns:minmax(0,1fr)}}
+.card h3{margin:0;font-weight:500;font-size:18px;letter-spacing:-.01em}
+.card p{margin:8px 0 0;color:var(--t2);font-size:15px;line-height:1.5}
+.ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(232,184,90,.12);color:var(--gold);margin-bottom:18px}
+.ic svg{width:18px;height:18px}
+
+/* Телефон с вопросами */
+.phone{position:relative;width:min(330px,82vw);margin-inline:auto;aspect-ratio:9/17.5;border-radius:42px;padding:12px;background:#07040a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 2px #2a2230,0 50px 90px -40px rgba(217,161,58,.45)}
+.phone .scr{height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#140d18,#0d0910);display:flex;flex-direction:column}
+.phone .top{display:flex;align-items:center;gap:10px;padding:18px 16px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.phone .top i{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6b4a2a,#E8B85A)}
+.phone .top small{display:block;color:var(--t3);font-size:12px}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:14px}
+.bub{max-width:84%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.35;background:rgba(255,255,255,.08);border-bottom-left-radius:4px;align-self:flex-start}
+.bub small{display:block;font-size:11px;color:var(--t3);margin-top:3px}
+.bub.me{align-self:flex-end;background:#f4eef6;color:#1b1020;border-radius:16px 16px 4px 16px}
+.bub.me small{color:rgba(27,16,32,.55)}
+.bub.ok{background:rgba(37,211,102,.16);box-shadow:inset 0 0 0 1px rgba(37,211,102,.4)}
+.pop{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.slide.on .pop{opacity:1;transform:none}
+.slide.on .pop:nth-child(1){transition-delay:.3s}.slide.on .pop:nth-child(2){transition-delay:.9s}.slide.on .pop:nth-child(3){transition-delay:1.5s}.slide.on .pop:nth-child(4){transition-delay:2.1s}.slide.on .pop:nth-child(5){transition-delay:2.7s}
+.badge{position:absolute;top:-14px;right:-10px;display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:99px;background:#e0464a;color:#fff;font-weight:600;font-size:16px;box-shadow:0 10px 24px -8px rgba(224,70,74,.8)}
+
+/* Сайт-демо в окне браузера */
+.browser{border-radius:16px;overflow:hidden;background:#0d0910;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 80px -36px rgba(0,0,0,.95),0 0 80px -30px rgba(217,161,58,.4)}
+.bbar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:#140f18}
+.bbar s{width:8px;height:8px;border-radius:50%;background:#3d3542}
+.bbar span{margin:0 auto;padding:4px 16px;border-radius:99px;background:#211a26;font-size:12px;color:var(--t2)}
+.bbar b{color:var(--gold);font-weight:500}
+.page{position:relative;min-height:330px;padding:22px 24px 24px;background:
+  radial-gradient(60% 80% at 85% 30%,rgba(232,184,90,.22),transparent 70%),
+  linear-gradient(115deg,rgba(14,10,8,.96) 0%,rgba(30,20,16,.9) 50%,rgba(70,46,28,.85) 100%)}
+.page.cafe{background:radial-gradient(60% 80% at 80% 30%,rgba(246,231,200,.18),transparent 70%),linear-gradient(115deg,#120c0a 0%,#2a1c14 55%,#5a3d24 100%)}
+.snav{display:flex;align-items:center;gap:14px;font-size:12px;color:rgba(255,255,255,.7);flex-wrap:wrap}
+.snav b{font-size:16px;font-weight:500;color:#fff;margin-right:auto}
+.snav b small{font-weight:400;color:rgba(255,255,255,.5);font-size:11px;margin-left:6px}
+.snav em{font-style:normal;padding:5px 12px;border-radius:99px;background:#fff;color:#14161c;font-weight:500}
+.shero{max-width:58%;margin-top:30px}
+.shero small{color:#e8c58a;font-size:12px}
+.shero h4{margin:6px 0 0;font-weight:500;font-size:clamp(20px,2.2vw,30px);line-height:1.05;letter-spacing:-.03em}
+.shero p{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.72)}
+.sbtn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 14px;border-radius:99px;background:var(--wa);color:#062b14;font-size:13px;font-weight:500}
+.sbtn svg{width:14px;height:14px}
+.scard{position:absolute;right:18px;bottom:18px;width:min(210px,38%);padding:14px;border-radius:14px;background:rgba(18,16,15,.78);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.scard h5{margin:0 0 6px;font-weight:500;font-size:13px}
+.scard div{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.75);white-space:nowrap}
+.scard div b{color:#fff;font-weight:500}
+.slots{display:flex;gap:5px;margin-top:8px}
+.slots i{font-style:normal;font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.08)}
+.slots i.on{background:#e8c58a;color:#1b1208}
+.toast{position:absolute;right:16px;top:50px;display:flex;gap:10px;align-items:center;width:min(270px,62%);padding:10px 12px;border-radius:14px;background:rgba(245,248,246,.97);color:#0f1512;box-shadow:0 20px 40px -14px rgba(0,0,0,.7);opacity:0;transform:translateY(-20px);transition:opacity .5s,transform .7s var(--ease)}
+.slide.on .toast{opacity:1;transform:none;transition-delay:1.4s}
+.toast i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--wa);color:#fff}
+.toast i svg{width:18px;height:18px}
+.toast span{font-size:13px;font-weight:500;line-height:1.3}
+.toast small{display:block;color:#5b6660;font-size:11px;font-weight:500}
+@media(max-width:600px){.shero{max-width:100%}.scard{position:relative;right:auto;bottom:auto;width:100%;margin-top:16px}.toast{width:calc(100% - 32px)}}
+.cap{margin-top:10px;font-size:13px;color:var(--t3)}
+
+/* Сравнение каналов */
+.cmp .card{display:flex;flex-direction:column}
+.cmp .card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--t2)}
+.cmp .card li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.cmp .card li svg{width:15px;height:15px;margin-top:3px}
+.yes{color:var(--wa)}.no{color:#e0646a}
+
+/* Цитата */
+.quote{font-weight:400;font-size:clamp(28px,1rem + 3vw,60px);line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.quote b{font-weight:400;color:var(--gold2)}
+.quote .dim{color:rgba(251,246,252,.42)}
+
+/* До и после */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:clamp(24px,4vh,40px)}
+@media(max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}}
+.ba .card>small{display:block;font-size:13px;color:var(--t3);margin-bottom:12px}
+.ba .card .msgs{padding:0;justify-content:flex-start}
+.ba .foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--t2)}
+.ba .foot b{color:var(--t1);font-weight:500}
+
+/* Для кого */
+.nofit{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;padding:16px 20px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(224,100,106,.3);color:var(--t2);font-size:15px}
+.nofit b{color:#f0a0a4;font-weight:500}
+
+/* 4 шага */
+.steps{list-style:none;margin:clamp(26px,4vh,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{position:relative}
+.steps .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#170C1C;font-weight:600;margin-bottom:16px}
+.steps .when{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--gold);background:rgba(232,184,90,.1);padding:4px 10px;border-radius:99px}
+.steps .pay{display:block;margin-top:8px;font-size:13px;color:var(--t3)}
+
+/* Списки */
+.list{list-style:none;margin:clamp(22px,3.5vh,36px) 0 0;padding:0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;font-size:clamp(16px,.95rem + .3vw,19px);line-height:1.4}
+.list li i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(232,184,90,.12);color:var(--gold)}
+.list li i svg{width:16px;height:16px}
+.list.x li i{background:rgba(224,100,106,.12);color:#e0646a}
+.list li small{display:block;color:var(--t3);font-size:14px;margin-top:2px}
+
+/* Тарифы */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;align-items:stretch}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.plans .hot{order:-1}}
+.plan{display:flex;flex-direction:column}
+.plan h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan h3 small{font-size:11.5px;font-weight:500;color:#170C1C;background:var(--gold2);padding:4px 9px;border-radius:99px}
+.price{display:flex;align-items:baseline;gap:8px;margin:16px 0 10px;white-space:nowrap}
+.price em{font-style:normal;color:var(--t2);font-size:16px}
+.price b{font-weight:400;font-size:clamp(36px,1rem + 2.2vw,48px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.price s{color:var(--t3);font-size:14px}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--t2)}
+.plan li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px}
+.plan li svg{width:14px;height:14px;margin-top:4px;color:var(--gold)}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:22px;padding:4px 0;background:none;border:0;cursor:pointer;color:var(--t2);font-size:15px;text-align:left}
+.tog{flex:none;width:40px;height:24px;border-radius:99px;background:rgba(255,255,255,.16);position:relative;transition:background .3s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.switch[aria-checked="true"] .tog{background:var(--gold)}
+.switch[aria-checked="true"] .tog::after{transform:translateX(16px)}
+.switch em{font-style:normal;font-size:12.5px;font-weight:500;color:var(--gold);background:rgba(232,184,90,.12);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.pnote{margin-top:14px;font-size:14px;color:var(--t3)}
+
+/* Калькулятор */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:clamp(22px,3.5vh,36px)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.f+.f{margin-top:18px}
+.f label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;line-height:1.35}
+.f output{flex:none;font-weight:500;font-size:20px;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:2px 0 0;background:transparent;cursor:pointer;touch-action:pan-y}
+.rng::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--gold) 0 var(--v,50%),rgba(255,255,255,.12) var(--v,50%) 100%)}
+.rng::-moz-range-track{height:6px;border-radius:9px;background:rgba(255,255,255,.12)}
+.rng::-moz-range-progress{height:6px;border-radius:9px;background:var(--gold)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(232,184,90,.22)}
+.rng::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(232,184,90,.22)}
+.rng:focus-visible{outline:none}.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #170C1C,0 0 0 5px var(--gold)}
+.res p{margin:0;color:var(--t2);font-size:15px}
+.res .num{display:block;margin:6px 0 2px;font-size:clamp(56px,1rem + 5vw,96px);line-height:1;letter-spacing:-.05em;color:var(--t1);font-variant-numeric:tabular-nums}
+.res .money{margin-top:12px;font-size:17px;color:var(--t1)}
+.res .money b{color:var(--gold2);font-weight:500;white-space:nowrap}
+.res .pay{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.res .pay b{color:var(--t1);font-weight:500;white-space:nowrap}
+.note{margin-top:12px;font-size:13px;color:var(--t3)}
+
+/* Гарантии: поток оплаты */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(26px,4vh,44px);position:relative}
+.flow .st{position:relative;padding:0 14px;text-align:center}
+.flow .st b{display:block;font-weight:400;font-size:clamp(36px,1rem + 3vw,60px);letter-spacing:-.04em;line-height:1;color:var(--t1)}
+.flow .st span{display:block;margin-top:10px;color:var(--t2);font-size:15px}
+.flow .st:not(:last-child)::after{content:"";position:absolute;top:28px;right:-12px;width:24px;height:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr);gap:26px}.flow .st:not(:last-child)::after{top:auto;bottom:-15px;right:50%;width:2px;height:12px}}
+
+/* Финал */
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;background:#fff;color:#170C1C;font-weight:500;font-size:16px;box-shadow:0 12px 34px -10px rgba(217,161,58,.5);transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;color:#16a34a}
+.btn2{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-weight:500}
+.btn2 svg{width:18px;height:18px}
+.contacts{margin-top:18px;color:var(--t2);font-size:15px}
+.contacts b{color:var(--t1);font-weight:500;white-space:nowrap}
+.seats{display:flex;gap:8px;margin-top:8px}
+.seats i{width:44px;height:44px;border-radius:12px;background:rgba(232,184,90,.16);box-shadow:inset 0 0 0 1px rgba(232,184,90,.5);display:grid;place-items:center;color:var(--gold);font-style:normal;font-weight:600}
+
+/* Логотип */
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:16px}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.8px solid var(--gold);color:var(--gold);font:600 11px/1 var(--f);font-style:normal}
+.plan-video{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.plan-video li{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--t2)}
+.plan-video li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.word{position:absolute;right:-2vw;bottom:-4vh;z-index:-1;font-weight:500;font-size:clamp(90px,22vw,340px);line-height:.8;letter-spacing:-.06em;white-space:nowrap;background:linear-gradient(180deg,rgba(246,215,150,.16),rgba(246,215,150,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none}
+
+/* Интерфейс колоды */
+.ui{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px max(4vw,12px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(12,6,16,0),rgba(12,6,16,.85) 40%)}
+.prog{position:fixed;left:0;top:0;height:3px;z-index:21;background:var(--gold);box-shadow:0 0 14px var(--gold);width:0;transition:width .5s var(--ease)}
+.nb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:pointer;transition:background .25s}
+.nb:hover{background:rgba(255,255,255,.15)}
+.nb:disabled{opacity:.35;cursor:default}
+.nb svg{width:16px;height:16px}
+.cnt{font-size:14px;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnt b{color:var(--t1);font-weight:500}
+.bt{margin-left:auto;font-size:13px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbtn2{height:44px;padding:0 16px;border-radius:99px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;font-size:14px;white-space:nowrap}
+.sbtn2[aria-pressed="true"]{background:var(--gold);color:#170C1C}
+@media(max-width:600px){.bt{display:none}.sbtn2{margin-left:auto}}
+.hdr{position:fixed;top:14px;left:max(4vw,12px);right:max(4vw,12px);z-index:20;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.hdr>*{pointer-events:auto}
+.hdr .tm{font-size:13px;color:var(--t3)}
+
+/* Суфлёр */
+.prompter{position:fixed;left:50%;bottom:78px;z-index:19;width:min(860px,calc(100% - 24px));transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s;
+  padding:18px 22px;border-radius:20px;background:rgba(20,12,24,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(232,184,90,.3),0 30px 60px -20px rgba(0,0,0,.8);max-height:42vh;overflow-y:auto}
+.prompter.open{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .4s var(--ease),visibility 0s}
+.prompter small{display:block;color:var(--gold);font-size:12.5px;margin-bottom:6px}
+.prompter p{margin:0;font-size:clamp(16px,.95rem + .3vw,19px);line-height:1.55;color:var(--t1)}
+.prompter p+p{margin-top:8px}
+.help{color:var(--t3);font-size:12.5px;margin-top:10px}
+
+@media(prefers-reduced-motion:reduce){.a,.pop,.toast{transition:none!important;opacity:1!important;transform:none!important}.deck{scroll-behavior:auto}.prog{transition:none}}
+@media(max-height:640px){.slide{align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <span class="logo"><i>AX</i>AX Studio</span>
+  <span class="tm" id="tm">~13 минут</span>
+</header>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<main class="deck" id="deck" tabindex="0" aria-label="Слайды презентации">
+
+<!-- 1 -->
+<section class="slide" data-t="Открытие" data-m="1 мин" aria-label="Слайд 1">
+  <div class="in">
+    <div class="a tag"><i></i>Сайты для малого бизнеса</div>
+    <h1 class="a">Клиенты видят ваши цены и&nbsp;записываются сами</h1>
+    <p class="a lead">Сайт для мастеров, салонов, кафе и&nbsp;сервисов. Бесплатное демо на&nbsp;следующий рабочий день, готовый сайт за&nbsp;3&nbsp;рабочих дня.</p>
+    <ul class="a plan-video">
+      <li>Что это за сайт и что в нём есть</li>
+      <li>Кому подходит, а кому нет</li>
+      <li>Сколько стоит</li>
+      <li>Как получить бесплатное демо</li>
+    </ul>
+  </div>
+  <div class="word" aria-hidden="true">AX Studio</div>
+</section>
+
+<!-- 2 -->
+<section class="slide alt" data-t="Проблема" data-m="1,5 мин" aria-label="Слайд 2">
+  <div class="in two">
+    <div>
+      <div class="a tag"><i></i>Знакомо?</div>
+      <h2 class="a">Пока вы работаете, клиент ждёт ответа</h2>
+      <p class="a lead">И уходит к тому, кто ответил первым. Он не напишет «извините, я ушёл». Он просто пропадёт.</p>
+    </div>
+    <div class="a d1" style="position:relative">
+      <div class="phone"><div class="scr">
+        <div class="top"><i></i><div>Директ<small>3 новых сообщения</small></div></div>
+        <div class="msgs">
+          <div class="bub pop">Здравствуйте, сколько стоит?<small>12:04</small></div>
+          <div class="bub pop">А где вы находитесь?<small>12:06</small></div>
+          <div class="bub pop">Можно на субботу?<small>12:11</small></div>
+          <div class="bub me pop">Здравствуйте! Да, есть окно в 16:30<small>19:40</small></div>
+          <div class="bub pop" style="opacity:.55">…уже записался в другом месте<small>19:52</small></div>
+        </div>
+      </div><span class="badge">3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-t="Поворотный момент" data-m="1 мин" aria-label="Слайд 3">
+  <div class="in">
+    <div class="a tag"><i></i>Что я понял</div>
+    <h2 class="a">Мастеру не нужен сайт на&nbsp;10&nbsp;страниц</h2>
+    <p class="a lead">Нужна одна страница, на которой ответы на три вопроса. Если человек видит их сразу, он пишет уже не «сколько стоит», а «запишите меня на&nbsp;субботу».</p>
+    <div class="grid3">
+      <div class="card a d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M16.5 7.5c-.8-1.3-2.5-2-4.5-2-2.6 0-4.5 1.4-4.5 3.3 0 4.7 9 2.3 9 7 0 1.9-2 3.2-4.5 3.2-2.2 0-4-.8-4.8-2.3"/></svg></div><h3>«Сколько стоит?»</h3><p>Цены и фото работ видны сразу.</p></div>
+      <div class="card a d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div><h3>«Где вы?»</h3><p>Адрес, карта и часы работы в одном месте.</p></div>
+      <div class="card a d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><h3>«Можно записаться?»</h3><p>Клиент выбирает услугу и время сам.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide alt" data-t="Демонстрация" data-m="2,5 мин" aria-label="Слайд 4">
+  <div class="in two">
+    <div>
+      <div class="a tag"><i></i>Как это выглядит</div>
+      <h2 class="a">Клиент нажал «Записаться». Вам пришла готовая запись</h2>
+      <p class="a lead">Не «сколько стоит» и не «а где вы», а услуга, день и время. Демо с вашим названием, фото и ценами я пришлю на следующий рабочий день.</p>
+    </div>
+    <div class="a d1">
+      <div class="browser">
+        <div class="bbar"><s></s><s></s><s></s><span>🔒 <b>sever-barber</b>.cz</span></div>
+        <div class="page">
+          <div class="snav"><b>Север<small>барбершоп</small></b><span>Цены</span><span>Фото</span><em>Записаться</em></div>
+          <div class="shero">
+            <small>Прага · Винограды</small>
+            <h4>Стрижка и борода без очереди</h4>
+            <p>Свободное время видно сразу.</p>
+            <span class="sbtn"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Записаться</span>
+          </div>
+          <div class="scard">
+            <h5>Цены</h5>
+            <div><span>Стрижка</span><b>от 25 €</b></div>
+            <div><span>Борода</span><b>от 15 €</b></div>
+            <div><span>Комплекс</span><b>от 35 €</b></div>
+            <span class="slots"><i>14:00</i><i class="on">16:30</i><i>18:00</i></span>
+          </div>
+          <div class="toast"><i><svg viewBox="0 0 24 24"><use href="#wa"/></svg></i><span><small>WhatsApp · сейчас</small>Новая запись: стрижка, суббота, 16:30</span></div>
+        </div>
+      </div>
+      <p class="cap">Пример сайта. Фото и тексты сгенерированы ИИ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-t="Рынок" data-m="1 мин" aria-label="Слайд 5">
+  <div class="in">
+    <div class="a tag"><i></i>Где вас ищут сейчас</div>
+    <h2 class="a">Новый клиент выбирает за&nbsp;минуту в&nbsp;телефоне</h2>
+    <p class="a lead">Открывает два-три профиля и идёт туда, где сразу понятно, сколько стоит и как записаться.</p>
+    <div class="grid3 cmp">
+      <div class="card a d1"><h3>Taplink в шапке</h3>
+        <ul><li><svg class="yes"><use href="#ok"/></svg>Бесплатно и быстро</li><li><svg class="no"><use href="#x"/></svg>Поисковики не считают его сайтом: в Google по нему вас не найдут</li></ul></div>
+      <div class="card a d2"><h3>Площадка записи</h3>
+        <ul><li><svg class="yes"><use href="#ok"/></svg>Удобная запись</li><li><svg class="no"><use href="#x"/></svg>Рядом стоят ваши конкуренты</li><li><svg class="no"><use href="#x"/></svg>Booksy Boost берёт 45% с первого визита нового клиента</li></ul></div>
+      <div class="card hot a d3"><h3>Своя страница</h3>
+        <ul><li><svg class="yes"><use href="#ok"/></svg>Клиент видит только вас</li><li><svg class="yes"><use href="#ok"/></svg>Цены, адрес и запись сразу</li><li><svg class="yes"><use href="#ok"/></svg>Работает вместе с Instagram и картами</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide alt" data-t="Честно" data-m="1 мин" aria-label="Слайд 6">
+  <div class="in">
+    <div class="a tag"><i></i>Скажу честно</div>
+    <p class="a quote"><span class="dim">Сайт сам по себе клиентов не&nbsp;приведёт.</span> <b>Он нужен, чтобы не терять тех, кто уже нашёл вас и&nbsp;спросил цену.</b></p>
+    <ul class="list a d2" style="max-width:720px">
+      <li><i><svg><use href="#ok"/></svg></i><span>Одна страница под ваш бизнес<small>Не большой сайт с блогом и личным кабинетом</small></span></li>
+      <li><i><svg><use href="#ok"/></svg></i><span>С ИИ — быстро, но без шаблонов<small>Ваши цены, фото, тексты и цвета</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-t="До и после" data-m="1 мин" aria-label="Слайд 7">
+  <div class="in">
+    <div class="a tag"><i></i>До и после</div>
+    <h2 class="a">Вечер без одинаковых вопросов</h2>
+    <div class="ba">
+      <div class="card a d1"><small>Без сайта</small>
+        <div class="msgs">
+          <div class="bub">Сколько стоит?</div><div class="bub">Где вы?</div><div class="bub">Есть окно в субботу?</div><div class="bub">А борода сколько?</div><div class="bub">До скольки работаете?</div>
+        </div>
+        <div class="foot">1–2 часа в день на ответы. Это <b>30–60 часов в месяц</b>.</div></div>
+      <div class="card hot a d2"><small>С сайтом</small>
+        <div class="msgs">
+          <div class="bub ok">Новая запись: стрижка, суббота, 16:30<small>с сайта · WhatsApp</small></div>
+          <div class="bub ok">Новая запись: комплекс, вторник, 14:00<small>с сайта · WhatsApp</small></div>
+        </div>
+        <div class="foot">Ссылка в Instagram, Google Картах и WhatsApp. От вас <b>15–20 минут</b>: ссылка, фото и цены.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide alt" data-t="Для кого" data-m="1 мин" aria-label="Слайд 8">
+  <div class="in">
+    <div class="a tag"><i></i>Кому подходит</div>
+    <h2 class="a">Тем, к кому приходят на&nbsp;время, за&nbsp;едой или за&nbsp;услугой</h2>
+    <div class="grid3">
+      <div class="card hot a d1"><h3>Мастера и салоны</h3><p>Барберы, маникюр, массаж, тату, косметологи. Работаете руками весь день, переписка съедает вечер.</p><p style="color:var(--gold)">Пакет «Запись»</p></div>
+      <div class="card a d2"><h3>Кафе, пекарни, флористы</h3><p>Меню и цены меняются, гости спрашивают часы и бронь.</p><p style="color:var(--gold)">Меню и бронь на одной странице</p></div>
+      <div class="card a d3"><h3>Сервисы и специалисты</h3><p>Ремонт, автосервис, бухгалтер, репетитор, фотограф. Нужно выглядеть надёжно и помочь выбрать услугу.</p></div>
+    </div>
+    <div class="nofit a d4"><b>Не подойдёт:</b><span>интернет-магазин</span><span>сайт на 20 страниц</span><span>ожидание, что сайт сам приведёт поток клиентов</span></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-t="Как проходит" data-m="1 мин" aria-label="Слайд 9">
+  <div class="in">
+    <div class="a tag"><i></i>Без созвонов, только в переписке</div>
+    <h2 class="a">От сообщения до&nbsp;готового сайта — 4&nbsp;шага</h2>
+    <ol class="steps">
+      <li class="card a d1"><span class="n">1</span><h3>Вы пишете в WhatsApp</h3><p>Ссылка на Instagram или пара слов о бизнесе. Можно голосовым.</p><span class="when">сегодня</span><span class="pay">0 €</span></li>
+      <li class="card a d2"><span class="n">2</span><h3>Бесплатное демо</h3><p>Ваш будущий сайт с вашим названием, фото и ценами.</p><span class="when">следующий рабочий день</span><span class="pay">0 €</span></li>
+      <li class="card a d3"><span class="n">3</span><h3>Половина и работа</h3><p>Присылаете фото и цены. Нет фото — подберу или сделаю.</p><span class="when">3 рабочих дня</span><span class="pay">первая половина</span></li>
+      <li class="card hot a d4"><span class="n">4</span><h3>Запуск</h3><p>Ссылка в Instagram, Google Картах и WhatsApp.</p><span class="when">день запуска</span><span class="pay">вторая половина</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide alt" data-t="Результат" data-m="0,5 мин" aria-label="Слайд 10">
+  <div class="in two">
+    <div>
+      <div class="a tag"><i></i>Что вы получите</div>
+      <h2 class="a">За 3 рабочих дня — своя страница</h2>
+    </div>
+    <ul class="list a d1">
+      <li><i><svg><use href="#ok"/></svg></i><span>Цены, фото, адрес и часы видны сразу</span></li>
+      <li><i><svg><use href="#ok"/></svg></i><span>Запись или бронь в пару нажатий</span></li>
+      <li><i><svg><use href="#ok"/></svg></i><span>Готовые сообщения вместо «сколько стоит?»</span></li>
+      <li><i><svg><use href="#ok"/></svg></i><span>Свободнее вечер<small>Меньше одинаковых ответов</small></span></li>
+      <li><i><svg><use href="#ok"/></svg></i><span>Место, где клиент видит только вас</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-t="Чего не будет" data-m="0,5 мин" aria-label="Слайд 11">
+  <div class="in two">
+    <div>
+      <div class="a tag"><i></i>Чего не будет</div>
+      <h2 class="a">Без ТЗ, созвонов и&nbsp;сюрпризов в&nbsp;цене</h2>
+    </div>
+    <ul class="list x a d1">
+      <li><i><svg><use href="#x"/></svg></i><span>Толстого ТЗ и созвонов по часу</span></li>
+      <li><i><svg><use href="#x"/></svg></i><span>Месяца ожидания</span></li>
+      <li><i><svg><use href="#x"/></svg></i><span>«А это за отдельную плату» после демо<small>Цена после демо не меняется. Сверх пакета, например второй язык, — цена до начала работы</small></span></li>
+      <li><i><svg><use href="#x"/></svg></i><span>Привязки ко мне<small>Адрес сайта оформлен на вас, все пароли у вас</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide alt" data-t="Пакеты" data-m="1 мин" aria-label="Слайд 12">
+  <div class="in">
+    <div class="a tag"><i></i>Три пакета</div>
+    <h2 class="a">Точную цену называю после демо</h2>
+    <button class="switch a" id="disc" role="switch" aria-checked="false" type="button"><span class="tog"></span><span>Разрешаю показать мой сайт как пример <em>−30% первым трём</em></span></button>
+    <div class="plans">
+      <div class="card plan a d1"><h3>Старт</h3><p>Чтобы клиенты видели цены и писали вам.</p>
+        <div class="price"><em>от</em><b data-p="390">390 €</b><s hidden>390 €</s></div>
+        <ul><li><svg><use href="#ok"/></svg>Одна страница под ваш бизнес</li><li><svg><use href="#ok"/></svg>Услуги, цены и фото</li><li><svg><use href="#ok"/></svg>Адрес и карта</li><li><svg><use href="#ok"/></svg>Кнопки WhatsApp и Telegram</li></ul></div>
+      <div class="card plan hot a d2"><h3>Запись <small>Рекомендую</small></h3><p>Если клиенты приходят к вам на время.</p>
+        <div class="price"><em>от</em><b data-p="590">590 €</b><s hidden>590 €</s></div>
+        <ul><li><svg><use href="#ok"/></svg>Всё из «Старта»</li><li><svg><use href="#ok"/></svg>Запись или заказ в пару нажатий</li><li><svg><use href="#ok"/></svg>Клиент выбирает услугу и время</li><li><svg><use href="#ok"/></svg>Готовое сообщение в WhatsApp</li></ul></div>
+      <div class="card plan a d3"><h3>Под ключ+</h3><p>Когда клиенту нужно помочь выбрать услугу.</p>
+        <div class="price"><em>от</em><b data-p="890">890 €</b><s hidden>890 €</s></div>
+        <ul><li><svg><use href="#ok"/></svg>Всё из «Записи»</li><li><svg><use href="#ok"/></svg>Короткие вопросы: клиент видит, какая услуга ему подходит</li></ul></div>
+    </div>
+    <p class="pnote a d4">Во всех пакетах: 14 дней правок и месяц обновлений цен и фото бесплатно. Адрес сайта около 10–15 € в год, размещение бесплатное.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-t="Окупаемость" data-m="0,5 мин" aria-label="Слайд 13">
+  <div class="in">
+    <div class="a tag"><i></i>Посчитайте сами</div>
+    <h2 class="a">Сколько клиентов вы теряете без&nbsp;сайта</h2>
+    <div class="calc">
+      <div class="card a d1">
+        <div class="f"><label for="cAsk">Сколько человек в день спрашивают цену или запись<output id="oAsk">5</output></label><input class="rng" id="cAsk" type="range" min="1" max="30" step="1" value="5"></div>
+        <div class="f"><label for="cLost">Сколько из 10 спросивших пропадают<output id="oLost">3 из 10</output></label><input class="rng" id="cLost" type="range" min="1" max="8" step="1" value="3"></div>
+        <div class="f"><label for="cCheck">Средний чек<output id="oCheck">35 €</output></label><input class="rng" id="cCheck" type="range" min="10" max="200" step="5" value="35"></div>
+        <div class="f"><label for="cDays">Рабочих дней в месяц<output id="oDays">24</output></label><input class="rng" id="cDays" type="range" min="8" max="31" step="1" value="24"></div>
+      </div>
+      <div class="card hot res a d2" aria-live="polite">
+        <p>В месяц пропадает примерно<span class="num" id="rLost">36</span><span id="rWho">человек</span>, которые уже спрашивали о&nbsp;вас</p>
+        <p class="money">Это около <b id="rMoney">1 260 €</b> недополученной выручки в месяц.</p>
+        <p class="pay" id="rPay">Сайт с записью от 590 € окупится, если вернёт <b>17 клиентов</b>.</p>
+      </div>
+    </div>
+    <p class="note">Это ваш собственный расчёт, а не обещание: сайт не вернёт всех.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide alt" data-t="Гарантии" data-m="1 мин" aria-label="Слайд 14">
+  <div class="in">
+    <div class="a tag"><i></i>Риск на мне</div>
+    <h2 class="a">Платите, только когда видите результат</h2>
+    <div class="flow">
+      <div class="st a d1"><b>0 €</b><span>до демо. Не понравилось — просто не отвечайте</span></div>
+      <div class="st a d2"><b>½</b><span>после демо, когда видите свой сайт</span></div>
+      <div class="st a d3"><b>½</b><span>после запуска, когда сайт уже работает</span></div>
+    </div>
+    <div class="grid3">
+      <div class="card a d2"><div class="ic"><svg><use href="#back"/></svg></div><h3>Возврат первой половины</h3><p>Если до запуска сайт вам так и не подошёл.</p></div>
+      <div class="card a d3"><div class="ic"><svg><use href="#edit"/></svg></div><h3>14 дней правок</h3><p>Тексты, цены, фото, цвета — сколько угодно раз в рамках пакета.</p></div>
+      <div class="card a d4"><div class="ic"><svg><use href="#key"/></svg></div><h3>Сайт ваш</h3><p>Адрес оформлен на вас, все пароли передаю.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-t="Призыв" data-m="1 мин" aria-label="Слайд 15">
+  <div class="in two">
+    <div>
+      <div class="a tag"><i></i>Что сделать сейчас</div>
+      <h1 class="a">Напишите «Хочу демо»</h1>
+      <p class="a lead">И пришлите ссылку на ваш Instagram. В следующий рабочий день вы увидите свой будущий сайт.</p>
+      <div class="ctas a d2">
+        <a class="btn" href="https://wa.me/420773646863?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE.%20%D0%9C%D0%BE%D0%B9%20Instagram%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Хочу демо в WhatsApp</a>
+        <a class="btn2" href="https://t.me/SpartanAleks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#tg"/></svg>Telegram</a>
+      </div>
+      <p class="contacts a d3">WhatsApp <b>+420 773 646 863</b> · Telegram <b>@SpartanAleks</b></p>
+    </div>
+    <div class="card hot a d2">
+      <h3>Ищу первых трёх клиентов</h3>
+      <p>Скидка 30% в обмен на разрешение показать ваш сайт как пример. Не за отзыв, а за право показать работу.</p>
+      <div class="seats" aria-label="Три места"><i>1</i><i>2</i><i>3</i></div>
+      <p style="margin-top:14px">Мест три. Честно скажу, сколько осталось.</p>
+    </div>
+  </div>
+  <div class="word" aria-hidden="true">AX Studio</div>
+</section>
+
+</main>
+
+<aside class="prompter" id="prompter" aria-live="polite">
+  <small id="pTitle">Суфлёр</small>
+  <div id="pText"></div>
+  <div class="help">← → или пробел — листать · S — суфлёр · F — полный экран</div>
+</aside>
+
+<nav class="ui" aria-label="Управление">
+  <button class="nb" id="prev" type="button" aria-label="Назад"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="nb" id="next" type="button" aria-label="Вперёд"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+  <span class="cnt"><b id="cur">1</b> / <span id="tot">15</span></span>
+  <span class="bt" id="bt">Блок 1 · Открытие</span>
+  <button class="sbtn2" id="sBtn" type="button" aria-pressed="false" aria-controls="prompter">Суфлёр</button>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 4.1 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5ZM8.9 14l9.3-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4L8.9 14Z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v4h4"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 18.5 9.5M4 20l1-4.5L15.5 5a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20Z"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4.5"/><path d="m11.2 10.8 8.3-8.3M16.5 5.5l2.5 2.5M14 8l2 2"/></symbol>
+</svg>
+
+<script>
+{
+const NOTES = [
+ ["Всем привет, меня зовут Александр, это AX Studio. В этом видео расскажу, как я делаю сайты для малого бизнеса: для мастеров, салонов, кафе и сервисов, на которых клиенты сами видят цены и сами записываются.","Расскажу, что в сайте есть, кому подходит, а кому нет, сколько стоит и как получить бесплатное демо. И начну с одной ситуации, которую вы видите каждый день."],
+ ["Вы работаете: клиент в кресле, заказ на кухне. А в директ приходит: «Сколько стоит?», «Где вы?», «Можно на субботу?». Вы отвечаете вечером, а человек уже записался к тому, кто ответил первым.","Я долго думал, что сайт — для больших компаний. Десять лет работал поваром и видел изнутри, как гость уходит туда, где всё понятно сразу. Если узнали себя — досмотрите до конца."],
+ ["В какой-то момент я понял простую вещь: мастеру не нужен сайт на десять страниц. Нужна одна страница с ответами на три вопроса: сколько стоит, где вы, можно ли записаться.","Если человек видит это сразу, он пишет уже «запишите меня на субботу на 16:30». Так я и начал делать такие сайты."],
+ ["Вот сайт барбершопа: сверху «Стрижка и борода без очереди», справа цены, свободное время. Человек нажимает «Записаться», выбирает услугу и время — и мастеру приходит готовое сообщение в WhatsApp.","Вы присылаете ссылку на Instagram или голосовое — на следующий рабочий день я присылаю демо с вашим названием, фото и ценами. На моём сайте есть калькулятор — ссылка под видео."],
+ ["Клиент выбирает за минуту в телефоне. Многие ставят Taplink: удобно, но поисковики не считают его сайтом. На площадках записи рядом стоят конкуренты, а Booksy Boost берёт 45% с первого визита нового клиента.","Своя страница — место, где клиент видит только вас. Каждый месяц без неё — люди, которые спросили и ушли."],
+ ["Скажу честно: сайт сам по себе клиентов не приведёт. Я не буду обещать «плюс сто записей». Он нужен, чтобы не терять тех, кто уже нашёл вас и спросил цену.","Я делаю одну страницу, но под ваш бизнес. С ИИ — быстро, но без шаблонов: ваши цены, фото, тексты и цвета."],
+ ["Без сайта вечером вы отвечаете на одни и те же вопросы. Час-два в день — это 30–60 часов в месяц.","С сайтом ссылка стоит в Instagram, Google Картах и WhatsApp, а вам приходит готовая запись. От вас 15–20 минут: ссылка, фото и цены. Хотите так же — напишите «Хочу демо»."],
+ ["Подходит мастерам и салонам с записью — для вас пакет «Запись». Кафе, пекарням, флористам — меню и бронь на одной странице. Сервисам и специалистам — чтобы выглядеть надёжно и помочь выбрать услугу.","Не подойдёт, если нужен интернет-магазин или сайт на двадцать страниц, или если ждёте, что сайт сам приведёт поток клиентов."],
+ ["Всё в четыре шага, без созвонов. Первый: пишете в WhatsApp. Второй: на следующий рабочий день бесплатное демо. Третий: если нравится, платите половину и присылаете фото и цены — через 3 рабочих дня сайт готов.","Четвёртый: запуск, ставим ссылку в Instagram, Карты и WhatsApp, и только тогда вторая половина. Обычно я отвечаю в течение часа."],
+ ["За 3 рабочих дня у вас своя страница: цены, фото, адрес, часы, запись. Вместо «сколько стоит» — готовые сообщения. Вечер свободнее. И место, где клиент видит только вас."],
+ ["Не будет толстого ТЗ, созвонов по часу и месяца ожидания. Цену называю после демо, и она больше не меняется. Если нужно что-то сверх пакета — скажу цену до начала работы.","И никакой привязки ко мне: адрес сайта на вас, все пароли передаю."],
+ ["Три пакета. «Старт» от 390 € — цены, фото, адрес, кнопки. «Запись» от 590 € — рекомендую, если клиенты приходят на время: выбор услуги и времени, готовое сообщение в WhatsApp. «Под ключ+» от 890 € — с короткими вопросами для подбора услуги.","Во всех пакетах 14 дней правок и месяц обновлений бесплатно. Адрес сайта около 10–15 € в год."],
+ ["Посчитайте на калькуляторе. Сайт с записью за 590 € при среднем чеке 35 € окупается, если вернёт 17 клиентов. При пяти вопросах в день и трёх пропавших из десяти это примерно две недели.","Это не трата на красивую картинку, а способ перестать терять тех, кто уже хотел к вам прийти."],
+ ["Я понимаю, что вы меня не знаете. Поэтому вы платите, только когда видите результат. 0 € до демо — не понравилось, просто не отвечайте. Половина после демо, половина после запуска.","Не подошло до запуска — верну первую половину. И 14 дней правок. Мне проще показать, чем уговаривать."],
+ ["Я делаю это, потому что видел изнутри, как маленький бизнес теряет людей из-за мелочей. Сейчас ищу первых трёх клиентов: скидка 30% за разрешение показать ваш сайт как пример.","Откройте WhatsApp, напишите «Хочу демо» и пришлите ссылку на Instagram. Номер и кнопка под видео. Это был Александр, AX Studio."]
+];
+
+const deck = document.getElementById("deck");
+const slides = [...deck.querySelectorAll(".slide")];
+const N = slides.length;
+const $ = id => document.getElementById(id);
+let cur = 0;
+$("tot").textContent = N;
+
+function go(i, smooth = true) {
+  i = Math.max(0, Math.min(N - 1, i));
+  slides[i].scrollIntoView({ behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto", inline: "start", block: "nearest" });
+}
+function setCur(i) {
+  cur = i;
+  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  $("cur").textContent = i + 1;
+  $("bt").textContent = "Блок " + (i + 1) + " · " + slides[i].dataset.t;
+  $("tm").textContent = slides[i].dataset.m;
+  $("prog").style.width = ((i + 1) / N * 100) + "%";
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === N - 1;
+  $("pTitle").textContent = "Блок " + (i + 1) + " · " + slides[i].dataset.t + " · " + slides[i].dataset.m;
+  const pt = $("pText"); pt.textContent = "";
+  NOTES[i].forEach(t => { const p = document.createElement("p"); p.textContent = t; pt.appendChild(p); });
+  const h = "#s" + (i + 1);
+  if (location.hash !== h) { try { history.replaceState(null, "", h); } catch (e) {} }
+}
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) setCur(slides.indexOf(e.target)); });
+}, { root: deck, threshold: [.6] });
+slides.forEach(s => io.observe(s));
+
+$("prev").addEventListener("click", () => go(cur - 1));
+$("next").addEventListener("click", () => go(cur + 1));
+
+const pr = $("prompter"), sb = $("sBtn");
+function toggleP(v) { const o = v ?? !pr.classList.contains("open"); pr.classList.toggle("open", o); sb.setAttribute("aria-pressed", String(o)); }
+sb.addEventListener("click", () => toggleP());
+
+addEventListener("keydown", e => {
+  if (e.target.matches("input,textarea")) { if (e.key !== "Escape") return; }
+  const k = e.key;
+  if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.target.closest("button"))) { e.preventDefault(); go(cur + 1); }
+  else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+  else if (k === "Home") { e.preventDefault(); go(0); }
+  else if (k === "End") { e.preventDefault(); go(N - 1); }
+  else if (k === "s" || k === "S" || k === "ы" || k === "Ы") toggleP();
+  else if (k === "Escape") toggleP(false);
+  else if (k === "f" || k === "F" || k === "а" || k === "А") {
+    try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (err) {}
+  }
+});
+
+function fromHash() {
+  const m = /^#s(\d+)$/.exec(location.hash);
+  const i = m ? Math.max(0, Math.min(N - 1, +m[1] - 1)) : 0;
+  go(i, false); setCur(i);
+}
+addEventListener("hashchange", () => { const m = /^#s(\d+)$/.exec(location.hash); if (m && +m[1] - 1 !== cur) go(+m[1] - 1); });
+addEventListener("resize", () => go(cur, false));
+requestAnimationFrame(fromHash);
+
+/* Тарифы: −30% */
+const sw = $("disc"), prices = [...document.querySelectorAll(".price b")];
+sw.addEventListener("click", () => {
+  const on = sw.getAttribute("aria-checked") !== "true";
+  sw.setAttribute("aria-checked", String(on));
+  prices.forEach(b => {
+    const base = +b.dataset.p;
+    b.textContent = (on ? Math.round(base * .7) : base) + " €";
+    b.parentElement.querySelector("s").hidden = !on;
+  });
+});
+
+/* Калькулятор */
+const ask = $("cAsk"), lost = $("cLost"), chk = $("cCheck"), days = $("cDays");
+const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/ /g, " ");
+const pl = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+function calc() {
+  [ask, lost, chk, days].forEach(r => r.style.setProperty("--v", ((r.value - r.min) / (r.max - r.min) * 100).toFixed(1) + "%"));
+  const a = +ask.value, l = +lost.value, c = +chk.value, d = +days.value;
+  $("oAsk").textContent = a; $("oLost").textContent = l + " из 10"; $("oCheck").textContent = c + " €"; $("oDays").textContent = d;
+  const perDay = a * l / 10, month = Math.round(perDay * d), money = month * c;
+  const need = Math.ceil(590 / c), dayN = Math.max(1, Math.ceil(need / Math.max(perDay, .1)));
+  $("rLost").textContent = fmt(month);
+  $("rWho").textContent = pl(month, "человек", "человека", "человек");
+  $("rMoney").textContent = fmt(money) + " €";
+  const r = $("rPay"); r.textContent = "";
+  const add = (t, bold) => { const n = bold ? document.createElement("b") : document.createTextNode(t); if (bold) n.textContent = t; r.appendChild(n); };
+  add("Сайт с записью от 590 € окупится, если вернёт ");
+  add(need + " " + pl(need, "клиента", "клиентов", "клиентов"), true);
+  if (month >= need) { add(". Столько у вас пропадает примерно за "); add(dayN + " " + pl(dayN, "рабочий день", "рабочих дня", "рабочих дней"), true); add("."); }
+  else { const mo = Math.ceil(need / Math.max(month, 1)); add(". При ваших цифрах это примерно "); add(mo + " " + pl(mo, "месяц", "месяца", "месяцев"), true); add("."); }
+}
+[ask, lost, chk, days].forEach(x => x.addEventListener("input", calc));
+calc();
+}
+</script>
+</body>
+</html>
