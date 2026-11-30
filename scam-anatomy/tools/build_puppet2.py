@@ -95,7 +95,7 @@ print("timeline", round(TOTAL, 1), "s", len(lines), "lines")
 if DRY:
     for l in lines: print(f'{l["start"]:7.2f} {l["sc"]:8s} {l["text"][:70]}')
     raise SystemExit
-voice = np.zeros(N, np.float32); spk = {"dave": np.zeros(N, np.float32), "penny": np.zeros(N, np.float32)}
+voice = np.zeros(N, np.float32); spk = {w: np.zeros(N, np.float32) for w in sorted({c[2] for c in clips}) if w != "n"}
 for t0, a, who in clips:
     s = int(t0 * SR); voice[s:s + len(a)] += a
     if who in spk: spk[who][s:s + len(a)] += a

@@ -71,6 +71,9 @@ const DP={type:{la1:.25,la2:.95,ra1:-.25,ra2:-.95,tilt:0,by:0,bx:0,eye:.45,brow:
  reach:{la1:-.3,la2:.4,ra1:1.45,ra2:1.5,tilt:.08,by:-10,bx:40,eye:1,brow:1,smile:-.6,lx:1,ly:0,slump:0,type:0,surpr:1},
  flinch:{la1:-.5,la2:-1.6,ra1:.5,ra2:1.6,tilt:-.05,by:10,bx:0,eye:1,brow:.9,smile:-.8,lx:0,ly:0,slump:0,type:0,surpr:1},
  scared:{la1:-.7,la2:-2.3,ra1:.7,ra2:2.3,tilt:-.08,by:18,bx:-30,eye:1,brow:1,smile:-1,lx:1,ly:-.3,slump:0,type:0,surpr:1},
+ stand:{la1:.1,la2:.18,ra1:-.1,ra2:-.18,tilt:0,by:0,bx:0,eye:.85,brow:0,smile:.1,lx:0,ly:0,slump:0,type:0,surpr:0},
+ standR:{la1:.1,la2:.18,ra1:-.1,ra2:-.18,tilt:.06,by:0,bx:0,eye:1,brow:.3,smile:0,lx:1,ly:0,slump:0,type:0,surpr:.2},
+ point:{la1:.1,la2:.18,ra1:-1.5,ra2:-1.6,tilt:-.05,by:0,bx:0,eye:1,brow:.4,smile:.3,lx:-1,ly:-.2,slump:0,type:0,surpr:0},
  slump:{la1:.3,la2:1.05,ra1:-.3,ra2:-1.05,tilt:.25,by:55,bx:0,eye:.3,brow:-1,smile:-.9,lx:0,ly:.6,slump:1,type:0,surpr:0}};
 function poseAt(t,kf){let p={...DP[kf[0][1]]};for(const[k,n,d=.3]of kf){if(t<k)break;const q=DP[n],e=ease((t-k)/d);for(const m in p)p[m]=lerp(p[m],q[m],e)}return p}
 function swayAt(t,kf){let s=0;for(const[k]of kf){const d=t-k;if(d>0&&d<2)s+=Math.exp(-4.5*d)*Math.sin(13*d)}return s}
@@ -82,6 +85,7 @@ function arm(sx,sy,a1,a2,t,typing,side){const L1=155,L2=140,j=typing?Math.sin(t*
  at(hx,hy,1,Math.atan2(hy-ey,hx-ex)-Math.PI/2,()=>{rr(-31,-14,62,18,6);sh('#e8e8e2',5);ell(0,22,27,30);sh('#f1c7a0',5);ell(side*-22,14,10,17,side*.5);sh('#f1c7a0',5)})}
 function dave(t,kf,o={}){const p=poseAt(t,kf),sw=swayAt(t,kf);const talk=envAt('dave',t);
  if(talk>.08){p.la2+=Math.sin(t*7)*.25*talk;p.ra2-=Math.sin(t*6+1)*.25*talk;p.tilt+=Math.sin(t*5)*.04*talk}
+ if(o.swing!=null){p.la1=.1+o.swing*.45;p.la2=p.la1+.12;p.ra1=-.1+o.swing*.45;p.ra2=p.ra1-.12}
  const cx=(o.x||960)+p.bx,by=(o.y||0)+p.by+Math.sin(t*2.1)*4+sw*5,s=o.s||1;
  X.save();X.translate(cx,by);if(s!==1){X.translate(0,600);X.scale(s,s);X.translate(0,-600)}
  X.beginPath();X.moveTo(-175,800);X.lineTo(-165,575);X.quadraticCurveTo(-150,520,-90,512);X.lineTo(90,512);X.quadraticCurveTo(150,520,165,575);X.lineTo(175,800);X.closePath();sh('#f6f6f2',7);
@@ -176,6 +180,31 @@ function cross(t,t0,x,y,s=1){const k=pop(t,t0,.35);if(k<=0)return;at(x,y,s*k,0,(
 function hud(t,v,flash){X.save();X.translate(1660,46);rr(0,0,230,110,18);sh(flash<0?'#7a1d22':flash>0?'#1d5a33':NAVY,6);txt('BALANCE',22,30,20,YEL,'InterB','left');txt('$'+Math.round(v).toLocaleString('en-US'),20,76,52,v<100?'#ff6b6b':'#fff','Anton','left');X.restore()}
 function inset(t,t0,t1,x,y,r,fn){const k=pop(t,t0,.35)*(t1?cl((t1-t)/.2):1);if(k<=0)return;X.save();X.translate(x,y);X.scale(k,k);ell(0,0,r+10,r+10);sh('#fff',8);X.save();ell(0,0,r,r);X.clip();X.translate(-x,-y);fn();X.restore();ell(0,0,r,r);sh(null,8);X.restore()}
 function bars(t,t0,x,y,items,maxv,h=420,bw=90,gap=40){items.forEach((it,i)=>{const k=eout((t-t0-i*.12)/.6);if(k<=0)return;const bx=x+i*(bw+gap);let yy=y;for(const[v,c]of it.parts){const hh=v/maxv*h*k;X.beginPath();X.rect(bx,yy-hh,bw,hh);sh(c,5);yy-=hh}if(it.label)txt(it.label,bx+bw/2,y+30,26);if(it.top&&k>.95)txt(it.top,bx+bw/2,yy-28,30)})}
+
+// ---------- images (Gemini assets) ----------
+const IMG={};function loadImgs(dir,names){return Promise.all(names.map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;(i.decode?i.decode():Promise.resolve()).then(r,r)};i.onerror=()=>{console.log('missing',n);r()};i.src='file://'+dir+'/'+n})))}
+// background with slow ken-burns: kb=[[t,z,fx,fy,d]] fx/fy focus 0..1
+function bgImg(t,name,kb,o={}){const im=IMG[name];if(!im){X.fillStyle='#d9c9a8';X.fillRect(0,0,W,H);txt(name,960,540,80,'#999');return}let c={z:1.05,x:.5,y:.5};for(const[k,z,x,y,d=6]of kb||[]){if(t<k)break;const e=ease((t-k)/d);c={z:lerp(c.z,z,e),x:lerp(c.x,x,e),y:lerp(c.y,y,e)}}
+ const w=W*c.z,h=H*c.z;X.drawImage(im,(W-w)*c.x,(H-h)*c.y,w,h);if(o.dim){X.fillStyle='rgba(11,19,32,'+o.dim+')';X.fillRect(0,0,W,H)}}
+// sprite(): bottom-center anchored cut-out. o: {h:height px, flip, talk:'who', walk:[t0,t1,x0,x1], hop, enter, exit, rot}
+function sprite(t,name,x,y,o={}){const im=IMG[name];if(!im)return;const h=o.h||500,w=im.width/im.height*h;let px=x,py=y,rot=o.rot||0,sx=1,sy=1,al=1;
+ if(o.walk){const[a,b,x0,x1]=o.walk;const k=cl((t-a)/(b-a));px=lerp(x0,x1,k);if(k>0&&k<1){py-=Math.abs(Math.sin((t-a)*9))*14;rot+=Math.sin((t-a)*9)*.04}}
+ if(o.enter!=null){const k=pop(t,o.enter,.5);if(k<=0)return;sy*=k;sx*=k}
+ if(o.exit!=null&&t>o.exit){al=cl(1-(t-o.exit)/.3)}
+ const talk=o.talk?envAt(o.talk,t):0;sy*=1+talk*.05+Math.sin(t*2.2+x)*.008;sx*=1-talk*.025;rot+=talk*Math.sin(t*9)*.02;
+ if(o.hop){py-=Math.abs(Math.sin(t*7))*o.hop}
+ if(al<=0)return;X.save();X.globalAlpha=al;X.translate(px,py);X.rotate(rot);X.scale(sx*(o.flip?-1:1),sy);
+ if(o.shadow!==false){X.globalAlpha=al*.22;ell(0,0,w*.38,h*.035);X.fillStyle='#000';X.fill();X.globalAlpha=al}
+ X.drawImage(im,-w/2,-h,w,h);X.restore()}
+// prop that pops in / floats
+function prop(t,name,x,y,h,t0,o={}){const im=IMG[name];if(!im)return;const k=pop(t,t0,.45);if(k<=0)return;const[bx,by]=o.boil===false?[0,0]:[0,Math.sin(t*2.5+x)*6];const w=im.width/im.height*h;
+ X.save();X.translate(x+bx,y+by);X.rotate((o.rot||0)+(o.spin?Math.sin(t*o.spin)*.15:0));X.scale(k,k);if(o.glow){X.shadowColor=o.glow;X.shadowBlur=40}X.drawImage(im,-w/2,-h/2,w,h);X.restore()}
+// Dave standing (with legs). walk=[t0,t1,x0,x1]
+function daveStand(t,kf,o={}){let x=o.x||960;let walking=false,ph=0;if(o.walk){const[a,b,x0,x1]=o.walk;const k=cl((t-a)/(b-a));x=lerp(x0,x1,k);walking=k>0&&k<1;ph=(t-a)*9}
+ const s=o.s||.55,y=o.y||1000;X.save();X.translate(x,y);X.scale(s*(o.flip?-1:1),s);X.translate(-960,-1150);
+ const sw=walking?Math.sin(ph)*.42:0,bob=walking?Math.abs(Math.sin(ph))*-12:0;
+ for(const[sd,a]of[[-1,sw],[1,-sw]]){X.save();X.translate(960+sd*72,790+bob);X.rotate(a);rr(-42,0,84,320,32);sh('#3b4252',7);X.beginPath();X.moveTo(-50,300);X.quadraticCurveTo(-52,345,0,348);X.lineTo(60,348);X.quadraticCurveTo(78,330,40,300);X.closePath();sh('#2b2f36',6);X.restore()}
+ X.save();X.translate(0,bob);const d=dave(t,kf,{swing:walking?Math.sin(ph):undefined});rr(-178+960,770,356,34,8);sh('#4a3a2a',6);rr(940,772,40,30,4);sh('#c9a54a',4);d.arms();X.restore();X.restore()}
 // ---------- camera & frame ----------
 let BLOCKS=[];
 function blocks(){const L=S.lines;BLOCKS=[];for(let i=0;i<L.length;i++){const l=L[i];if(!BLOCKS.length||BLOCKS[BLOCKS.length-1].sc!==l.sc||l.sc==='rule')BLOCKS.push({sc:l.sc,lines:[],t0:l.start-.3});BLOCKS[BLOCKS.length-1].lines.push(l)}
@@ -195,5 +224,5 @@ function office(t,b,kf,extra={}){ // standard office shot: Dave + desk + optiona
 const SC={};
 window.setup=s=>{S=s;blocks()};window.frame=frame;
 const ep=new URLSearchParams(location.search).get('ep');
-document.fonts.load('40px Anton').then(()=>document.fonts.load('20px InterB')).then(()=>{buildBG();if(!ep){window.DONE=true;return}const sc=document.createElement('script');sc.src='file://'+ep;sc.onload=()=>{window.DONE=true};document.body.appendChild(sc)});
+document.fonts.load('40px Anton').then(()=>document.fonts.load('20px InterB')).then(()=>{buildBG();if(!ep){window.DONE=true;return}const sc=document.createElement('script');sc.src='file://'+ep;sc.onload=()=>{(window.ASSETS?loadImgs(ASSETS.dir,ASSETS.names):Promise.resolve()).then(()=>{window.DONE=true})};document.body.appendChild(sc)});
 </script></body></html>
