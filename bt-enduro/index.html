@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BT Enduro a MX — výbava pro enduro a motokros</title>
+<meta name="description" content="Helmy, brýle, chrániče, ostré gumy, potahy sedel, rozety a grafiky na míru pro enduro a MX. Motul a Motorex do garáže.">
+<meta property="og:title" content="BT Enduro a MX — výbava pro enduro a motokros">
+<meta property="og:description" content="Všechno pro tebe, pro motorku i do garáže. Grafiky s tvým číslem.">
+<meta property="og:image" content="img/ktm-450-trail.jpg">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0b; --ink:#f4f1ea; --muted:#a39e94; --orange:#ff6a00; --orange2:#ff8a1f;
+  --card:#151515; --line:#262626; --yellow:#ffd400;
+  --wrap:1240px; --pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3,.display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+h2{font-size:clamp(44px,7vw,96px)}
+.kicker{display:flex;margin-bottom:16px;gap:10px;align-items:center;font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.kicker::before{content:"";width:28px;height:3px;background:var(--orange)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--orange);color:#000;padding:10px 16px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--orange);background:var(--orange);color:#0b0b0b;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .18s,background .18s,color .18s}
+.btn:hover{transform:translateY(-2px);background:var(--orange2)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#0b0b0b}
+.btn svg{width:20px;height:20px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(11,11,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Anton,sans-serif;font-size:24px;letter-spacing:.02em}
+.logo b{background:var(--orange);color:#000;padding:2px 8px;transform:skewX(-12deg);display:inline-block}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .2s}
+.nav ul a:hover::after{width:100%}
+.nav .btn{min-height:44px;padding:0 18px;font-size:13px}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;padding-top:68px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,106,0,.05) 60px 62px),
+  radial-gradient(ellipse at 80% 40%,rgba(255,106,0,.22),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;width:100%;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(56px,8.4vw,128px);margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--orange);display:block}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);color:#d8d3c9;max-width:520px}
+.hero .facts{display:flex;gap:28px;margin:28px 0 34px;flex-wrap:wrap}
+.hero .facts div{border-left:3px solid var(--orange);padding-left:12px}
+.hero .facts strong{display:block;font-family:Anton,sans-serif;font-size:30px;line-height:1}
+.hero .facts span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;height:min(78vh,640px);transform:skewY(-4deg)}
+.mosaic figure{overflow:hidden;position:relative;background:#222}
+.mosaic figure:nth-child(1){grid-row:span 2;grid-column:span 2}
+.mosaic img{transition:transform .5s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.num-badge{position:absolute;left:14px;bottom:14px;font-family:Anton,sans-serif;font-size:56px;color:var(--orange);text-shadow:3px 3px 0 #000;line-height:1}
+
+/* entrance */
+[data-enter]>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+[data-enter]>*:nth-child(2){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ticker */
+.ticker{border-block:2px solid var(--orange);background:var(--orange);color:#0b0b0b;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:42px;padding:14px 0;font-family:Anton,sans-serif;font-size:26px;text-transform:uppercase;animation:tick 32s linear infinite}
+.ticker span::after{content:"✦";margin-left:42px}
+.ticker:hover div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:clamp(80px,11vw,140px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.head p{max-width:440px;color:var(--muted)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.cat:hover{transform:translateY(-4px);border-color:var(--orange)}
+.cat .ph{aspect-ratio:3/4;overflow:hidden}
+.cat .ph img{transition:transform .5s}
+.cat:hover .ph img{transform:scale(1.03)}
+.cat .tx{padding:22px}
+.cat h3{font-size:32px;margin-bottom:10px}
+.cat h3 small{display:block;font-family:Inter;font-size:12px;letter-spacing:.18em;color:var(--orange);font-weight:800;margin-bottom:6px}
+.cat ul{list-style:none;color:#cfcabf;font-size:15px}
+.cat li{padding:6px 0;border-top:1px solid var(--line)}
+.cat li:first-child{border-top:0}
+
+/* graphics */
+.gfx{background:#f4f1ea;color:#0b0b0b;position:relative;overflow:hidden}
+.gfx::after{content:"#1";position:absolute;right:-2vw;top:-6vw;font-family:Anton;font-size:34vw;color:rgba(0,0,0,.05);line-height:1;pointer-events:none}
+.gfx .head p{color:#555}
+.gfx .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(520px,60vw,720px);position:relative;z-index:1}
+.gfx .grid figure{overflow:hidden;background:#ddd}
+.gfx .grid figure:first-child{grid-row:span 2}
+.gfx .grid img{transition:transform .5s}
+.gfx .grid figure:hover img{transform:scale(1.03)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;position:relative;z-index:1}
+.step{border-top:4px solid #0b0b0b;padding-top:16px}
+.step b{font-family:Anton;font-size:44px;color:var(--orange);line-height:1}
+.step h3{font-size:26px;margin:6px 0}
+.step p{color:#444;font-size:15px}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.why .photo{aspect-ratio:4/5;overflow:hidden;clip-path:polygon(0 0,100% 4%,100% 100%,0 96%)}
+.why ol{list-style:none;counter-reset:w;margin-top:30px}
+.why li{counter-increment:w;display:grid;grid-template-columns:64px 1fr;gap:10px;padding:20px 0;border-top:1px solid var(--line)}
+.why li::before{content:"0" counter(w);font-family:Anton;font-size:34px;color:var(--orange);line-height:1}
+.why li strong{display:block;font-size:19px;margin-bottom:4px}
+.why li span{color:var(--muted);font-size:15px}
+
+/* gallery */
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.wall a{aspect-ratio:3/4;overflow:hidden;position:relative;background:#222}
+.wall a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(255,106,0,.55));opacity:0;transition:opacity .25s}
+.wall a:hover::after{opacity:1}
+.wall img{transition:transform .5s}
+.wall a:hover img{transform:scale(1.03)}
+
+/* visit */
+.visit{background:var(--orange);color:#0b0b0b}
+.visit .in{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.visit h2{font-size:clamp(52px,8vw,120px)}
+.visit .kicker{color:#0b0b0b}.visit .kicker::before{background:#0b0b0b}
+.hours{background:#0b0b0b;color:var(--ink);padding:32px}
+.hours h3{font-size:30px;margin-bottom:14px;color:var(--orange)}
+.hours dl{display:grid;grid-template-columns:1fr auto;gap:12px 20px;font-size:18px}
+.hours dt{color:#cfcabf}.hours dd{font-weight:800}
+.hours .btn{margin-top:26px;width:100%;justify-content:center}
+.visit p{font-size:19px;max-width:520px;margin:20px 0 30px}
+.visit .btn{border-color:#0b0b0b}
+.visit .cta .btn:not(.ghost){background:#0b0b0b;color:var(--orange)}
+.visit .cta .btn.ghost{color:#0b0b0b;border-color:#0b0b0b}
+.visit .cta .btn.ghost:hover{background:#0b0b0b;color:var(--orange)}
+
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr}
+  .mosaic{height:56vh;transform:none}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .why,.visit .in{grid-template-columns:1fr}
+  .wall{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .cats{grid-template-columns:1fr}
+  .gfx .grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+  .gfx .grid figure{aspect-ratio:3/4}
+  .gfx .grid figure:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:1}
+  .steps{grid-template-columns:1fr}
+  .wall{grid-template-columns:repeat(2,1fr)}
+  .cta .btn{width:100%;justify-content:center}
+  .mosaic{height:auto;grid-template-rows:200px 200px}
+  .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Přeskočit na obsah</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="BT Enduro a MX — nahoru"><b>BT</b> ENDURO&nbsp;A&nbsp;MX</a>
+    <nav aria-label="Hlavní menu"><ul>
+      <li><a href="#vybava">Výbava</a></li>
+      <li><a href="#grafiky">Grafiky na míru</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul></nav>
+    <a class="btn" href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">Napsat na Instagram</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" style="padding-bottom:0;padding-top:68px">
+  <div class="wrap" data-enter>
+    <div>
+      <span class="kicker">Moto shop pro enduro a motokros</span>
+      <h1>Výbava, která <em>kouše každý povrch</em></h1>
+      <p class="lead">Helmy, brýle a chrániče pro tebe. Ostré gumy, páčky, řetězy a filtry pro motorku. Oleje Motul a Motorex do garáže. A grafiky s tvým číslem.</p>
+      <div class="facts">
+        <div><strong>Po–So</strong><span>otevřeno</span></div>
+        <div><strong>10+</strong><span>značek na skladě</span></div>
+        <div><strong>#1</strong><span>grafiky na míru</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#vybava">Prohlédnout výbavu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#kontakt">Otevírací doba</a>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure><img src="img/ktm-450-trail.jpg" alt="Oranžový KTM 450 na lesní cestě"><span class="num-badge">450</span></figure>
+      <figure><img src="img/helma-airoh.jpg" alt="Bílá helma Airoh v obchodě"></figure>
+      <figure><img src="img/gumy-michelin.jpg" alt="Stoh terénních pneumatik Michelin"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Michelin</span><span>Motorex</span><span>Motul</span><span>Alpinestars</span><span>Airoh</span><span>100%</span><span>Acerbis</span><span>Scott</span><span>Sidi</span><span>Polisport</span><span>S3 Parts</span><span>Renthal</span><span>Atlas</span>
+  <span>Michelin</span><span>Motorex</span><span>Motul</span><span>Alpinestars</span><span>Airoh</span><span>100%</span><span>Acerbis</span><span>Scott</span><span>Sidi</span><span>Polisport</span><span>S3 Parts</span><span>Renthal</span><span>Atlas</span>
+</div></div>
+
+<section id="vybava">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker">Sortiment</span><h2>Výbava od hlavy<br>po zadní gumu</h2></div>
+      <p>Všechno, co reálně potřebuješ na trať i do lesa. Vybrané kusy, které jezdíme sami — a když něco nemáme, objednáme.</p>
+    </div>
+    <div class="cats">
+      <a class="cat" href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">
+        <div class="ph"><img src="img/helma-alpinestars.jpg" alt="Helma Alpinestars s hvězdami"></div>
+        <div class="tx"><h3><small>Pro tebe</small>Ochrana jezdce</h3>
+          <ul><li>Helmy Airoh, Alpinestars</li><li>Brýle Scott, 100%</li><li>Chrániče a krunýře</li><li>Boty, rukavice, dresy</li></ul></div>
+      </a>
+      <a class="cat" href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">
+        <div class="ph"><img src="img/gumy-2.jpg" alt="Terénní pneumatiky u motorky"></div>
+        <div class="tx"><h3><small>Pro motorku</small>Gumy a díly</h3>
+          <ul><li>Ostré gumy Michelin</li><li>Rozety, řetězy, páčky</li><li>Brzdové kotouče, filtry</li><li>Válce a pístní sady</li></ul></div>
+      </a>
+      <a class="cat" href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">
+        <div class="ph"><img src="img/potah-zluty.jpg" alt="Černý potah sedla se žlutými žebry"></div>
+        <div class="tx"><h3><small>Na sedlo</small>Potahy a plasty</h3>
+          <ul><li>Potahy sedel #1 Gripper</li><li>Plastové kity</li><li>Kryty chladičů S3</li><li>Ochrana ráfků</li></ul></div>
+      </a>
+      <a class="cat" href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">
+        <div class="ph"><img src="img/stojan-polisport.jpg" alt="Stojan na motorku Polisport"></div>
+        <div class="tx"><h3><small>Do garáže</small>Oleje a servis</h3>
+          <ul><li>Oleje Motul a Motorex</li><li>Chain lube a čištění</li><li>Stojany Polisport</li><li>Servisní drobnosti</li></ul></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="gfx" id="grafiky">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker">Grafiky na míru</span><h2>Tvoje číslo.<br>Tvoje barvy.</h2></div>
+      <p>Polepy pro KTM, Husqvarnu, Betu, Yamahu i další. Pošleš model a ročník, my připravíme návrh s tvým jménem, číslem a sponzory.</p>
+    </div>
+    <div class="grid">
+      <figure><img src="img/grafika-husqvarna.jpg" alt="Grafika Husqvarna s číslem 25"></figure>
+      <figure><img src="img/grafika-14.jpg" alt="Černo-oranžová grafika s číslem 14"></figure>
+      <figure><img src="img/grafika-beta-157.jpg" alt="Červeno-bílá grafika Beta s číslem 157"></figure>
+      <figure><img src="img/grafika-yamaha-29.jpg" alt="Modrá grafika Yamaha s číslem 29"></figure>
+      <figure><img src="img/ktm-14.jpg" alt="Hotový KTM s grafikou číslo 14"></figure>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Napiš model</h3><p>Značka, objem, ročník — a jaké chceš číslo.</p></div>
+      <div class="step"><b>02</b><h3>Schválíš návrh</h3><p>Barvy, jméno, loga. Ladíme, dokud to nesedí.</p></div>
+      <div class="step"><b>03</b><h3>Nalepíš a jedeš</h3><p>Tisk a laminace, které vydrží trať i bláto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap why">
+    <div class="photo"><img src="img/beta-157.jpg" alt="Beta s grafikou 157 na louce"></div>
+    <div>
+      <span class="kicker">Proč k nám</span>
+      <h2>Shop od jezdkyně, ne od korporátu</h2>
+      <ol>
+        <li><div><strong>Poradíme podle tvého ježdění</strong><span>Enduro v lese a MX na trati potřebují jiné gumy i ochranu. Víme proč.</span></div></li>
+        <li><div><strong>Vyzkoušíš si to na místě</strong><span>Helmu, boty i chránič si změříš v obchodě, ne podle tabulky.</span></div></li>
+        <li><div><strong>Co nemáme, objednáme</strong><span>Díly a výbavu na konkrétní model seženeme přes dodavatele.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker">@blanka_enduro_mx</span><h2>Čerstvě z obchodu</h2></div>
+      <a class="btn ghost" href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">Sledovat Instagram</a>
+    </div>
+    <div class="wall">
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: KTM grafika"><img src="img/grafika-ktm-redbull.jpg" alt="Oranžový plastový kit KTM"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: Husqvarna"><img src="img/husqvarna-25.jpg" alt="Husqvarna číslo 25 v podzimní krajině"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: chránič"><img src="img/chranic-alpinestars.jpg" alt="Chránič hrudi Alpinestars"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: rozety"><img src="img/rozeta-kotouc.jpg" alt="Fialová rozeta a brzdový kotouč"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: boty"><img src="img/boty-alpinestars.jpg" alt="Černo-červené boty Alpinestars"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: potahy"><img src="img/potahy-2.jpg" alt="Červený potah sedla a balení #1"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: dres"><img src="img/dres-acerbis.jpg" alt="Dres Acerbis"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: válec"><img src="img/valec-kit.jpg" alt="Kompletní sada válce"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: ochrana ráfků"><img src="img/ochrana-rafku.jpg" alt="Červené ochrany ráfků"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: plasty"><img src="img/plasty-ktm.jpg" alt="Černo-oranžové plasty KTM"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: kryt chladiče"><img src="img/radiator-guard.jpg" alt="Kryt chladiče S3"></a>
+      <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener" aria-label="Instagram: boty a rukavice"><img src="img/boty-rukavice.jpg" alt="Boty a rukavice 100% na stěně"></a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="kontakt">
+  <div class="wrap in">
+    <div>
+      <span class="kicker">Přijeď do obchodu</span>
+      <h2>Zastav se, změř si helmu</h2>
+      <p>Napiš nám na Instagram, co hledáš — připravíme ti to, ať nečekáš. Na grafiku stačí model, ročník a číslo.</p>
+      <div class="cta">
+        <a class="btn" href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">Napsat na Instagram</a>
+        <a class="btn ghost" href="#grafiky">Objednat grafiku</a>
+      </div>
+    </div>
+    <div class="hours">
+      <h3>Otevírací doba</h3>
+      <dl>
+        <dt>Pondělí – Čtvrtek</dt><dd>8:00 – 17:00</dd>
+        <dt>Pátek</dt><dd>8:00 – 16:00</dd>
+        <dt>Sobota</dt><dd data-assumed>8:00 – 10:00</dd>
+        <dt>Neděle</dt><dd>zavřeno</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 BT Enduro a MX · Blanka Treutlerová</span>
+    <a href="https://www.instagram.com/blanka_enduro_mx/" target="_blank" rel="noopener">Instagram @blanka_enduro_mx</a>
+  </div>
+</footer>
+</body>
+</html>
