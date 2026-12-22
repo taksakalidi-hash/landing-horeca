@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>AX Studio — тестовый ролик</title><style>
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-cyrillic-800-normal.woff2);unicode-range:U+400-52F}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2);unicode-range:U+0-FF,U+2000-22FF}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-cyrillic-600-normal.woff2);unicode-range:U+400-52F}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2);unicode-range:U+0-FF,U+2000-22FF}
+@font-face{font-family:M;font-weight:800;font-style:italic;src:url(fonts/montserrat-latin-800-italic.woff2);unicode-range:U+0-FF}
+@font-face{font-family:P;font-style:italic;src:url(fonts/playfair-display-cyrillic-400-italic.woff2);unicode-range:U+400-52F}
+@font-face{font-family:P;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2);unicode-range:U+0-FF,U+2000-22FF}
+@font-face{font-family:P;font-weight:500;src:url(fonts/playfair-display-cyrillic-500-normal.woff2);unicode-range:U+400-52F}
+@font-face{font-family:P;font-weight:500;src:url(fonts/playfair-display-latin-500-normal.woff2);unicode-range:U+0-FF,U+2000-22FF}
+@font-face{font-family:I;font-weight:400;src:url(fonts/inter-cyrillic-400-normal.woff2);unicode-range:U+400-52F}
+@font-face{font-family:I;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2);unicode-range:U+0-FF,U+2000-22FF}
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-cyrillic-500-normal.woff2);unicode-range:U+400-52F}
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2);unicode-range:U+0-FF,U+2000-22FF}
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-cyrillic-600-normal.woff2);unicode-range:U+400-52F}
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2);unicode-range:U+0-FF,U+2000-22FF}
+:root{--g:#D4F22E;--ink:#000}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:#fff;font-family:I}
+#glow{position:absolute;inset:0;background:radial-gradient(62% 46% at 50% 46%,#131313 0%,#0a0a0a 50%,#000 100%)}
+#warm{position:absolute;inset:0;background:radial-gradient(52% 34% at 50% 44%,rgba(205,240,40,.17),rgba(205,240,40,0));opacity:0}
+#flash{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 46%,#fff 0%,#eeeeea 42%,#b9b9b4 72%,#4a4a48 100%);opacity:0}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:screen;pointer-events:none;z-index:50}
+.sc{position:absolute;inset:0;display:none}
+.type{position:absolute;left:84px;right:40px;font:500 50px/1.32 I;letter-spacing:-.015em}
+  .type i{font:italic 400 60px/1.2 P;color:var(--g);letter-spacing:-.01em}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--g);box-shadow:0 0 22px 7px rgba(205,240,40,.55);margin-left:10px;vertical-align:.16em;margin-right:-26px}
+.kick{position:absolute;left:0;right:0;text-align:center;font:italic 400 66px/1 P;color:#e9e9e6}
+.big{position:absolute;left:50%;white-space:nowrap;font:800 170px/1.02 M;letter-spacing:-.035em;text-align:center;transform-origin:0 0}
+.gold{color:var(--g);text-shadow:0 0 46px rgba(205,240,40,.5)}
+.pill{position:absolute;left:50%;white-space:nowrap;border-radius:99px;background:var(--g);color:#0b0d00;font:600 38px/1 I;padding:24px 40px;box-shadow:0 0 60px rgba(205,240,40,.35)}
+.tile{position:absolute;width:250px;text-align:center}
+.tile b{display:grid;place-items:center;height:226px;border-radius:34px;background:linear-gradient(160deg,#1d1d1d,#101010);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
+.tile svg{width:92px;height:92px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tile span{display:block;margin-top:26px;font:500 36px/1.25 I;color:#e9e9e6}
+.tile u{position:absolute;left:14px;top:200px;width:282px;height:12px;border-radius:9px;background:var(--g);box-shadow:0 0 26px rgba(205,240,40,.75);transform-origin:0 50%}
+/* сайты */
+.card{position:absolute;overflow:hidden;border-radius:20px;background:#111;box-shadow:0 50px 90px -20px rgba(0,0,0,.85),0 0 0 2px rgba(255,255,255,.1)}
+.tag{position:absolute;right:20px;top:18px;z-index:5;background:var(--g);color:#0b0d00;font:600 24px/1 I;letter-spacing:.06em;padding:12px 18px;border-radius:99px}
+.page{width:900px;position:relative;font-family:I}
+.hero{position:relative;height:640px;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,8,.9),rgba(10,6,8,.45) 60%,rgba(10,6,8,.1))}
+.nav{position:absolute;z-index:2;left:44px;top:32px;font:600 34px/1 I}.nav small{font:400 24px I;opacity:.65;margin-left:12px}
+.hc{position:absolute;z-index:2;left:44px;top:138px;width:740px}
+.hc h2{font:500 78px/1.04 P;letter-spacing:-.02em}.hc p{font:400 29px/1.4 I;opacity:.85;margin-top:22px}
+.bt{display:inline-block;margin-top:30px;padding:22px 36px;border-radius:99px;font:600 29px/1 I}
+.sec{padding:52px 44px}.sec h3{font:500 56px/1.05 P;margin-bottom:26px}
+.row{display:flex;justify-content:space-between;font:500 32px/1 I;padding:25px 0;border-top:2px solid rgba(120,100,90,.22)}
+.slots{display:flex;gap:16px;margin-top:22px}.slots b{flex:1;text-align:center;font:600 31px/1 I;padding:26px 0;border-radius:18px;background:rgba(130,110,100,.16)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pics div{height:250px;border-radius:16px;background-size:260%}
+.toast{position:absolute;z-index:6;left:64px;right:64px;display:flex;gap:24px;align-items:center;background:#f7faf8;color:#101613;border-radius:30px;padding:26px 30px;box-shadow:0 40px 70px -10px rgba(0,0,0,.7)}
+.toast i{flex:none;width:78px;height:78px;border-radius:22px;background:#25d366;display:grid;place-items:center}.toast svg{width:48px;color:#fff}
+.toast small{display:block;font:500 26px I;color:#5b6660;margin-bottom:6px}.toast b{font:600 33px/1.2 I}
+.eye{position:absolute;left:62px;font:500 28px/1 I;letter-spacing:.14em;color:#6f6f6b}
+.lab{position:absolute;left:62px;font:italic 400 60px/1 P;white-space:nowrap}.lab em{color:var(--g)}
+.chip{position:absolute;white-space:nowrap;font:500 33px/1 I;padding:19px 26px;border-radius:99px;color:var(--g);background:rgba(205,240,40,.1);box-shadow:inset 0 0 0 2px rgba(205,240,40,.4)}
+.inp{position:absolute;left:84px;right:84px;height:134px;border-radius:99px;background:#141414;box-shadow:inset 0 0 0 2px rgba(255,255,255,.13);font:600 50px/134px I;padding-left:250px}
+.inp s{position:absolute;left:28px;top:34px;height:66px;border-radius:99px;background:var(--g);color:#0b0d00;font:600 30px/66px I;padding:0 28px;text-decoration:none}
+.inp q{quotes:none;position:absolute;right:20px;top:20px;width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center}.inp q svg{width:46px}
+.gc{position:absolute;left:72px;right:72px;height:196px;border-radius:32px;background:linear-gradient(160deg,#191b12,#0e0f0a);box-shadow:inset 0 0 0 2px rgba(205,240,40,.22);padding:0 40px 0 178px;display:flex;flex-direction:column;justify-content:center}
+.gc i{position:absolute;left:40px;top:48px;width:100px;height:100px;border-radius:50%;background:rgba(205,240,40,.14);display:grid;place-items:center;color:var(--g)}
+.gc svg{width:52px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gc b{font:600 41px/1.2 I}.gc span{font:400 34px/1.3 I;color:#9a9a96;margin-top:8px}
+.nd b{box-shadow:inset 0 0 0 3px var(--g),0 0 50px rgba(205,240,40,.22)}.nd svg{stroke:var(--g)}.nd span small{display:block;font:400 30px/1.25 I;color:#9a9a96;margin-top:6px}
+.ln{position:absolute;height:5px;background:var(--g);transform-origin:0 50%;box-shadow:0 0 18px rgba(205,240,40,.6)}
+#cur{position:absolute;width:74px;z-index:9;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+
+@font-face{font-family:M;font-weight:800;font-style:italic;src:url(fonts/montserrat-cyrillic-800-italic.woff2);unicode-range:U+400-52F}
+#vig{position:absolute;inset:0;background:radial-gradient(70% 62% at 52% 46%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);z-index:40;pointer-events:none}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-ext-800-normal.woff2);unicode-range:U+100-17F}
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-ext-600-normal.woff2);unicode-range:U+100-17F}
+#stack .hero{height:514px!important}#stack .hc p,#stack .hc svg,#stack .hc+.hc{display:none}
+.chip{font-size:30px;padding:18px 24px}
+.hud{position:absolute;top:92px;font:500 21px/1 I;letter-spacing:.2em;color:#fff;opacity:.17;z-index:41}
+.bar{height:46px;background:#17171a;display:flex;align-items:center;gap:9px;padding:0 20px;font:400 20px I;color:#999;position:relative;z-index:4}.bar i{width:11px;height:11px;border-radius:50%;background:#444}.bar span{margin-left:14px}
+.rv{position:absolute;left:72px;right:72px;height:318px;border-radius:26px;background:linear-gradient(160deg,#191b13,#0d0e09);box-shadow:inset 0 0 0 2px rgba(255,255,255,.09);padding:36px 40px}
+.rv .ex{position:absolute;right:34px;top:34px;font:700 25px/1 I;letter-spacing:.06em;color:#0b0d00;background:var(--g);padding:12px 18px;border-radius:30px}
+.rv .st{color:var(--g);font-size:36px;letter-spacing:8px;line-height:1}.rv p{font:600 31px/1.32 M;margin-top:18px}.rv .by{position:absolute;left:40px;bottom:26px;display:flex;gap:16px;align-items:center;font:600 26px/1.25 I}.rv .by u{width:58px;height:58px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(205,240,40,.5);display:grid;place-items:center;color:var(--g);font-size:20px;text-decoration:none}.rv .by small{display:block;font:400 22px I;color:#8b8b86}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:36px}.svc div{font:500 25px/1 P;padding:17px 0;border-bottom:1.5px solid rgba(0,0,0,.14)}.svc .ph{height:440px;background-size:cover;background-position:75% 50%;padding:0;border:0}
+</style></head><body><div id="st"><div id="glow"></div><div id="warm"></div><div id="flash"></div><div class="hud" id="tc" style="left:62px"></div><div class="hud" style="right:62px">AX STUDIO</div>
+<div class="sc" id="s1"><div class="type" id="t1" style="top:236px">Ваш сайт появится раньше,</div><div id="stack"></div><div class="kick" id="k1" style="top:690px">чем вы за него</div><div class="big gold" id="b1" style="top:784px">ЗАПЛАТИТЕ.</div></div>
+<div class="sc" id="s2"><div class="type" id="t2" style="top:500px">Классическое агентство хочет от вас:</div>
+<div class="tile" style="left:84px;top:800px"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 16V8h3.2a2.3 2.3 0 0 1 0 4.6H8.3M8.3 14.6h4.5"/></svg></b><span>Предоплата</span><u></u></div>
+<div class="tile" style="left:415px;top:800px"><b><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 15.5h5"/></svg></b><span>Анкета</span><u></u></div>
+<div class="tile" style="left:746px;top:800px"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></b><span>Месяцы ожидания</span><u></u></div></div>
+<div class="sc" id="s3" style="color:#0b0b0b"><div class="kick" id="k3" style="top:730px;color:#333">мы делаем</div><div class="big" id="b3" style="top:826px">НАОБОРОТ.</div></div>
+<div class="sc" id="s4"><div class="kick" id="k4" style="top:700px">новый сайт я построю вам</div><div class="big" id="b4" style="top:796px">ЗАРАНЕЕ.</div><div class="pill" id="p4" style="top:1010px">0 Kč заранее · без предоплаты</div></div>
+<div class="sc" id="s5"><div class="type" id="t5" style="top:520px">Вместо встреч и материалов мне достаточно <i>одной вещи:</i></div><div class="inp" id="in5" style="top:850px;padding-left:236px;font-size:42px"><s>1 ВЕЩЬ</s><span id="t5b">Название вашей фирмы</span></div></div>
+<div class="sc" id="s6"><div class="kick" id="k6" style="top:650px">тексты и фото</div><div class="big" id="b6" style="top:746px">ПОДГОТОВЛЮ<br>САМ.</div></div>
+<div class="sc" id="s7"><div class="eye" id="e7" style="top:226px">ПРИМЕРЫ ДИЗАЙНА САЙТОВ</div><div class="lab" id="l0" style="top:288px">Пример: <em>для кофейни</em></div><div class="lab" id="l1" style="top:288px">Пример: <em>для студии</em></div><div class="lab" id="l2" style="top:288px">Пример: <em>для специалиста</em></div><div id="show"></div><div class="chip" id="c0" style="left:62px;top:1376px">• Полный сайт под заказ</div><div class="chip" id="c1" style="left:500px;top:1376px">• Тексты и фото включены</div><div class="chip" id="c2" style="left:62px;top:1462px">• Заявки прямо на e-mail</div></div>
+<div class="sc" id="s8"><div class="kick" id="k8" style="top:300px">а цель?</div><div class="kick" id="k8b" style="top:400px;font-size:58px">чтобы вы были</div><div class="big" id="b8" style="top:490px">МАКСИМАЛЬНО ДОВОЛЬНЫ.</div>
+<div class="rv" style="top:730px"><div class="ex">ПРИМЕР ОТЗЫВА</div><div class="st">★★★★★</div><p>«Сайт показали до оплаты. Посмотрели, понравилось, запустили».</p><div class="by"><u>1</u><div>Имя клиента<small>здесь будет ваш отзыв</small></div></div></div>
+<div class="rv" style="top:1078px"><div class="ex">ПРИМЕР ОТЗЫВА</div><div class="st">★★★★★</div><p>«От нас понадобилось только название. Тексты и фото уже были готовы».</p><div class="by"><u>2</u><div>Имя клиента<small>здесь будет ваш отзыв</small></div></div></div></div>
+<div class="sc" id="s9"><div class="type" id="t9" style="top:520px;left:40px;text-align:center">Готовый сайт покажу вам онлайн.</div>
+<div class="ln" style="left:334px;top:913px;width:81px"></div><div class="ln" style="left:665px;top:913px;width:81px"></div>
+<div class="tile nd" style="left:84px;top:800px"><b><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg></b><span>Название фирмы</span></div>
+<div class="tile nd" style="left:415px;top:800px"><b><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M8.5 14.2l2.4 2.3 4.6-4.6"/></svg></b><span>Готовый сайт</span></div>
+<div class="tile nd" style="left:746px;top:800px"><b><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="m15 11 6-3.5v9L15 13"/></svg></b><span>10 минут онлайн</span></div></div>
+<div class="sc" id="s10"><div class="kick" id="k10" style="top:690px">нравится?</div><div class="big gold" id="b10" style="top:786px">ЗАПУСТИМ.</div></div>
+<div class="sc" id="s11"><svg id="ring11" viewBox="0 0 800 800" style="position:absolute;left:140px;top:450px;width:800px"><circle cx="400" cy="400" r="392" fill="none" stroke="#D4F22E" stroke-width="3" opacity=".3"/></svg><div class="kick" id="k11" style="top:640px">не нравится?</div><div class="big gold" id="b11" style="top:736px">0 KČ</div><div class="kick" id="n11" style="top:1010px;font:800 40px/1 M;letter-spacing:0">НЕ ПЛАТИТЕ НИ КРОНЫ.</div></div>
+<div class="sc" id="s12"><div class="big" id="b12" style="top:780px;font-style:italic;letter-spacing:-.03em">AX STUDIO<span style="color:transparent">/</span></div><div class="big gold" id="sl" style="top:780px;font-style:italic;left:0;opacity:0">/</div><div class="kick" id="k12" style="top:966px;font:500 41px/1 I">Сайт заранее. Платите, когда понравится.</div><div class="pill" id="p12" style="top:1066px">Забронируйте время →</div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.6L9.6 19z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+<div id="vig"></div><canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas></div>
+<script>
+const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sg=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const DUR=46.6;
+const bar=u=>`<div class="bar"><i></i><i></i><i></i><span>${u}</span></div>`;
+const P=['cafe','studio','designer'].map(n=>`<div class="page"><img src="img/${n}.jpg" style="width:900px;display:block"></div>`);
+const URLS=['кофейня','студия','дизайнер'];
+$('stack').innerHTML=P.map((h,i)=>`<div class="card" style="width:900px;height:560px;left:${[70,92,118][i]}px;top:${[350,680,1010][i]}px"><span class="tag">ПРИМЕР</span>${bar(URLS[i])}${h}</div>`).join('');
+$('show').innerHTML=P.map((h,i)=>`<div class="card" style="width:900px;height:940px;left:90px;top:396px"><span class="tag" style="top:58px">ПРИМЕР</span>${bar(URLS[i])}<div class="scr">${h}</div></div>`).join('');
+/* печать по буквам */
+function split(el){const cs=[];const go=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.data.split(/( )/).forEach(w=>{if(w==' '){f.append(' ');return}if(!w)return;const wr=document.createElement('span');wr.style.whiteSpace='nowrap';[...w].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;wr.append(s);cs.push(s)});f.append(wr)});c.replaceWith(f)}else go(c)})};go(el);const d=document.createElement('span');d.className='dot';return{cs,d}}
+const TY={};['t1','t2','t5','t5b','t9'].forEach(k=>TY[k]=split($(k)));
+function type(k,t,...segs){const {cs,d}=TY[k];let n=0,base=0;for(const[a,b,c]of segs){const m=Math.min(c??cs.length,cs.length)-base;n+=Math.round(m*sg(t,a,b-a));base+=m}
+ cs.forEach((s,i)=>s.style.opacity=i<n?(i>n-3&&n<cs.length?.65:1):0);if(n>0)cs[n-1].after(d);else d.remove();d.style.opacity=t<segs[0][0]?0:.75+.25*Math.sin(t*9)}
+/* появление: размытие → резкость */
+function rv(el,t,a,o={}){const p=eo(sg(t,a,o.d||.45)),bl=(1-p)*(o.b??22),f=el._fx||(el._fx={x:el.classList.contains('big')||el.classList.contains('pill')?'-50%':'0px',s:1});
+ el.style.opacity=sg(t,a,.18)*(o.op??1);el.style.filter=bl>.3?`blur(${bl}px)`:'none';const s=(f.s)*(o.z?1+(1-p)*o.z:1);
+ el.style.transformOrigin='50% 50%';el.style.transform=`translate(${f.x},${(1-p)*(o.y??34)}px) scale(${s})`}
+const SC=[['s1',0,4.95],['s2',4.95,10.2],['s3',10.2,11.95],['s4',11.95,15.45],['s5',15.45,20.7],['s6',20.7,22.75],['s7',22.75,29.08],['s8',29.08,33.15],['s9',33.15,35.35],['s10',35.35,37.4],['s11',37.4,40.15],['s12',40.15,99]];
+const Q=s=>[...document.querySelectorAll(s)],cards=[...$('stack').children],shows=[...$('show').children],t2=Q('#s2 .tile'),rvw=Q('.rv'),nd=Q('.nd'),ln=Q('.ln');
+/* подгон размера больших слов под ширину */
+function fit(){const W={b1:940,b3:940,b4:760,b6:940,b8:800,b10:940,b11:520,b12:900};for(const k in W){const e=$(k),sc=e.parentNode;sc.style.display='block';e.style.fontSize='100px';e.style.fontSize=(100*W[k]/e.offsetWidth)+'px';sc.style.display='none'}}
+const gr=$('grain').getContext('2d'),nz=[];for(let k=0;k<4;k++){const im=gr.createImageData(540,960);let s=k*7919+13;for(let i=0;i<im.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=s>>16&255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}nz.push(im)}
+let SW=0;
+function seek(t){
+ for(const[k,a,b]of SC){const on=t>=a&&t<b;$(k).style.display=on?'block':'none';if(on){$(k).style.opacity=k=='s12'?1:sg(b-t,0,.12);$(k).style.transform=`scale(${1+.018*(t-a)/Math.min(b-a,6)})`}}
+ gr.putImageData(nz[Math.floor(t*15)%4],0,0);const z=x=>String(x).padStart(2,'0');$('tc').textContent=`REC 00:00:${z(Math.floor(t))}:${z(Math.floor(t%1*30))}`;
+ $('flash').style.opacity=t>=10.2&&t<11.95?eo(sg(t,10.2,.16))*sg(11.95,t,.12):0;$('vig').style.opacity=t>=10.2&&t<11.95?0:1;
+ $('warm').style.opacity=t>40.15?.6:(t>11.95&&t<15.45)||t>35.35?.4:0;
+ if(t<4.95){type('t1',t,[.35,1.9]);$('t1').style.opacity=1-sg(t,1.95,.2);const dm=eo(sg(t,1.98,.45));cards.forEach((c,i)=>{const p=eo(sg(t,-.2+i*.13,1.1));c.style.opacity=.2+.8*p;c.style.filter=`brightness(${1-.68*dm}) blur(${dm*8}px)`;c.style.transform=`perspective(1700px) translateY(${(1-p)*190-t*6}px) rotateX(9deg) rotateY(${-6+t*.6}deg) rotateZ(${[-1.2,.6,-.6][i]}deg)`});rv($('k1'),t,2.0);rv($('b1'),t,2.62,{z:.12})}
+ else if(t<10.2){type('t2',t,[5.07,7.0]);t2.forEach((e,i)=>{const a=[7.16,8.0,8.88][i];rv(e,t,a);const st=sg(t,a+.42,.26);e.children[2].style.transform=`rotate(-38deg) scaleX(${eo(st)})`;e.children[2].style.opacity=st>0?1:0;e.children[0].style.opacity=1-.55*st;e.children[1].style.opacity=1-.45*st})}
+ else if(t<11.95){rv($('k3'),t,10.3);rv($('b3'),t,11.05,{z:.14})}
+ else if(t<15.45){rv($('k4'),t,12.0);rv($('b4'),t,13.42,{z:.14});rv($('p4'),t,14.25)}
+ else if(t<20.7){type('t5',t,[15.6,17.85,36],[17.92,18.85]);rv($('in5'),t,18.55);type('t5b',t,[19.05,20.35])}
+ else if(t<22.75){rv($('k6'),t,20.8);rv($('b6'),t,21.68,{z:.12})}
+ else if(t<29.08){rv($('e7'),t,22.85,{y:10});const E=[22.85,25.6,27.1],X=[25.6,27.1,99];
+  [0,1,2].forEach(i=>{const on=t>=E[i]&&t<X[i],l=$('l'+i);if(on)rv(l,t,E[i]+.08,{y:14,b:12});else l.style.opacity=0;
+   const inn=eo(sg(t,E[i],.7)),out=eio(sg(t,X[i]-.12,.42)),c=shows[i];c.style.display=inn>0&&out<1?'block':'none';
+   c.style.transform=`perspective(1900px) translateX(${(1-inn)*900-out*1050}px) rotateY(${-9+(1-inn)*-28+(t-E[i])*1.2}deg) rotateX(3deg) scale(.97)`;c.style.opacity=.2+.8*inn;
+   const S=[[23.9,1.4,325],[26.1,.95,900],[27.75,1.1,930]][i];c.querySelector('.scr').style.transform=`translateY(${-S[2]*eio(sg(t,S[0],S[1]))}px)`});
+  rv($('c0'),t,23.6);rv($('c1'),t,25.85);rv($('c2'),t,27.7)}
+ else if(t<33.15){rv($('k8'),t,29.2);rv($('k8b'),t,30.05);rv($('b8'),t,30.86,{z:.12});rvw.forEach((e,i)=>rv(e,t,[31.3,31.65][i],{y:60}))}
+ else if(t<35.35){type('t9',t,[33.25,34.7]);nd.forEach((e,i)=>rv(e,t,[33.6,34.0,34.4][i]));ln.forEach((e,i)=>e.style.transform=`scaleX(${eo(sg(t,[33.85,34.25][i],.35))})`)}
+ else if(t<37.4){rv($('k10'),t,35.45);rv($('b10'),t,36.16,{z:.14})}
+ else if(t<40.15){rv($('k11'),t,37.5);rv($('b11'),t,38.3,{z:.2});rv($('n11'),t,38.95);const p=eo(sg(t,38.3,1.2));$('ring11').style.transform=`scale(${.5+.5*p})`;$('ring11').style.opacity=sg(t,38.3,.2)}
+ else{const b=$('b12'),s=$('sl'),W=b.offsetWidth,sw=s.offsetWidth,m=eio(sg(t,40.5,.85));s.style.fontSize=b.style.fontSize;const x0=540-W/2,x1=540+W/2-sw,x=(540-sw/2)*(1-m)+x1*m;b.style.opacity=m>0?1:0;const bx=(540-sw/2-(x1-x0))*(1-m)+x0*m;b.style.transform=`translateX(${bx-540}px)`;b.style.clipPath=`inset(-20% 0 -20% ${0}px)`;
+  s.style.left=x+'px';s.style.opacity=sg(t,40.2,.15);s.style.transform=`scaleY(${eo(sg(t,40.2,.4))})`;b.style.webkitMaskImage=m>.995?'none':`linear-gradient(90deg,transparent ${W*.5*(1-m)-80}px,#000 ${W*.5*(1-m)-(m>.99?80:0)}px,#000 100%)`;b.style.clipPath=`inset(-20% ${W-(x-bx)-sw*.35}px -20% -40px)`;
+  rv($('k12'),t,41.6);rv($('p12'),t,42.75);
+  const q=eio(sg(t,43.95,.9)),k=sg(t,45,.28);$('cur').style.opacity=sg(t,43.95,.2);$('cur').style.left=(980-240*q)+'px';$('cur').style.top=(1420-292*q)+'px';$('cur').style.transform=`scale(${1-.18*Math.sin(k*Math.PI)})`;$('p12').style.transform+=` scale(${1-.06*Math.sin(k*Math.PI)+.02*Math.sin((t-45)*4)*sg(t,45.4,.3)})`;$('p12').style.boxShadow=`0 0 ${50+90*Math.sin(k*Math.PI)}px rgba(205,240,40,.5)`}
+}
+window.ready=(async()=>{await document.fonts.ready;await Promise.all([...document.fonts].map(f=>f.load()));await Promise.all([...document.images].map(i=>i.decode()));fit();seek(0);
+ if(!location.hash){const s=Math.min(innerHeight/1920,innerWidth/1080);document.body.style.zoom=s;const t0=performance.now();(function f(){seek(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(f)})()}})();
+</script></body></html>
