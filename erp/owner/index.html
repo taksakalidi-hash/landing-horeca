@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Кабинет владельца ресторанов</title>
+<meta name="claude:search" content="Интерактивное демо ERP для владельца сети из пяти ресторанов на русском языке: сравнение прибыли, утверждение счетов, прогноз денег на 30 дней, налоги и документы для бухгалтера, калькулятор решений. Белый интерфейс с тёмно-зелёной панелью. Multi-restaurant owner dashboard, cash flow, invoice approval, P&L by location.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1512);--ink:light-dark(#14211c,#eef3ef);--mut:light-dark(#55635c,#a3b3aa);--line:light-dark(#dde3df,#26352e);--soft:light-dark(#f2f5f3,#15211c);--side:light-dark(#17372c,#10271f);--floor:light-dark(#1f4a3b,#163a2d);--act:light-dark(#17372c,#e9b949);--actt:light-dark(#fff,#1a1408);--gold:#e9b949;--bad:light-dark(#b3261e,#ff9a8f);--badbg:light-dark(#fdeceb,#3a1b18);--warnbg:light-dark(#fdf3da,#362b10);--bar:light-dark(#2f7a60,#4fa886)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:#fff;padding:20px 12px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+aside label{font-size:13px;color:#b9cdc3;padding:0 10px;display:block}
+#rname{width:100%;background:none;border:0;border-bottom:1px dashed #6f9484;color:#fff;font-weight:700;font-size:20px;padding:4px 0;border-radius:0}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:#d8e5de;text-align:left;white-space:nowrap}
+nav button:hover{background:#ffffff14}nav button[aria-current]{background:#fff;color:#14211c;font-weight:600}
+nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav b{margin-left:auto;flex:none;background:var(--gold);color:#1a1408;border-radius:10px;font-size:13px;padding:0 8px;font-weight:600}
+.foot{margin-top:auto;padding:0 10px;font-size:13px;color:#b9cdc3}
+.foot button{background:none;border:0;padding:0;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+main{padding:22px clamp(16px,2.6vw,36px) 90px;max-width:1240px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{font-size:32px;line-height:1.1;margin:0;letter-spacing:-.02em}h2{font-size:19px;margin:0 0 10px;line-height:1.25}
+p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}.bad{color:var(--bad);font-weight:600}
+.btn{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.btn:hover{background:var(--soft)}.btn.p{background:var(--act);color:var(--actt);border-color:var(--act);font-weight:600}.btn.p:hover{opacity:.9}
+.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:24px}
+.kpi div{padding:14px 16px}.kpi div+div{border-left:1px solid var(--line)}.kpi div:first-child{padding-left:0}
+.kpi b{display:block;font-size:27px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}.kpi span{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-bottom:28px}
+.floor{background:var(--floor);border-radius:14px;padding:18px;color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
+.floor h2,.floor .key{grid-column:1/-1;margin:0}.key{font-size:14px;color:#c9dcd2}
+.tb{border:2px solid #6f9c8a;background:#ffffff0d;color:#fff;border-radius:12px;min-height:92px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;font-size:13px}
+.tb.r{border-radius:50px}.tb.w{grid-column:span 2}.tb b{font-size:19px}.tb:hover{background:#ffffff22}
+.tb.on{background:#fff;color:#14211c;border-color:#fff}.tb.rd{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.list{list-style:none;margin:0;padding:0}.list li{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.list .btn{flex:none}.list li p:first-child{font-weight:600}
+.hrs{display:flex;gap:6px;height:190px;align-items:flex-end}.hrs div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mut)}
+.hrs i{display:block;background:var(--bar);border-radius:4px 4px 0 0}.hrs .now i{background:var(--gold)}.hrs span{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.col{background:var(--soft);border-radius:12px;padding:14px}.tk{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+.tk ul{margin:8px 0 12px;padding:0;list-style:none}.tk .h{display:flex;justify-content:space-between;font-weight:600}.tk .btn{width:100%}
+table{border-collapse:collapse;width:100%}th{font-size:14px;font-weight:500;color:var(--mut);text-align:left}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0}.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.lv{height:8px;background:var(--line);border-radius:4px;position:relative;width:130px}.lv i{display:block;height:100%;border-radius:4px;background:var(--bar)}.lv.l i{background:var(--bad)}.lv u{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink)}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--soft);white-space:nowrap}.tag.b{background:var(--badbg);color:var(--bad);font-weight:600}.tag.w{background:var(--warnbg)}
+.in{min-height:44px;border:1px solid light-dark(#98a59e,#4a5d54);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+.po{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.po>.btn{max-width:100%}.po .in{width:104px;text-align:right}
+.dish{background:none;border:0;padding:0;min-height:44px;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+input[type=range]{width:100%;height:44px;accent-color:var(--bar)}
+.rec{background:var(--soft);border-radius:14px;padding:20px;margin-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sh{width:100%;min-width:64px;min-height:44px;border-radius:8px;border:1px dashed var(--line);background:none;font-size:14px}.sh.s1,.sh.s2,.sh.s3{border:0;background:var(--floor);color:#fff;font-weight:600}.sh.s1{background:var(--gold);color:#1a1408}
+.rota td{padding:4px}.pl{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pl i{display:block;height:28px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}.pl.c i{background:light-dark(#a9b8b0,#4b6056)}.pl.t{font-weight:700;font-size:19px}.pl.t i{background:var(--gold)}
+dialog{border:0;border-radius:14px;padding:22px;width:min(560px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:90vh;overflow:auto}dialog::backdrop{background:#0009}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.st{display:flex;align-items:center;gap:4px}.st button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;font-size:20px}.st b{width:26px;text-align:center}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14211c;color:#fff;border:1px solid #4a5d54;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:30}#toast[hidden]{display:none}
+#toast button{background:none;border:0;color:var(--gold);font-weight:600;min-height:44px;padding:0 10px}
+#tour{background:var(--warnbg);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}#tour[hidden]{display:none}#tour p{flex:1 1 300px}
+@media(max-width:1000px){.app{display:block}aside{position:static;height:auto;padding:12px 16px;gap:8px}aside label{padding:0}.foot{padding:0;margin:0;display:flex;gap:14px;align-items:center;justify-content:space-between}nav{flex-direction:row;overflow-x:auto}nav button{flex:none}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.kpi{grid-template-columns:1fr 1fr}.kpi div:nth-child(3){border-left:0;padding-left:0}.kpi div:nth-child(n+3){border-top:1px solid var(--line)}.kpi b{font-size:23px}.cols,.rec{grid-template-columns:minmax(0,1fr)}.floor{padding:14px;gap:10px}.tb{min-height:84px}.pl{grid-template-columns:minmax(0,1fr) auto}.pl i{grid-row:2;grid-column:1/-1;height:16px}h1{font-size:28px}}
+@media(max-width:600px){.stack{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mut)}.stack td:first-child{padding-left:0}.stack td:first-child::before{content:none}}
+
+.lead{font-size:19px;line-height:1.4;max-width:60ch;margin-bottom:20px}
+.hero{background:var(--floor);color:#fff;border-radius:14px;padding:20px;margin-bottom:28px}.hero h2{margin-bottom:14px}
+.rs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.rs button{background:none;border:0;color:#fff;padding:0;text-align:center;font-size:14px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end;height:290px;border-radius:8px}
+.rs i{display:block;background:#9cc9b5;border-radius:6px 6px 0 0;margin:6px 0 8px;min-height:4px}.rs .neg i{background:#ff8f80}.rs .top1 i{background:var(--gold)}.rs b{font-size:18px;white-space:nowrap}.rs strong{font-size:16px;font-weight:600}
+.rs button:hover{background:#ffffff14}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-top:1px solid var(--line)}.inv h3{margin:0;font-size:17px}.inv .amt{font-size:20px;font-weight:700;white-space:nowrap;text-align:right}.inv .row{grid-column:1/-1}.inv.dn{opacity:.6}
+.warn{background:var(--warnbg);border-radius:8px;padding:8px 12px;font-size:15px;grid-column:1/-1}.alert{background:var(--badbg);color:var(--bad);border-radius:12px;padding:14px 16px;font-weight:600;margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}.good{background:var(--soft);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.seg button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none}.seg [aria-pressed=true]{background:var(--act);color:var(--actt);border-color:var(--act);font-weight:600}
+.list .n{flex:none}.list span,.list div{overflow-wrap:anywhere}svg.ch{width:100%;height:300px;display:block;overflow:visible}svg.ch text{fill:var(--mut);font-size:13px}
+.pnl td b{font-weight:700}.pnl .sumr td{font-weight:700;border-top:2px solid var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}.calc label{display:flex;justify-content:space-between;font-weight:500;margin-top:14px}.res{background:var(--floor);color:#fff;border-radius:14px;padding:22px;align-self:start}.res .big{font-size:clamp(34px,5vw,52px)}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--line);cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--bar);flex:none}
+@media(max-width:700px){.rs button{height:230px;font-size:13px}.rs{gap:6px}.rs b{font-size:14px}.rs strong{font-size:13px}.calc{grid-template-columns:minmax(0,1fr)}.hero{padding:14px 10px}}
+</style></head><body>
+<div class="app"><aside>
+ <div><label for="rname">Ваша сеть (можно изменить)</label><div style="padding:0 10px"><input id="rname" maxlength="28" autocomplete="off"></div></div>
+ <nav id="nav" aria-label="Разделы"></nav>
+ <div class="foot"><p>Демо: все данные вымышлены</p><button data-a="reset">Сбросить демо</button></div>
+</aside><main><div id="view"></div></main></div>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),sum=(a,g)=>a.reduce((s,x)=>s+g(x),0);
+const f=(x,d=0)=>x.toLocaleString('ru-RU',{maximumFractionDigits:d}).replace('-','−'),kc=x=>f(Math.round(x))+' Kč',tk=x=>f(x/1000)+' тыс.',pc=x=>f(x*100,1)+' %';
+// название, район, юрлицо, выручка без НДС 1–21 дек, план, доля продуктов, доля зарплат, аренда, прочее
+const R=[['Липа','Винограды','Lípa Gastro',1180e3,1150e3,.30,.34,95e3,85e3],['Мост','Карлин','Lípa Gastro',960e3,980e3,.31,.35,110e3,75e3],['Слад','Жижков','Slad Provoz',1040e3,990e3,.28,.32,80e3,72e3],['Набережная','Смихов','Slad Provoz',1310e3,1400e3,.33,.36,165e3,105e3],['Орех','Дейвице','Ořech Bistro',620e3,780e3,.37,.43,90e3,58e3]];
+const HQ=240e3,D0=new Date(2026,11,22),day=n=>new Date(2026,11,22+n),ds=n=>day(n).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+// поставщик, ресторан, сумма, срок (дней от сегодня), за что, предупреждение, можно ли перенести
+const INV=[['Мясная лавка «У моста»',3,148200,0,'мясо, 3 поставки','Говядина на 11 % дороже, чем в ноябре',1],['Оптовый склад «Центр»',0,96400,1,'бакалея и напитки','',1],['Овощебаза «Гана»',4,38700,1,'овощи','Тот же номер счёта уже оплачен 14 декабря. Похоже на дубль',1],['Пивоварня «Старый хмель»',2,121500,2,'пиво, 21 кег','',1],['Электроэнергия',3,87300,2,'за ноябрь','На 24 % больше, чем в октябре',0],['Молочная ферма «Лука»',0,42100,3,'молочные продукты','',1],['Мясная лавка «У моста»',1,103900,3,'мясо, 2 поставки','',1],['Ремонт холодильника',4,31800,6,'срочный выезд','Не было в плане расходов',1],['Оптовый склад «Центр»',3,134600,6,'бакалея и напитки','',1],['Прачечная',1,18400,8,'скатерти и форма','',1],['Рекламное агентство',4,45000,9,'реклама в Instagram','Договор закончился 30 ноября',1],['Овощебаза «Гана»',2,29600,10,'овощи','',1]];
+const FIX=[[6,384e3,'НДС за ноябрь'],[10,540e3,'Аренда за январь'],[21,1690e3,'Зарплаты'],[29,870e3,'Страховые взносы и налог с зарплат']];
+const DOC=['Выписки по 3 счетам','Кассовые отчёты 5 ресторанов','Счёт за газ, «Мост»: нет документа','Акт приёмки пива, «Слад»: нет подписи','Табели смен за декабрь'];
+const NAV=[['net','Обзор сети','<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'],['inv','Счета на оплату','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['cash','Деньги на 30 дней','<path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/>'],['pnl','Прибыль и расходы','<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'],['calc','Что будет, если','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'],['tax','Налоги и бухгалтер','<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/><path d="M9 15l2 2 4-4"/>']];
+const fresh=()=>({v:'net',name:'Моя сеть',inv:INV.map(()=>({s:0,m:0})),f:'all',split:'rev',r:4,c:{p:0,g:0,l:0,h:0},doc:[1,1,0,0,1]});
+let S=fresh(),undo=null,tm;const KEY='erp-owner-1',ok=d=>d&&d.inv&&d.inv.length===INV.length&&d.c&&d.doc,save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const REV=sum(R,r=>r[3]),share=i=>S.split==='rev'?HQ*R[i][3]/REV:HQ/R.length;
+const pl=i=>{const r=R[i],a=r[3]*r[5],b=r[3]*r[6],h=share(i);return{rev:r[3],plan:r[4],food:a,lab:b,rent:r[7],oth:r[8],hq:h,net:r[3]-a-b-r[7]-r[8]-h}};
+const P=()=>R.map((_,i)=>pl(i)),wait=()=>INV.map((_,i)=>i).filter(i=>S.inv[i].s===0),due=i=>INV[i][3]+S.inv[i].m;
+// прогноз остатка: выручка с НДС каждый день, 24–25 декабря закрыто, 26 декабря половина; текущие закупки по факту продаж
+const flow=()=>{let b=310e3;const o=[];for(let d=0;d<30;d++){const k=d===2||d===3?0:d===4?.5:1,ev=[];b+=k*(277e3-84e3-24e3);INV.forEach((v,i)=>{if(S.inv[i].s!==2&&due(i)===d){b-=v[2];ev.push(v[0])}});for(const x of FIX)if(x[0]===d){b-=x[1];ev.push(x[2])}o.push({d,b,ev})}return o};
+const low=()=>flow().reduce((a,x)=>x.b<a.b?x:a);
+const act=(fn,m)=>{undo=JSON.stringify(S);fn();draw();toast(m)};
+function toast(m){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span><button data-a="undo">Отменить</button>`;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,7000)}
+const head=(t,b='')=>`<div class="top"><h1>${t}</h1><div class="row">${b}</div></div>`;
+const cashNote=()=>{const l=low();return l.b<0?`<div class="alert"><span>${ds(l.d)} на счетах не хватит ${kc(-l.b)}</span><button class="btn" data-a="fix">Перенести несрочные счета</button></div>`:`<div class="alert good"><span>Денег хватает. Самый низкий остаток: ${kc(l.b)}, ${ds(l.d)}</span></div>`};
+const V={
+net(){const p=P(),n=sum(p,x=>x.net),mx=Math.max(...p.map(x=>Math.abs(x.net))),best=p.reduce((a,x,i)=>x.net>p[a].net?i:a,0),bad=p.map((x,i)=>i).filter(i=>p[i].net<0),w=wait(),fl=w.filter(i=>INV[i][5]);
+ return head('Сеть за 1–21 декабря')+cashNote()+`<div class="kpi"><div><span>Выручка без НДС</span><b>${kc(REV)}</b><span>план ${kc(sum(R,r=>r[4]))}</span></div><div><span>Прибыль сети</span><b>${kc(n)}</b><span>${pc(n/REV)} от выручки</span></div><div><span>Продукты и зарплаты</span><b>${pc(sum(p,x=>x.food+x.lab)/REV)}</b><span>ориентир до 65 %</span></div><div><span>Ждут оплаты</span><b>${kc(sum(w,i=>INV[i][2]))}</b><span>счетов: ${w.length}</span></div></div>
+ <section class="hero"><h2>${bad.length?`${bad.map(i=>'«'+R[i][0]+'»').join(', ')} работает в минус, остальные зарабатывают`:'Все рестораны зарабатывают'}</h2><div class="rs">${p.map((x,i)=>`<button data-a="rest" data-k="${i}" class="${x.net<0?'neg':i===best?'top1':''}" aria-label="${R[i][0]}: ${kc(x.net)}"><b>${tk(x.net)}</b><i style="height:${Math.abs(x.net)/mx*62}%"></i><strong>${R[i][0]}</strong><span>${pc(x.net/x.rev)}</span></button>`).join('')}</div></section>
+ <section><h2>Нужно ваше решение</h2><ul class="list">${fl.slice(0,4).map(i=>`<li><div><p>${INV[i][0]}, ${kc(INV[i][2])}</p><p class="sm mut">«${R[INV[i][1]][0]}». ${INV[i][5]}</p></div><button class="btn" data-a="flag">Открыть</button></li>`).join('')}${bad.map(i=>`<li><div><p>«${R[i][0]}»: зарплаты ${pc(R[i][6])} от выручки</p><p class="sm mut">В среднем по сети ${pc(sum(p,x=>x.lab)/REV)}</p></div><button class="btn" data-a="rest" data-k="${i}">Посчитать варианты</button></li>`).join('')}</ul></section>`},
+inv(){const w=wait(),F={all:['Все',i=>1],soon:['Срок до 3 дней',i=>due(i)<=3],flag:['С вопросами',i=>INV[i][5]]},ls=w.filter(F[S.f][1]).sort((a,b)=>due(a)-due(b)),dn=INV.map((_,i)=>i).filter(i=>S.inv[i].s),clean=w.filter(i=>!INV[i][5]);
+ return head('Счета на оплату',clean.length?`<button class="btn p" data-a="payall">Утвердить ${clean.length} без вопросов, ${kc(sum(clean,i=>INV[i][2]))}</button>`:'')+cashNote()+`<div class="seg">${Object.entries(F).map(([k,x])=>`<button data-a="filter" data-k="${k}" aria-pressed="${S.f===k}">${x[0]}: ${w.filter(x[1]).length}</button>`).join('')}</div>${ls.map(i=>{const v=INV[i];return`<article class="inv"><div><h3>${v[0]}</h3><p class="sm mut">«${R[v[1]][0]}», ${v[4]}. Срок ${due(i)?ds(due(i)):'сегодня'}</p></div><div class="amt">${kc(v[2])}</div>${v[5]?`<p class="warn">${v[5]}</p>`:''}<div class="row"><button class="btn p" data-a="pay" data-k="${i}">Утвердить</button>${v[6]?`<button class="btn" data-a="move" data-k="${i}">Перенести на 7 дней</button>`:''}<button class="btn" data-a="no" data-k="${i}">Отклонить</button></div></article>`}).join('')||'<p class="mut">Здесь всё разобрано.</p>'}
+ ${dn.length?`<h2 style="margin-top:28px">Разобрано: ${dn.length}</h2><ul class="list">${dn.map(i=>`<li><span>${INV[i][0]}, «${R[INV[i][1]][0]}»</span><span class="n">${kc(INV[i][2])} <span class="tag ${S.inv[i].s===2?'b':''}">${S.inv[i].s===2?'отклонён':'утверждён'}</span></span></li>`).join('')}</ul>`:''}`},
+cash(){return head('Деньги на 30 дней')+cashNote()+`<svg class="ch" id="ch" role="img" aria-label="Прогноз остатка на счетах по дням"></svg><p id="tip" class="sm" style="min-height:3em;margin:8px 0 20px"></p><h2>Крупные платежи</h2><ul class="list">${FIX.map(x=>`<li><span>${ds(x[0])}: ${x[2]}</span><b class="n">−${kc(x[1])}</b></li>`).join('')}<li><span>Счета поставщиков, утверждённые и ожидающие</span><b class="n">−${kc(sum(INV.map((_,i)=>i).filter(i=>S.inv[i].s!==2),i=>INV[i][2]))}</b></li></ul><p class="mut sm" style="margin-top:14px">Прогноз берёт среднюю выручку декабря. 24 и 25 декабря рестораны закрыты, 26 декабря работают полдня.</p>`},
+pnl(){const p=P(),rows=[['Выручка без НДС','rev'],['Продукты','food'],['Зарплаты','lab'],['Аренда','rent'],['Прочее','oth'],['Доля офиса','hq'],['Прибыль','net']];
+ return head('Прибыль по ресторанам, 1–21 декабря')+`<p style="margin-bottom:8px">Офис, бухгалтерия и маркетинг стоят ${kc(HQ)}. Как их делить:</p><div class="seg"><button data-a="split" data-k="rev" aria-pressed="${S.split==='rev'}">По выручке</button><button data-a="split" data-k="eq" aria-pressed="${S.split==='eq'}">Поровну</button></div><div class="scroll"><table class="pnl" style="min-width:820px"><thead><tr><th>тыс. Kč${R.map(r=>`<th class="n">${r[0]}<br><span class="sm">${r[2]}</span>`).join('')}<th class="n">Вся сеть</tr></thead><tbody>${rows.map(([n,k])=>`<tr class="${k==='net'?'sumr':''}"><td>${n}${p.map(x=>`<td class="n ${x[k]<0?'bad':''}">${f(x[k]/1000)}${k==='rev'?'':`<br><span class="sm ${(k==='food'&&x[k]/x.rev>.33+1e-9)||(k==='lab'&&x[k]/x.rev>.36+1e-9)?'bad':'mut'}">${pc(x[k]/x.rev)}</span>`}`).join('')}<td class="n"><b>${f(sum(p,x=>x[k])/1000)}</b></tr>`).join('')}<tr><td>Выручка к плану${p.map(x=>`<td class="n ${x.rev<x.plan*.95?'bad':''}">${pc(x.rev/x.plan)}`).join('')}<td class="n">${pc(REV/sum(p,x=>x.plan))}</tr></tbody></table></div><p class="mut sm" style="margin-top:14px">Красным отмечено: продукты выше 33 %, зарплаты выше 36 %, выручка ниже 95 % плана. Три юрлица сведены в один отчёт.</p>`},
+calc(){return head('Что будет, если')+`<div class="seg">${R.map((r,i)=>`<button data-a="pick" data-k="${i}" aria-pressed="${S.r===i}">${r[0]}</button>`).join('')}</div><div class="calc"><div>${[['p','Поднять цены','%',0,15],['g','Гостей станет меньше','%',0,20],['l','Сократить расходы на зарплаты','%',0,25],['h','Снизить аренду','%',0,30]].map(([k,n,u,a,b])=>`<label for="c-${k}"><span>${n}</span><output id="o-${k}">${S.c[k]} ${u}</output></label><input type="range" id="c-${k}" data-c="${k}" min="${a}" max="${b}" value="${S.c[k]}">`).join('')}<div class="row" style="margin-top:10px"><button class="btn" data-a="zero">Обнулить</button></div></div><div class="res" id="res" aria-live="polite"></div></div>`},
+tax(){const d=S.doc.filter(x=>x).length;return head('Налоги и бухгалтер')+`<div class="two"><section><h2>Ближайшие сроки</h2><ul class="list"><li><div><p>28 декабря: НДС за ноябрь</p><p class="sm mut">Декларация и контрольный отчёт, 3 юрлица. Срок 25-го, перенесён с праздников</p></div><b class="n">384 000 Kč</b></li><li><div><p>12 января: зарплаты за декабрь</p><p class="sm mut">Все рестораны и офис</p></div><b class="n">1 690 000 Kč</b></li><li><div><p>20 января: взносы и налог с зарплат</p><p class="sm mut">Социальное и медицинское страхование</p></div><b class="n">870 000 Kč</b></li></ul></section><section><h2>Документы за декабрь: ${d} из ${DOC.length}</h2>${DOC.map((x,i)=>`<label class="chk"><input type="checkbox" id="d${i}" data-doc="${i}" ${S.doc[i]?'checked':''}><span>${x}</span></label>`).join('')}<button class="btn p" style="margin-top:16px" data-a="send" ${d<DOC.length?'disabled':''}>Передать бухгалтеру</button><p class="mut sm" style="margin-top:10px">${d<DOC.length?'Кнопка откроется, когда все документы будут на месте.':'Всё собрано.'}</p></section></div><p class="mut sm">Суммы вымышлены. Систему ведёте вы, отчётность в налоговую по-прежнему сдаёт бухгалтер.</p>`}};
+function calcRes(){if(!$('#res'))return;const r=R[S.r],b=pl(S.r),c=S.c,g=1-c.g/100,rev=r[3]*(1+c.p/100)*g,n=rev-b.food*g-b.lab*(1-c.l/100)-b.rent*(1-c.h/100)-b.oth-b.hq,df=n-b.net;for(const k in c)$('#o-'+k).textContent=c[k]+' %';
+ $('#res').innerHTML=`<p>Прибыль «${r[0]}» за 21 день</p><p class="big">${kc(n)}</p><p style="margin-top:8px">Сейчас ${kc(b.net)}. ${Math.round(df)?`Изменение: ${df>0?'+':''}${kc(df)}.`:'Подвигайте ползунки.'}</p><p style="margin-top:14px">${n<0?`До нуля не хватает ${kc(-n)}.`:`Ресторан в плюсе, ${pc(n/rev)} от выручки.`}</p>`}
+function chart(){const s=$('#ch');if(!s)return;const q=flow(),W=s.clientWidth,H=300,L=8,B=34,T=26,mx=Math.max(...q.map(x=>x.b)),mn=Math.min(0,...q.map(x=>x.b)),X=d=>L+d/29*(W-2*L),Y=b=>T+(mx-b)/(mx-mn)*(H-T-B-16),l=low();
+ const pts=q.map(x=>`${X(x.d)},${Y(x.b)}`).join(' '),an=l.d<4?'start':l.d>25?'end':'middle';
+ s.innerHTML=`<polygon points="${X(0)},${Y(0)} ${pts} ${X(29)},${Y(0)}" fill="var(--bar)" opacity=".16"/><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/><polyline points="${pts}" fill="none" stroke="var(--bar)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(l.d)}" cy="${Y(l.b)}" r="6" fill="${l.b<0?'var(--bad)':'var(--gold)'}" stroke="var(--bg)" stroke-width="2"/><text x="${X(l.d)}" y="${Y(l.b)+22}" text-anchor="${an}" style="fill:var(--ink);font-weight:600">${kc(l.b)}</text>${[0,10,20,29].map(d=>`<text x="${X(d)}" y="${H-4}" text-anchor="${d?d===29?'end':'middle':'start'}">${ds(d)}</text>`).join('')}<line id="cur" y1="${T}" y2="${H-B}" stroke="var(--ink)" opacity="0"/>`;
+ const show=d=>{const x=q[d];$('#tip').innerHTML=`<b>${ds(d)}: ${kc(x.b)}</b>${x.ev.length?'. Платежи: '+x.ev.join(', '):''}`;$('#cur').setAttribute('x1',X(d));$('#cur').setAttribute('x2',X(d));$('#cur').setAttribute('opacity','.4')};
+ s.onpointermove=s.onpointerdown=e=>show(Math.min(29,Math.max(0,Math.round((e.clientX-s.getBoundingClientRect().left-L)/(W-2*L)*29))));show(l.d)}
+function draw(){$('#nav').innerHTML=NAV.map(([k,n,i])=>`<button data-a="go" data-k="${k}" ${S.v===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${n}${k==='inv'&&wait().length?`<b>${wait().length}</b>`:''}</button>`).join('');$('#view').innerHTML=V[S.v]();chart();calcRes();if(document.activeElement!==$('#rname'))$('#rname').value=S.name;save()}
+const go=v=>{S.v=v;draw();scrollTo(0,0);$('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'})};
+const A={go,flag(){S.f='flag';go('inv')},rest(k){S.r=+k;go('calc')},filter(k){S.f=k;draw()},split(k){S.split=k;draw()},pick(k){S.r=+k;draw()},zero(){S.c={p:0,g:0,l:0,h:0};draw()},
+ pay(k){act(()=>S.inv[k].s=1,'Утверждён: '+INV[k][0])},no(k){act(()=>S.inv[k].s=2,'Отклонён: '+INV[k][0])},move(k){act(()=>S.inv[k].m+=7,'Срок перенесён: '+INV[k][0])},payall(){act(()=>wait().filter(i=>!INV[i][5]).forEach(i=>S.inv[i].s=1),'Счета без вопросов утверждены')},
+ fix(){act(()=>INV.forEach((v,i)=>{if(v[6]&&S.inv[i].s===0&&due(i)<=6)S.inv[i].m+=7}),'Несрочные счета перенесены на 7 дней')},send(){toast('В демо документы никуда не отправляются')},
+ undo(){if(undo){S=JSON.parse(undo);undo=null;draw();$('#toast').hidden=true}},reset(){const n=S.name;act(()=>{S=fresh();S.name=n},'Демо возвращено к началу')}};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.k)});
+addEventListener('input',e=>{const t=e.target;if(t.id==='rname')S.name=t.value;else if(t.dataset.c){S.c[t.dataset.c]=+t.value;calcRes()}else if(t.dataset.doc){S.doc[t.dataset.doc]=+t.checked;draw();$('#'+t.id).focus()}save()});
+new ResizeObserver(chart).observe($('#view'));
+const start=d=>{if(ok(d))S=d;else try{const x=JSON.parse(localStorage.getItem(KEY));if(ok(x))S=x}catch{}draw()};
+window.claude?.hot?.snapshot?.(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
