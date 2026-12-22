@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Подарок для Оли</title>
+<meta name="claude:search" content="Интерактивный подарочный сертификат на телефон: заснеженный конверт с сургучной печатью. Снег сдувают в микрофон или смахивают пальцем, при прокрутке конверт раскрывается, бант развязывается, крышка поднимается над тортом, а под последним слоем снега спрятан сертификат на ужин на двоих. Белая тиснёная бумага и красный атлас. Gift card, digital invitation, scroll animation, scratch card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7d0a15">
+<style>
+@font-face{font-family:Head;font-weight:900;src:url(fonts/head-cyrillic.woff2);unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Head;font-weight:900;src:url(fonts/head-latin.woff2);unicode-range:U+0000-02FF,U+2000-206F}
+@font-face{font-family:Text;font-weight:500;src:url(fonts/text-cyrillic.woff2);unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Text;font-weight:500;src:url(fonts/text-latin.woff2);unicode-range:U+0000-02FF,U+2000-206F}
+:root{color-scheme:light;--red:#b30d1c;--deep:#7d0a15;--ink:#33201f;--paper:#fbf7f3}
+*{box-sizing:border-box;margin:0}
+html{background:var(--deep)}
+body{background:var(--deep);color:var(--ink);font:500 17px/1.4 Text,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden;touch-action:none;overscroll-behavior:none}
+main{width:min(100vw,62vh);width:min(100vw,62dvh);margin:auto;background:var(--paper)}
+#one{height:760vh}
+.view{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--paper);user-select:none;-webkit-user-select:none}
+#two .view{position:relative;background:var(--red)}
+.stage{position:absolute;left:50%;top:50%;width:540px;height:1100px;margin:-550px 0 0 -270px;transform:scale(var(--k,1));perspective:1500px}
+.stage>*{position:absolute}
+.full{left:0;top:0;width:540px;height:1100px;display:block}
+canvas,img{pointer-events:none}
+.flap{will-change:transform;backface-visibility:hidden}
+#top{transform-origin:50% 0}#left{transform-origin:0 50%}#right{transform-origin:100% 50%}#bottom{transform-origin:50% 100%}
+#right img{transform:scaleX(-1)}
+h1,h2,b{font-family:Head,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;color:var(--red);letter-spacing:-.01em}
+#to{left:0;width:540px;top:640px;text-align:center}
+#to h1{font-size:128px}#to p{font-size:22px;margin-top:12px}
+.seal{left:180px;top:415px;width:180px;height:180px;background:url(img/seal.webp) 0/100%;will-change:transform}
+#s1{clip-path:polygon(0 0,49% 0,54% 18%,46% 34%,55% 50%,47% 66%,53% 82%,49% 100%,0 100%)}
+#s2{clip-path:polygon(100% 0,49% 0,54% 18%,46% 34%,55% 50%,47% 66%,53% 82%,49% 100%,100% 100%)}
+.band{overflow:hidden;will-change:transform}
+.band i{position:absolute;display:block}
+#bow{left:60px;top:285px;width:420px;height:450px;will-change:transform}
+#wish{left:0;top:150px;width:540px;text-align:center}
+#wish h2{white-space:nowrap}
+#wish h2 span{display:inline-block;will-change:transform}
+#w1{font-size:150px}#w2{font-size:80px;margin-top:8px}
+#wish p{font-size:24px;line-height:1.3;margin-top:10px;will-change:transform,opacity}
+#dish{left:22px;top:545px;width:496px;height:413px;will-change:transform,opacity}
+#dish img{position:absolute;width:100%;height:100%}
+#lid{will-change:transform,opacity;transform-origin:70% 60%}
+.ui{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 20px;text-align:center;transition:opacity .4s}
+.ui.off{opacity:0;pointer-events:none}
+button{font:500 18px/1 Text,system-ui,sans-serif;color:#fff;background:var(--red);border:0;border-radius:99px;min-height:54px;padding:0 28px;cursor:pointer;position:relative;box-shadow:0 6px 18px #7d0a1540}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button::before{content:"";position:absolute;inset:0;border-radius:99px;background:var(--red);z-index:-1;opacity:.28;transform:scale(calc(1 + var(--l,0)*.28),calc(1 + var(--l,0)*.9))}
+.ui small{font-size:16px;color:var(--ink);background:#fffffff0;border-radius:99px;padding:5px 14px}
+#up svg{width:26px;height:26px;animation:up 1.5s infinite}
+@keyframes up{0%,100%{transform:translateY(5px)}50%{transform:translateY(-5px)}}
+#cert{inset:0;background:var(--red);color:#fff;text-align:center}
+#cert::before{content:"";position:absolute;inset:0;background:url(img/paper.webp) 0/100% 100%;mix-blend-mode:multiply}
+#cert>div{position:absolute;inset:0;padding:205px 62px 0}
+#cert p{font-size:24px;line-height:1.32}
+#cert h2{color:#fff;font-size:130px;margin:20px 0 22px}
+#cert ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0;margin:38px 0 34px}
+#cert li{font-size:19px;line-height:1.2}#cert b{display:block;color:#fff;font-size:112px;margin-bottom:6px}
+#rub{left:70px;width:400px;top:470px;text-align:center;font-size:27px;line-height:1.3;color:#5b4a55;transition:opacity .3s;pointer-events:none}
+#rub b{display:block;font-size:80px;margin-bottom:14px}
+#hot{left:0;top:0;width:540px;height:1100px;touch-action:none;cursor:grab}
+#two .ui button{background:#fff;color:var(--red)}
+@media(prefers-reduced-motion:reduce){#up svg{animation:none}}
+</style></head>
+<body class="lock">
+<main>
+<section id="one"><div class="view" id="v1"><div class="stage" id="st1">
+  <img class="full" src="img/paper.webp" alt="">
+  <div id="wish"><h2 id="w1"></h2><p id="t1"></p><h2 id="w2"></h2><p id="t2"></p></div>
+  <div id="dish"><img src="img/base.webp" alt="Торт с вишней, свечи и два бокала"><img id="lid" src="img/lid.webp" alt=""></div>
+  <div class="band" id="hl" style="left:0;top:463px;width:270px;height:80px"><i style="left:0;top:0;width:540px;height:80px;background:url(img/bandh.webp) 0/100% 100%"></i></div>
+  <div class="band" id="hr" style="left:270px;top:463px;width:270px;height:80px"><i style="left:-270px;top:0;width:540px;height:80px;background:url(img/bandh.webp) 0/100% 100%"></i></div>
+  <div class="band" id="vt" style="left:230px;top:0;width:80px;height:505px"><i style="left:0;top:0;width:80px;height:1100px;background:url(img/bandv.webp) 0/100% 100%"></i></div>
+  <div class="band" id="vb" style="left:230px;top:505px;width:80px;height:595px"><i style="left:0;top:-505px;width:80px;height:1100px;background:url(img/bandv.webp) 0/100% 100%"></i></div>
+  <canvas id="bow" width="840" height="900"></canvas>
+  <div class="full flap" id="left"><img class="full" src="img/left.webp" alt=""></div>
+  <div class="full flap" id="right"><img class="full" src="img/left.webp" alt=""></div>
+  <div class="full flap" id="bottom"><img class="full" src="img/bottom.webp" alt=""><div id="to" style="position:absolute"><h1></h1><p>тебе подарок</p></div></div>
+  <div class="full flap" id="top"><img class="full" src="img/top.webp" alt=""></div>
+  <div class="seal" id="s1"></div><div class="seal" id="s2"></div>
+  <canvas class="full" id="snow1" width="540" height="1100"></canvas>
+  <canvas class="full" id="fx1" width="540" height="1100"></canvas>
+</div>
+<div class="ui" id="blow"><button id="mic" type="button">Подуть на снег</button><small id="say">или смахни его пальцем</small></div>
+<div class="ui off" id="up"><svg viewBox="0 0 24 24" fill="none" stroke="#b30d1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg><small id="hint">Листай, чтобы открыть</small></div>
+</div></section>
+<section id="two"><div class="view" id="v2"><div class="stage" id="st2">
+  <div id="cert"><div><p id="c0"></p><h2 id="c1"></h2><p id="c2"></p><ul id="c3"></ul><p id="c4"></p></div></div>
+  <canvas class="full" id="snow2" width="540" height="1100"></canvas>
+  <div id="rub"><b>Сотри снег</b>Там твой сертификат</div>
+  <div id="hot"></div>
+  <canvas class="full" id="fx2" width="540" height="1100"></canvas>
+</div>
+<div class="ui off" id="end"><button id="again" type="button">Открыть ещё раз</button></div></div></section>
+</main>
+<script>{
+// ————— Здесь меняются имя и подарок —————
+const GIFT={
+  name:'Оля', from:'Александр',
+  hello:'С Новым годом! Дарю тебе', gift:'Ужин на двоих', by:'Готовит Александр',
+  certTop:'Подарочный сертификат для Оли', certText:'Готовлю я. Меню выбираешь ты.',
+  facts:[['3','блюда'],['2','бокала'],['0','посуды для тебя']],
+  certEnd:'День тоже выбираешь ты.'
+};
+const $=i=>document.getElementById(i),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// тексты
+document.querySelector('#to h1').textContent=GIFT.name;
+const letters=[];
+const spell=(el,txt)=>txt.split(' ').forEach((w,i)=>{if(i)el.append(' ');const g=document.createElement('span');g.style.whiteSpace='nowrap';for(const c of w){const s=document.createElement('span');s.textContent=c;g.append(s);letters.push(s)}el.append(g)});
+spell($('w1'),GIFT.name+',');spell($('w2'),GIFT.gift);$('t1').textContent=GIFT.hello;$('t2').textContent=GIFT.by;
+const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5;return x-Math.floor(x)};
+$('c0').textContent=GIFT.certTop;$('c1').textContent=GIFT.gift;$('c2').textContent=GIFT.certText;$('c4').textContent=GIFT.certEnd;
+GIFT.facts.forEach(([n,t])=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=n;l.append(b,t);$('c3').append(l)});
+// размер сцены: 540×1100 всегда закрывает экран
+const fit=()=>{for(const v of [$('v1'),$('v2')]){v.firstElementChild.style.setProperty('--k',Math.max(v.clientWidth/540,v.clientHeight/1100))}};
+new ResizeObserver(fit).observe($('v1'));fit();
+const pt=(e,st)=>{const r=st.getBoundingClientRect(),k=r.width/540;return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]};
+
+// ————— снег: маска с рваным краем, которую сдувают или стирают —————
+const snowImg=new Image();snowImg.src='img/snow.webp';
+const MW=135,MH=275;
+class Snow{
+  constructor(cv,fx,cover,key){this.key=key;
+    this.c=cv.getContext('2d');this.fx=fx.getContext('2d');this.m=document.createElement('canvas');this.m.width=MW;this.m.height=MH;this.mc=this.m.getContext('2d');
+    this.t=document.createElement('canvas');this.t.width=540;this.t.height=1100;this.tc=this.t.getContext('2d');
+    this.d=this.mc.createImageData(MW,MH);this.f=new Float32Array(MW*MH);this.off=new Float32Array(MW*MH);this.a=new Uint8Array(MW*MH);this.parts=[];this.cover=cover;this.reset()
+  }
+  reset(){const n=[];for(const s of [5,13,31]){const w=Math.ceil(MW/s)+2,h=Math.ceil(MH/s)+2,g=Float32Array.from({length:w*h},Math.random);n.push([s,w,g])}
+    const at=([s,w,g],x,y)=>{x/=s;y/=s;const i=x|0,j=y|0;let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const a=g[j*w+i],b=g[j*w+i+1],c=g[j*w+w+i],d=g[j*w+w+i+1];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+    for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)this.f[y*MW+x]=this.cover(x*4,y*4,at(n[0],x,y)*.22+at(n[1],x,y)*.4+at(n[2],x,y)*.38+Math.random()*.05);
+    this.off.fill(0);this.b=0;this.total=0;this.dirty=1;this.parts=[];this.first=1;this.draw(0)}
+  erase(x,y,r){const R=r/4;x/=4;y/=4;for(let j=Math.max(0,y-R|0);j<Math.min(MH,y+R);j++)for(let i=Math.max(0,x-R|0);i<Math.min(MW,x+R);i++){const d=Math.hypot(i-x,j-y)/R;if(d<1){const q=j*MW+i;this.off[q]=Math.max(this.off[q],(1-d*d)*2.6)}}this.dirty=1}
+  draw(dt,wind=0){
+    if(this.dirty&&snowImg.complete){this.dirty=0;const D=this.d.data;let left=0,near=0,all=0;const [x0,y0,x1,y1]=this.key;
+      for(let q=0;q<this.a.length;q++){const v=clamp((this.f[q]-this.b-this.off[q])/.13)*255|0;
+        if(!this.first&&this.a[q]-v>70&&this.parts.length<700&&Math.random()<.16&&!calm){const x=q%MW*4,y=(q/MW|0)*4,a=wind?-Math.PI/2+(x-270)/330+(Math.random()-.5)*1.1:Math.random()*6.3,s=wind?300+Math.random()*700:40+Math.random()*150;this.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:1+Math.random()**3*7,l:1,g:Math.random()})}
+        this.a[q]=v;left+=v;{const x=q%MW*4,y=(q/MW|0)*4;if(x>x0&&x<x1&&y>y0&&y<y1){all+=255;near+=v}}D[q*4]=128;D[q*4+1]=140;D[q*4+2]=172;D[q*4+3]=v}
+      if(this.first){this.total=left||1;this.first=0}this.left=left/this.total;this.near=near/all;
+      this.mc.putImageData(this.d,0,0);const c=this.c,t=this.tc;c.clearRect(0,0,540,1100);
+      if(left){c.globalAlpha=.30;c.drawImage(this.m,5,8,540,1100);c.globalAlpha=.55;c.drawImage(this.m,2,3,540,1100);c.globalAlpha=1;
+        t.globalCompositeOperation='copy';t.drawImage(this.m,0,0,540,1100);t.globalCompositeOperation='source-in';t.drawImage(snowImg,0,0,540,1100);c.drawImage(this.t,0,0)}
+    }
+    const f=this.fx;if(this.parts.length||this.had){f.clearRect(0,0,540,1100);this.had=this.parts.length;
+      this.parts=this.parts.filter(p=>(p.l-=dt*.75)>0);
+      for(const p of this.parts){p.vx*=1-dt*1.4;p.vy=p.vy*(1-dt*1.4)+dt*150;p.x+=p.vx*dt+Math.sin(p.l*9+p.g*6)*30*dt;p.y+=p.vy*dt;f.globalAlpha=Math.min(1,p.l*1.6);f.beginPath();f.arc(p.x+1,p.y+1.5,p.r,0,7);f.fillStyle='#a9b4cd';f.fill();f.beginPath();f.arc(p.x,p.y,p.r,0,7);f.fillStyle=p.g>.5?'#fff':'#eef2fa';f.fill()}f.globalAlpha=1}
+  }
+}
+const S1=new Snow($('snow1'),$('fx1'),(x,y,n)=>{const g=(y-592-Math.abs(x-270)*.10)/70,t=(150-y+Math.abs(x-270)*.45)/90,d=.62-Math.hypot((x-205)/80,(y-560)/50);return clamp(Math.max(g,t,d)*.8+.12,-1,.95)+(n-.5)*1.0},[130,620,410,790]);
+const S2=new Snow($('snow2'),$('fx2'),(x,y,n)=>.75+n*.5,[60,200,480,900]);
+snowImg.onload=()=>{S1.dirty=S2.dirty=1;S1.first=S2.first=1};
+
+// ————— дуем: микрофон слышит громкий низкий шум дыхания —————
+let mic=null,open=false,melt=false,level=0;
+const say=t=>$('say').textContent=t;
+$('mic').onclick=async()=>{
+  if(mic||open)return;let ac;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if(open){st.getTracks().forEach(t=>t.stop());ac.close();return}
+    const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);mic={st,ac,an,b:new Float32Array(1024),base:.01,t:0,loud:0};
+    $('mic').textContent='Дуй на экран';say('Звук не записывается')
+  }catch(e){ac&&ac.close&&ac.close();$('mic').hidden=true;say('Микрофон недоступен. Смахни снег пальцем')}
+};
+const listen=dt=>{if(!mic)return 0;mic.an.getFloatTimeDomainData(mic.b);let s=0;for(const v of mic.b)s+=v*v;const r=Math.sqrt(s/1024);mic.t+=dt;
+  if(mic.t<.35){mic.base=Math.max(mic.base*.9,Math.min(r,.03));return 0}
+  const need=Math.max(.024,Math.min(.07,mic.base*3));mic.loud=r>need?Math.min(1,mic.loud+dt*6):Math.max(0,mic.loud-dt*4);
+  if(mic.t>14&&S1.b<.05)say('Не слышу. Дуй ближе к нижнему краю или смахни пальцем');
+  return mic.loud>.4?clamp(.45+r*2.2,0,1.2):0};
+const opened=()=>{open=true;melt=false;if(mic){mic.st.getTracks().forEach(t=>t.stop());mic.ac.close();mic=null}document.body.classList.remove('lock');$('blow').classList.add('off');$('up').classList.remove('off')};
+let down=false,last=null;
+const wipe=(S,st,r)=>e=>{if(!down)return;const p=pt(e,st),q=last||p,n=Math.ceil(Math.hypot(p[0]-q[0],p[1]-q[1])/16)||1;for(let i=1;i<=n;i++)S.erase(q[0]+(p[0]-q[0])*i/n,q[1]+(p[1]-q[1])*i/n,r);last=p};
+$('v1').addEventListener('pointerdown',e=>{if(open||e.target.closest('button'))return;down=true;last=null;wipe(S1,$('st1'),62)(e)});
+$('v1').addEventListener('pointermove',e=>open||wipe(S1,$('st1'),62)(e));
+addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+
+// ————— бант: 26 кадров, которые листает прокрутка —————
+const N=26,bows=Array.from({length:N},(_,i)=>{const m=new Image();m.src=`img/bow${String(i).padStart(2,'0')}.webp`;m.onload=()=>{if(i===shown||shown<0)bow(i===shown?i:0,1)};return m});
+let shown=-1;const bctx=$('bow').getContext('2d');
+function bow(i,force){if(i===shown&&!force)return;const m=bows[i];if(!m.complete||!m.naturalWidth)return;shown=i;bctx.clearRect(0,0,840,900);bctx.drawImage(m,0,0,840,900)}
+
+// ————— вся сцена зависит от одного числа p: 0 — закрыто, 1 — открыто —————
+const T=(id,t,o)=>{const s=$(id).style;s.transform=t;if(o!==undefined)s.opacity=o};
+const flap=(id,ax,deg,t)=>{T(id,`rotate${ax}(${deg*t}deg)`);$(id).style.visibility=t>.985?'hidden':'visible'};
+const scene=p=>{
+  const c=seg(p,.01,.05),f=clamp((p-.04)/.13);
+  T('s1',`translate(${-9*c-90*f}px,${-60*f+760*f*f}px) rotate(${-5*c-70*f}deg)`,f<1?1:0);
+  T('s2',`translate(${9*c+110*f}px,${-90*f+800*f*f}px) rotate(${6*c+85*f}deg)`,f<1?1:0);
+  flap('top','X',96,seg(p,.07,.24));flap('left','Y',-96,seg(p,.17,.34));flap('right','Y',96,seg(p,.19,.36));flap('bottom','X',-96,seg(p,.22,.38));
+  bow(Math.round(clamp((p-.43)/.19)*(N-1)));
+  const d=clamp((p-.60)/.10);T('bow',`translate(0,${900*d*d}px) rotate(${14*d}deg)`,d<1?1:0);
+  const a=seg(p,.61,.70);T('vt',`translateY(${-510*a}px)`);T('vb',`translateY(${600*a}px)`);T('hl',`translateX(${-275*a}px)`);T('hr',`translateX(${275*a}px)`);
+  letters.forEach((s,i)=>{const t=seg(p,.68+i*.004,.78+i*.004),u=1-t;s.style.transform=u?`translate(${(rnd(i,1)-.5)*520*u}px,${(rnd(i,2)*.9+.15)*620*u}px) rotate(${(rnd(i,3)-.5)*300*u}deg) scale(${.35+.65*t})`:'none';s.style.opacity=clamp(t*3)});
+  for(const [id,k] of [['t1',.76],['t2',.80]]){const t=seg(p,k,k+.05);T(id,`translateY(${24*(1-t)}px)`,t)}
+  const g=seg(p,.79,.87);T('dish',`translateY(${230*(1-g)}px) scale(${.8+.2*g})`,clamp(g*2));
+  const l=seg(p,.88,.97);T('lid',`translate(${70*l}px,${-150*l}px) rotate(${26*l}deg)`,1-seg(p,.94,.985));
+  if(open)$('hint').textContent=p>.5?'Листай, там ещё сюрприз':'Листай, чтобы открыть';
+  $('up').classList.toggle('off',!open||(p>.03&&p<.985)||p2>.3);
+};
+let cur=0,p2=0,at=performance.now(),done=false,cleared=0;
+const frame=now=>{
+  const dt=Math.min(.05,(now-at)/1000);at=now;
+  if(!open){const w=listen(dt);level+=((w?1:0)-level)*.2;$('mic').style.setProperty('--l',level.toFixed(3));
+    if(w&&!melt){S1.b+=dt*.5*w;S1.dirty=1}
+    if(!melt&&(S1.b>.62||S1.near<.25))melt=true;
+    if(melt){S1.b+=dt*.9;S1.dirty=1;if(S1.left<=.001)opened()}
+    S1.draw(dt,w||(melt&&mic)?1:0)}else S1.draw(dt,1);
+  const o=$('one'),r=o.getBoundingClientRect(),h=$('v1').clientHeight,want=clamp(-r.top/(r.height-h));p2=clamp((h-r.bottom+0)/h);
+  cur+=(want-cur)*(1-Math.exp(-dt*9));if(Math.abs(want-cur)<.0004)cur=want;scene(cur);
+  if(cleared===1){S2.b+=dt*1.1;S2.dirty=1;if(S2.left<=.001){cleared=2;$('end').classList.remove('off')}}
+  S2.draw(dt,0);requestAnimationFrame(frame)
+};
+// сертификат под снегом
+const hot=$('hot');
+const ready=()=>{hot.style.pointerEvents=p2>.9&&!cleared?'auto':'none'};addEventListener('scroll',()=>requestAnimationFrame(ready),{passive:true});ready();
+hot.onpointerdown=e=>{hot.setPointerCapture(e.pointerId);$('two').scrollIntoView({block:'end',behavior:'smooth'});down=true;last=null;$('rub').style.opacity=0;wipe(S2,$('st2'),58)(e)};
+hot.onpointermove=e=>{wipe(S2,$('st2'),58)(e);if(!cleared&&S2.near<.5){cleared=1;hot.style.pointerEvents='none'}};
+$('again').onclick=()=>{scrollTo(0,0);cur=0;open=melt=false;cleared=0;S1.reset();S2.reset();document.body.classList.add('lock');$('rub').style.opacity=1;$('end').classList.add('off');$('blow').classList.remove('off');$('mic').hidden=false;$('mic').textContent='Подуть на снег';say('или смахни его пальцем')};
+history.scrollRestoration='manual';scrollTo(0,0);requestAnimationFrame(frame);
+}</script></body></html>
