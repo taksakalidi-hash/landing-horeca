@@ -1,6 +1,8 @@
 /* ВСЁ СОДЕРЖАНИЕ САЙТА ЗДЕСЬ. Остальные файлы не менять.
-   Источник: скриншоты Instagram @buzinova.beauty от 22.12.2026 (шапка профиля, обложки постов, листовка в кадре).
-   Нет в источнике, поэтому нет и на сайте: цены, длительность, адрес кабинета, часы, телефон, отзывы. */
+   Источники, 22.12.2026:
+   - цены, длительность, адрес, часы, рейтинг: https://booksy.com/pl-pl/366778_buzinova_salon-kosmetyczny_8820_krakow
+   - имя, тексты, фото: Instagram @buzinova.beauty (скриншоты)
+   Отзывы с Booksy не перенесены: нужно согласие Инны. Телефона в источниках нет. */
 window.SAJT = {
   primer: false,
   nazvanie: 'BuziNova Beauty',
@@ -13,8 +15,8 @@ window.SAJT = {
     whatsapp: '',
     instagram: 'buzinova.beauty',
     onlajnZapis: 'https://buzinova.booksy.com/a',
-    adres: '',                           // город, улица, дом: появится адрес, маршрут и карта
-    chasy: ''
+    adres: 'Słomiana 17, 30-313 Kraków',
+    chasy: 'pon.-sob. 9:00-19:00'
   },
   zayavka: '',
 
@@ -24,46 +26,48 @@ window.SAJT = {
   },
 
   shablon: {
-    t2: 'Zabiegi', t3: 'Menu', t4: '[ REZERWACJA ]', t5: 'Kosmetolog', t6: 'w Krakowie', t7: 'UMÓW WIZYTĘ', t8: '+',
-    t54: 'Umów wizytę', t55: 'Inna Popyk, kosmetolog', t58: 'Kraków',
-    t60: 'Kontakt', t61: 'Instagram', t62: 'Rezerwacja w Booksy', t63: 'Jak się umówić', t64: 'Nie wiesz, który zabieg wybrać?', t65: 'Napisz do Inny na Instagramie i opisz swoją skórę.', t66: '', t67: 'NAPISZ WIADOMOŚĆ', t68: '+'
+    t2: 'Cennik', t3: 'Menu', t4: '[ REZERWACJA ]', t5: 'Kosmetolog', t6: 'w Krakowie', t7: 'UMÓW WIZYTĘ', t8: '+',
+    t54: 'Umów wizytę', t55: 'Inna Popyk, kosmetolog', t58: 'pon.-sob. 9:00-19:00',
+    t60: 'Kontakt', t61: 'Instagram', t62: 'Rezerwacja w Booksy', t63: 'Jak dojechać', t64: 'Nie wiesz, który zabieg wybrać?', t65: 'Napisz do Inny na Instagramie i opisz swoją skórę.', t66: '', t67: 'NAPISZ WIADOMOŚĆ', t68: '+'
   },
-  podZagolovkom: ['Zabiegi i pielęgnacja twarzy', 'Inna Popyk. Podkreślam naturalne piękno.'],
+  podZagolovkom: ['Zabiegi i pielęgnacja twarzy', 'Inna Popyk. Ocena 5,0 w Booksy, 7 opinii.'],
 
   smysly: [
-    { k: 'Przebarwienia', b: 'Plamy na twarzy', t: 'zacznij od konsultacji' },
-    { k: 'Mezoterapia', b: 'Mezoterapia mikroigłowa', t: 'zabieg na twarz' },
-    { k: 'Peeling', b: 'Peeling enzymatyczny', t: 'delikatny, bez szczypania i łuszczenia' },
-    { k: 'Rezerwacja', b: 'Termin wybierasz w Booksy', t: 'online, o dowolnej porze' }
+    { k: 'Masaż twarzy', b: 'Kobido 180 zł', t: '50 minut' },
+    { k: 'Mezoterapia', b: 'Mikroigłowa 300 zł', t: '1 godzina' },
+    { k: 'Oczyszczanie', b: 'Peelingi od 150 zł', t: 'kawitacyjny, chemiczny, enzymatyczny' },
+    { k: 'Rezerwacja', b: 'Termin wybierasz w Booksy', t: 'Słomiana 17, Kraków' }
   ],
 
   kartochki: [
-    { title: 'Mezoterapia', sub: 'mikroigłowa, na twarz', price: '', go: 'Zobacz', href: 'mezoterapia', img: './media/mezoterapia.webp', alt: 'Zabieg mezoterapii mikroigłowej' },
-    { title: 'Peelingi', sub: 'enzymatyczny i kawitacyjny', price: '', go: 'Zobacz', href: 'peeling', img: './media/peeling.webp', alt: 'Skóra twarzy z bliska' },
-    { title: 'Masaż twarzy', sub: 'chwila dla skóry i dla Ciebie', price: '', go: 'Zobacz', href: 'masaz', img: './media/masaz.webp', alt: 'Masaż twarzy' },
-    { title: 'Pielęgnacja', sub: 'karboksyterapia, maski algowe', price: '', go: 'Zobacz', href: 'pielegnacja', img: './media/pielegnacja.webp', alt: 'Ampułki i krem' },
-    { title: 'Wybierz termin', sub: 'rezerwacja online w Booksy', price: '', go: 'Umów wizytę', href: 'zapis', img: './media/twarz.webp', alt: 'Twarz podczas zabiegu', dark: true }
+    { title: 'Masaż twarzy', sub: 'Kobido i masaż z maseczką', price: 'od 180 zł', go: 'Cennik', href: 'masaz', img: './media/masaz.webp', alt: 'Masaż twarzy' },
+    { title: 'Mezoterapia', sub: 'mikroigłowa, igłowa, włosów', price: 'od 300 zł', go: 'Cennik', href: 'mezoterapia', img: './media/mezoterapia.webp', alt: 'Zabieg mezoterapii mikroigłowej' },
+    { title: 'Oczyszczanie', sub: 'peelingi, mikrodermabrazja', price: 'od 130 zł', go: 'Cennik', href: 'oczyszczanie', img: './media/peeling.webp', alt: 'Skóra twarzy z bliska' },
+    { title: 'Pielęgnacja', sub: 'karboksyterapia, maski', price: 'od 85 zł', go: 'Cennik', href: 'pielegnacja', img: './media/pielegnacja.webp', alt: 'Ampułki i kosmetyki w gabinecie' },
+    { title: 'Wybierz termin', sub: 'rezerwacja online w Booksy', price: 'pon.-sob.', go: 'Umów wizytę', href: 'zapis', img: './media/twarz.webp', alt: 'Twarz podczas zabiegu', dark: true }
   ],
 
   cifry: {
-    zagolovok: 'Poznajmy się', tekst: 'Inna Popyk, kosmetolog i Beauty Expert Mary Kay w Krakowie.',
+    zagolovok: 'Poznajmy się', tekst: 'Kosmetolog i Beauty Expert Mary Kay. Specjalizuję się w masażu Kobido i świadomej pielęgnacji skóry.',
     foto: [['./media/inna.webp', 'Inna Popyk, kosmetolog'], ['./media/masaz.webp', 'Masaż twarzy'], ['./media/pielegnacja.webp', 'Pielęgnacja'], ['./media/peeling.webp', 'Skóra twarzy z bliska']],
-    masterov: 'Inna', masterovSlovo: 'Popyk', komanda: ['mezoterapia', 'peelingi', 'masaż twarzy', 'karboksyterapia', 'maski algowe'],
+    masterov: 'Inna', masterovSlovo: 'Popyk', komanda: ['masaż Kobido', 'mezoterapia', 'oczyszczanie', 'karboksyterapia', 'makijaż'],
     otzyvov: '', otzyvovSlovo: '', otzyvovOtkuda: '',
-    chasy: '', chasySlovo: '', chasovVDen: '', vyhodnye: '', vyhodnyeDni: [],
-    otkrytie: '', zakrytie: '',
+    chasy: '9:00-19:00', chasySlovo: 'pon.-sob.', chasovVDen: '10 h', vyhodnye: 'nd. wolna', vyhodnyeDni: [7],
+    otkrytie: '9:00', zakrytie: '19:00',
     doroga: '', dorogaSlovo: '', otkuda: '', skolkoIdti: ''
   },
 
   napravleniya: [
-    { slug: 'mezoterapia', nav: 'Mezoterapia', tip: 'mezoterapia', h1: 'Mezoterapia mikroigłowa', from: 'Cena w Booksy', intro: 'Zabieg na twarz z użyciem mikroigieł. Nie wiesz, czy jest dla Ciebie? Napisz do Inny na Instagramie.', cover: './media/mezoterapia.webp', photos: [], key: [0], note: '',
-      rows: [['Mezoterapia mikroigłowa twarzy', '', 'Zabieg']], masters: [], faq: [] },
-    { slug: 'peeling', nav: 'Peelingi', tip: 'peeling', h1: 'Peelingi twarzy', from: 'Cena w Booksy', intro: 'Dwa sposoby na oczyszczenie i wygładzenie skóry. Peeling enzymatyczny jest delikatny: bez szczypania i łuszczenia.', cover: './media/peeling.webp', photos: [], key: [0, 1], note: '',
-      rows: [['bez szczypania i łuszczenia', '', 'Enzymatyczny'], ['oczyszczanie ultradźwiękami', '', 'Kawitacyjny']], masters: [], faq: [] },
-    { slug: 'masaz', nav: 'Masaż twarzy', tip: 'masaz', h1: 'Masaż twarzy', from: 'Cena w Booksy', intro: 'Spokojny zabieg dłońmi. Rodzaj masażu dobierzecie razem na miejscu.', cover: './media/masaz.webp', photos: [], key: [0], note: '',
-      rows: [['Masaż dobrany do Twojej skóry', '', 'Masaż']], masters: [], faq: [] },
-    { slug: 'pielegnacja', nav: 'Pielęgnacja', tip: 'pielegnacja', h1: 'Zabiegi pielęgnacyjne', from: 'Cena w Booksy', intro: 'Karboksyterapia i maski algowe dobrane do typu cery.', cover: './media/pielegnacja.webp', photos: [], key: [0, 1], note: '',
-      rows: [['zabieg pielęgnacyjny na twarz', '', 'Karboksyterapia'], ['dobrane do typu cery', '', 'Maski algowe']], masters: [], faq: [] }
+    { slug: 'masaz', nav: 'Masaż twarzy', tip: 'masaz', h1: 'Masaż twarzy i Kobido', from: 'od 180 zł', intro: 'Płynne, spokojne ruchy dłoni. Kobido to moja specjalizacja.', cover: './media/masaz.webp', photos: [], key: [0, 1, 2], note: '',
+      rows: [['Masaż Kobido', '50 min', '180 zł'], ['Masaż twarzy', '45 min', '220 zł'], ['Masaż Kobido + maseczka', '1 h 5 min', '230 zł']], masters: [], faq: [] },
+    { slug: 'mezoterapia', nav: 'Mezoterapia', tip: 'mezoterapia', h1: 'Mezoterapia', from: 'od 300 zł', intro: 'Nie wiesz, czy to zabieg dla Ciebie? Zacznij od konsultacji.', cover: './media/mezoterapia.webp', photos: [], key: [0, 1, 2], note: '',
+      rows: [['Mezoterapia mikroigłowa', '1 h', '300 zł'], ['Mezoterapia igłowa + karboksyterapia', '1 h 15 min', '450 zł'], ['Mezoterapia włosów', '30 min', '300 zł']], masters: [], faq: [] },
+    { slug: 'oczyszczanie', nav: 'Oczyszczanie', tip: 'oczyszczanie', h1: 'Oczyszczanie i peelingi', from: 'od 130 zł', intro: 'Peelingi, mikrodermabrazja i oczyszczanie manualne. Peeling enzymatyczny jest delikatny: bez szczypania i łuszczenia.', cover: './media/peeling.webp', photos: [], key: [0, 1, 2], note: '',
+      rows: [['Peeling kawitacyjny', '40 min', '150 zł'], ['Peeling enzymatyczny', '1 h 30 min', '200 zł'], ['Mikrodermabrazja', '45 min', '130 zł'], ['Peeling chemiczny', '30 min', '150 zł'], ['Oczyszczanie manualne twarzy', '1 h', '200 zł'], ['Peeling kawitacyjny + maseczka', '45 min', '225 zł'], ['Mikrodermabrazja + maseczka', '40 min', '220 zł'], ['Oczyszczanie manualne + maseczka', '1 h 30 min', '270 zł']], masters: [], faq: [] },
+    { slug: 'pielegnacja', nav: 'Pielęgnacja', tip: 'pielegnacja', h1: 'Zabiegi pielęgnacyjne', from: 'od 85 zł', intro: 'Zabiegi na twarz, karboksyterapia i maski dobrane do typu cery.', cover: './media/pielegnacja.webp', photos: [], key: [0, 1, 2], note: '',
+      rows: [['Zabiegi na twarz', '1 h', '200 zł'], ['Karboksyterapia', '45 min', '200 zł'], ['Stymulacja i ujędrnianie skóry twarzy', '45 min', '180 zł'], ['Karboksyterapia + maseczka', '1 h', '250 zł'], ['Maska alginatowa', '30 min', '85 zł']], masters: [], faq: [] },
+    { slug: 'konsultacja', nav: 'Konsultacja i makijaż', tip: 'konsultacja', h1: 'Konsultacja i makijaż', from: '20 minut', intro: 'Podczas konsultacji obejrzę Twoją skórę i zaplanujemy kolejne kroki.', cover: './media/twarz.webp', photos: [], key: [1, 2], note: '',
+      rows: [['Konsultacja kosmetologiczna', '20 min', ''], ['Makijaż', '30 min', '100 zł'], ['Depilacja nosa i wąsika', '30 min', '70 zł']], masters: [], faq: [] }
   ],
   opros: [],
 
@@ -71,16 +75,16 @@ window.SAJT = {
 
   teksty: {
     'Что можно сделать в салоне': 'Zabiegi na twarz',
-    'Все цены': 'Wszystkie zabiegi',
-    'Цены на услуги': 'Zabiegi',
-    'Цены': 'Zabiegi',
-    'Выберите направление и время или спросите свободное окно.': 'Aktualne ceny i wolne terminy są w Booksy.',
-    'Запись и дорога': 'Jak się umówić',
+    'Все цены': 'Cały cennik',
+    'Цены на услуги': 'Cennik',
+    'Цены': 'Cennik',
+    'Выберите направление и время или спросите свободное окно.': 'Wybierz rodzaj zabiegu, a wolny termin znajdziesz w Booksy.',
+    'Запись и дорога': 'Wizyta i dojazd',
     'Выбрать время онлайн': 'Umów wizytę w Booksy',
     'Выбрать время': 'Umów wizytę',
     'ВЫБРАТЬ ВРЕМЯ ОНЛАЙН': 'UMÓW WIZYTĘ',
     'ВЫБРАТЬ ВРЕМЯ': 'UMÓW WIZYTĘ',
-    'КАК ДОБРАТЬСЯ': 'KONTAKT',
+    'КАК ДОБРАТЬСЯ': 'JAK DOJECHAĆ',
     'Быстрая запись': 'Szybka rezerwacja',
     'Направления': 'Rodzaje zabiegów',
     'Другие направления': 'Inne zabiegi',
@@ -97,9 +101,9 @@ window.SAJT = {
     'Адрес': 'Adres', 'Часы': 'Godziny', 'Телефон': 'Telefon', 'ПРОЛОЖИТЬ МАРШРУТ': 'WYZNACZ TRASĘ', 'Салон на карте': 'Gabinet na mapie',
     'Позвонить': 'Zadzwoń',
     // блоки, которые сейчас скрыты: появятся с мессенджером, часами, работами
-    'Цену этого направления подскажет администратор.': 'Aktualną cenę i wolne terminy znajdziesz w Booksy.',
-    'первая запись': 'pierwsza wizyta',
-    'салон закрывается': 'koniec pracy',
+    'Цену этого направления подскажет администратор.': 'Wolne terminy znajdziesz w Booksy.',
+    'первая запись': 'otwarcie',
+    'салон закрывается': 'zamknięcie',
     'Свободные окна': 'Wolne terminy',
     'Подобрать время за 3 шага': 'Umów się w 3 krokach',
     'Выберите услугу и день: сообщение администратору составится само.': 'Wybierz zabieg i dzień, a wiadomość ułoży się sama.',
