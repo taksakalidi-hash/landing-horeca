@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Демо ERP для ресторана</title>
+<meta name="claude:search" content="Интерактивное демо ERP-системы для ресторана на русском языке: зал, заказы и кухня, склад, закупки, себестоимость меню, смены и финансы. Заказ списывает продукты, приёмка меняет себестоимость и прибыль. Белый интерфейс с тёмно-зелёной панелью и схемой зала. Restaurant ERP demo, back office, inventory and food cost dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1512);--ink:light-dark(#14211c,#eef3ef);--mut:light-dark(#55635c,#a3b3aa);--line:light-dark(#dde3df,#26352e);--soft:light-dark(#f2f5f3,#15211c);--side:light-dark(#17372c,#10271f);--floor:light-dark(#1f4a3b,#163a2d);--act:light-dark(#17372c,#e9b949);--actt:light-dark(#fff,#1a1408);--gold:#e9b949;--bad:light-dark(#b3261e,#ff9a8f);--badbg:light-dark(#fdeceb,#3a1b18);--warnbg:light-dark(#fdf3da,#362b10);--bar:light-dark(#2f7a60,#4fa886)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:#fff;padding:20px 12px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+aside label{font-size:13px;color:#b9cdc3;padding:0 10px;display:block}
+#rname{width:100%;background:none;border:0;border-bottom:1px dashed #6f9484;color:#fff;font-weight:700;font-size:20px;padding:4px 0;border-radius:0}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:#d8e5de;text-align:left;white-space:nowrap}
+nav button:hover{background:#ffffff14}nav button[aria-current]{background:#fff;color:#14211c;font-weight:600}
+nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav b{margin-left:auto;flex:none;background:var(--gold);color:#1a1408;border-radius:10px;font-size:13px;padding:0 8px;font-weight:600}
+.foot{margin-top:auto;padding:0 10px;font-size:13px;color:#b9cdc3}
+.foot button{background:none;border:0;padding:0;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+main{padding:22px clamp(16px,2.6vw,36px) 90px;max-width:1240px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{font-size:32px;line-height:1.1;margin:0;letter-spacing:-.02em}h2{font-size:19px;margin:0 0 10px;line-height:1.25}
+p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}.bad{color:var(--bad);font-weight:600}
+.btn{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.btn:hover{background:var(--soft)}.btn.p{background:var(--act);color:var(--actt);border-color:var(--act);font-weight:600}.btn.p:hover{opacity:.9}
+.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:24px}
+.kpi div{padding:14px 16px}.kpi div+div{border-left:1px solid var(--line)}.kpi div:first-child{padding-left:0}
+.kpi b{display:block;font-size:27px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}.kpi span{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-bottom:28px}
+.floor{background:var(--floor);border-radius:14px;padding:18px;color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
+.floor h2,.floor .key{grid-column:1/-1;margin:0}.key{font-size:14px;color:#c9dcd2}
+.tb{border:2px solid #6f9c8a;background:#ffffff0d;color:#fff;border-radius:12px;min-height:92px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;font-size:13px}
+.tb.r{border-radius:50px}.tb.w{grid-column:span 2}.tb b{font-size:19px}.tb:hover{background:#ffffff22}
+.tb.on{background:#fff;color:#14211c;border-color:#fff}.tb.rd{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.list{list-style:none;margin:0;padding:0}.list li{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.list .btn{flex:none}.list li p:first-child{font-weight:600}
+.hrs{display:flex;gap:6px;height:190px;align-items:flex-end}.hrs div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mut)}
+.hrs i{display:block;background:var(--bar);border-radius:4px 4px 0 0}.hrs .now i{background:var(--gold)}.hrs span{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.col{background:var(--soft);border-radius:12px;padding:14px}.tk{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+.tk ul{margin:8px 0 12px;padding:0;list-style:none}.tk .h{display:flex;justify-content:space-between;font-weight:600}.tk .btn{width:100%}
+table{border-collapse:collapse;width:100%}th{font-size:14px;font-weight:500;color:var(--mut);text-align:left}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0}.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.lv{height:8px;background:var(--line);border-radius:4px;position:relative;width:130px}.lv i{display:block;height:100%;border-radius:4px;background:var(--bar)}.lv.l i{background:var(--bad)}.lv u{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink)}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--soft);white-space:nowrap}.tag.b{background:var(--badbg);color:var(--bad);font-weight:600}.tag.w{background:var(--warnbg)}
+.in{min-height:44px;border:1px solid light-dark(#98a59e,#4a5d54);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+.po{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.po>.btn{max-width:100%}.po .in{width:104px;text-align:right}
+.dish{background:none;border:0;padding:0;min-height:44px;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+input[type=range]{width:100%;height:44px;accent-color:var(--bar)}
+.rec{background:var(--soft);border-radius:14px;padding:20px;margin-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sh{width:100%;min-width:64px;min-height:44px;border-radius:8px;border:1px dashed var(--line);background:none;font-size:14px}.sh.s1,.sh.s2,.sh.s3{border:0;background:var(--floor);color:#fff;font-weight:600}.sh.s1{background:var(--gold);color:#1a1408}
+.rota td{padding:4px}.pl{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pl i{display:block;height:28px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}.pl.c i{background:light-dark(#a9b8b0,#4b6056)}.pl.t{font-weight:700;font-size:19px}.pl.t i{background:var(--gold)}
+dialog{border:0;border-radius:14px;padding:22px;width:min(560px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:90vh;overflow:auto}dialog::backdrop{background:#0009}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.st{display:flex;align-items:center;gap:4px}.st button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;font-size:20px}.st b{width:26px;text-align:center}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14211c;color:#fff;border:1px solid #4a5d54;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:30}#toast[hidden]{display:none}
+#toast button{background:none;border:0;color:var(--gold);font-weight:600;min-height:44px;padding:0 10px}
+#tour{background:var(--warnbg);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}#tour[hidden]{display:none}#tour p{flex:1 1 300px}
+@media(max-width:1000px){.app{display:block}aside{position:static;height:auto;padding:12px 16px;gap:8px}aside label{padding:0}.foot{padding:0;margin:0;display:flex;gap:14px;align-items:center;justify-content:space-between}nav{flex-direction:row;overflow-x:auto}nav button{flex:none}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.kpi{grid-template-columns:1fr 1fr}.kpi div:nth-child(3){border-left:0;padding-left:0}.kpi div:nth-child(n+3){border-top:1px solid var(--line)}.kpi b{font-size:23px}.cols,.rec{grid-template-columns:minmax(0,1fr)}.floor{padding:14px;gap:10px}.tb{min-height:84px}.pl{grid-template-columns:minmax(0,1fr) auto}.pl i{grid-row:2;grid-column:1/-1;height:16px}h1{font-size:28px}}
+@media(max-width:600px){.stack{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mut)}.stack td:first-child{padding-left:0}.stack td:first-child::before{content:none}}
+</style></head><body>
+<div class="app">
+<aside>
+ <div><label for="rname">Название (можно изменить)</label><div style="padding:0 10px"><input id="rname" maxlength="28" autocomplete="off"></div></div>
+ <nav id="nav" aria-label="Разделы"></nav>
+ <div class="foot"><p>Демо: все данные вымышлены</p><button data-a="reset">Сбросить демо</button></div>
+</aside>
+<main><div id="tour" hidden></div><div id="view"></div></main>
+</div>
+<dialog id="dlg" aria-label="Новый заказ"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const f=(x,d=0)=>x.toLocaleString('ru-RU',{maximumFractionDigits:d}),kc=x=>f(Math.round(x))+' Kč',pc=x=>f(x*100,1)+' %';
+// [название, ед., остаток, минимум, норма, цена за ед., поставщик]
+const ING={beef:['Говядина','кг',9.4,5,16,289,0],pork:['Свинина','кг',11.2,5,18,139,0],mince:['Фарш говяжий','кг',2.6,4,12,229,0],chick:['Куриное филе','кг',6.1,4,12,165,0],
+cheese:['Сыр эдам','кг',7.8,4,12,189,2],parm:['Пармезан','кг',1.6,.8,2.5,520,2],cream:['Сливки','л',3.1,4,12,95,2],milk:['Молоко','л',14,8,24,22,2],butter:['Масло сливочное','кг',3.4,1.5,5,215,2],egg:['Яйца','шт',118,60,180,5,2],
+potato:['Картофель','кг',31,15,50,22,1],lettuce:['Салат ромэн','кг',1.3,2,6,110,1],veg:['Корнеплоды','кг',12,6,20,28,1],onion:['Лук','кг',14,6,20,19,1],garlic:['Чеснок','кг',1.1,.5,2,145,1],apple:['Яблоки','кг',8,4,12,32,1],
+knedl:['Кнедлики','кг',9,5,15,62,3],bun:['Булочки для бургера','шт',34,20,80,14,3],flour:['Мука','кг',12,5,20,18,3],oil:['Масло растительное','л',16,8,25,42,3],coffee:['Кофе в зёрнах','кг',2.9,1.5,5,480,3],beer:['Пиво, кеги','л',138,60,200,36,4]};
+const SUP=['Мясная лавка «У моста»','Овощебаза «Гана»','Молочная ферма «Лука»','Оптовый склад «Центр»','Пивоварня «Старый хмель»'];
+// цена с НДС, ставка НДС, рецепт на порцию, продано сегодня, продано 1–17 декабря, целевой фудкост
+const DISH={svick:['Свичкова на сметане',245,.12,{beef:.16,veg:.15,cream:.08,knedl:.15},14,231,.35],gul:['Свиной гуляш с кнедликами',215,.12,{pork:.2,onion:.15,knedl:.15},17,268,.35],burg:['Бургер с картофелем',259,.12,{mince:.2,bun:1,cheese:.04,potato:.25,lettuce:.03,oil:.05},22,356,.35],
+smaz:['Жареный сыр',205,.12,{cheese:.15,egg:1,flour:.03,potato:.25,oil:.1},12,187,.35],caes:['Цезарь с курицей',215,.12,{chick:.18,lettuce:.15,parm:.03,egg:1,cream:.04},9,148,.35],soup:['Чесночный суп',79,.12,{garlic:.02,potato:.1,egg:1,cheese:.03},19,301,.35],
+strud:['Яблочный штрудель',95,.12,{apple:.15,butter:.03,flour:.05,cream:.03},11,162,.35],beer:['Пиво 0,5 л',62,.21,{beer:.5},78,1240,.4],cof:['Капучино',65,.21,{coffee:.008,milk:.15},31,502,.35]};
+const TB=[[1,'r'],[2,'r'],[3,'w'],[4,'w'],[5,'r'],[6,'r'],[7,'r'],[8,'r'],[9,'r'],[10,'r']];
+const STAFF=[['Мартин','шеф-повар',230,[3,3,0,3,3,0,0]],['Ева','повар',190,[0,0,3,1,2,3,3]],['Павел','повар',185,[1,1,2,0,0,2,1]],['Яна','официант',160,[1,1,0,1,1,3,0]],['Томаш','официант',160,[2,2,3,2,0,0,3]],['Люция','бармен',165,[0,0,2,2,2,2,2]]];
+const DAY=['Пн 14','Вт 15','Ср 16','Чт 17','Пт 18','Сб 19','Вс 20'],SH=[['—',0],['10–16',6],['16–23',7],['10–22',12]],NEED=[3,3,3,4,5,5,4];
+const HW=[4,14,17,9,5,4,8,17,22],HR=[11,12,13,14,15,16,17,18,19],LAST=24850;
+const IC={day:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',ord:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',stock:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',buy:'<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',menu:'<path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21v-7M17 14c-3 0-3-11 0-11z"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 5a3.5 3.5 0 010 6.500M18 14.500a6 6 0 013.500 5.500"/>',fin:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'};
+const NAV=[['day','Сегодня'],['ord','Заказы и кухня'],['stock','Склад'],['buy','Закупки'],['menu','Меню и прибыль'],['team','Смены'],['fin','Финансы']];
+const TOUR=[['day','Владелец видит зал, выручку и список проблем. Ничего не нужно спрашивать у персонала.'],['ord','Нажмите «В работу» у любого заказа. Продукты по рецепту сами спишутся со склада.'],['stock','Остатки уже уменьшились. Красным отмечено то, что пора заказать.'],['buy','Отправьте заказ мясной лавке. При приёмке поставьте фаршу цену 268 вместо 229.'],['menu','Себестоимость бургера выросла сама и вышла за норму. Откройте блюдо и подберите новую цену.'],['fin','Здесь видно, сколько прибыли осталось после продуктов, зарплат и аренды.']];
+const fresh=()=>({v:'day',name:'Бистро «Липа»',ing:Object.fromEntries(Object.entries(ING).map(([k,a])=>[k,{q:a[2],p:a[5]}])),price:Object.fromEntries(Object.entries(DISH).map(([k,a])=>[k,a[1]])),
+ ord:[{id:65,t:2,s:0,m:3,i:{burg:2,beer:2}},{id:66,t:7,s:0,m:1,i:{caes:1,soup:1,cof:1}},{id:63,t:4,s:1,m:12,i:{svick:2,gul:1,beer:3}},{id:64,t:9,s:1,m:8,i:{smaz:2,beer:2}},{id:62,t:5,s:2,m:19,i:{strud:2,cof:2}}],next:67,live:{},rev:0,chk:0,po:[],pon:41,rota:STAFF.map(s=>[...s[3]]),open:null,q:'',tour:-1,note:''});
+let S=fresh(),undo=null,draft=null,tm;
+const KEY='erp-demo-1';
+const ok=d=>d&&d.ing&&d.ord&&d.rota&&d.price;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// расчёты
+const sum=(a,g)=>a.reduce((s,x)=>s+g(x),0),ents=Object.entries;
+const cost=(d,ing=S.ing)=>sum(ents(DISH[d][3]),([k,q])=>q*ing[k].p),net=(d,p=S.price[d])=>p/(1+DISH[d][2]),fc=(d,p)=>cost(d)/net(d,p);
+const total=o=>sum(ents(o.i),([d,n])=>S.price[d]*n);
+const free=()=>{const r=Object.fromEntries(ents(S.ing).map(([k,x])=>[k,x.q]));for(const o of S.ord)if(o.s===0)for(const[d,n]of ents(o.i))for(const[k,q]of ents(DISH[d][3]))r[k]-=q*n;return r};
+const portions=(d,r)=>Math.max(0,Math.floor(Math.min(...ents(DISH[d][3]).map(([k,q])=>r[k]/q))+1e-6));
+const coming=k=>sum(S.po.filter(p=>!p.done),p=>sum(p.l.filter(l=>l.k===k),l=>l.q));
+const low=()=>Object.keys(ING).filter(k=>S.ing[k].q<ING[k][3]);
+const toBuy=()=>low().filter(k=>!coming(k));
+const over=()=>Object.keys(DISH).filter(d=>fc(d)>DISH[d][6]);
+const base=sum(Object.values(DISH),a=>a[1]*a[4]);
+const sold=d=>DISH[d][4]+(S.live[d]||0),dayRev=()=>base+S.rev;
+const staffDay=j=>S.rota.filter(r=>r[j]).length;
+const wages=()=>sum(STAFF.map((s,i)=>sum(S.rota[i],x=>SH[x][1])*s[2]),x=>x)*1.338;
+const act=(fn,msg)=>{const b=JSON.stringify(S);if(fn()===false)return;undo=b;draw();toast(msg,1)};
+function toast(m,u){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${u?'<button data-a="undo">Отменить</button>':''}`;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,7000)}
+const head=(t,b='')=>`<div class="top"><div><h1>${t}</h1></div><div class="row">${b}</div></div>`;
+const newBtn='<button class="btn p" data-a="new">Новый заказ</button>';
+const V={
+day(){const n=sum(Object.keys(DISH),d=>net(d)*sold(d)),c=sum(Object.keys(DISH),d=>cost(d)*sold(d)),R=dayRev(),chk=64+S.chk,h=HW.map(w=>base*w/100);h[8]+=S.rev;const mx=Math.max(...h);
+ const at=[];for(const k of toBuy())at.push([`${ING[k][0]}: осталось ${f(S.ing[k].q,2)} ${ING[k][1]}`,`Минимум ${f(ING[k][3],1)} ${ING[k][1]}`,'buy','Заказать']);
+ for(const d of over())at.push([`${DISH[d][0]}: фудкост ${pc(fc(d))}`,`Норма до ${pc(DISH[d][6])}`,'menu','Разобрать',d]);
+ DAY.forEach((x,j)=>{if(j>3&&staffDay(j)<NEED[j])at.push([`${x} декабря: не хватает ${NEED[j]-staffDay(j)} чел.`,`Нужно ${NEED[j]}, в графике ${staffDay(j)}`,'team','К сменам'])});
+ return head('Пятница, 18 декабря, 19:20',`<button class="btn" data-a="tour">Тур по системе</button>${newBtn}`)+
+ `<div class="kpi"><div><span>Выручка сегодня</span><b>${kc(R)}</b><span>${R>=LAST?'+':''}${pc(R/LAST-1)} к прошлой пятнице</span></div><div><span>Фудкост</span><b>${pc(c/n)}</b><span>продукты от выручки без НДС</span></div><div><span>Средний чек</span><b>${kc(R/chk)}</b><span>${chk} чеков</span></div><div><span>В открытых заказах</span><b>${kc(sum(S.ord,total))}</b><span>столов занято: ${new Set(S.ord.map(o=>o.t)).size} из 10</span></div></div>
+ <div class="two"><section class="floor"><h2>Зал сейчас</h2>${TB.map(([t,c])=>{const os=S.ord.filter(o=>o.t===t),r=os.some(o=>o.s===2);return`<button class="tb ${c} ${os.length?(r?'rd':'on'):''}" data-a="table" data-k="${t}" aria-label="Стол ${t}"><b>${t}</b>${os.length?`${r?'готово':os.some(o=>o.s===1)?'готовится':'ждёт кухню'}<span>${kc(sum(os,total))}</span>`:'свободен'}</button>`}).join('')}<p class="key">Нажмите свободный стол, чтобы принять заказ.</p></section>
+ <section><h2>Требует внимания: ${at.length}</h2><ul class="list">${at.map(a=>`<li><div><p>${a[0]}</p><p class="sm mut">${a[1]}</p></div><button class="btn" data-a="go" data-k="${a[2]}" ${a[4]?`data-d="${a[4]}"`:''}>${a[3]}</button></li>`).join('')||'<li>Всё в порядке: запасы, цены и смены в норме.</li>'}</ul></section></div>
+ <section><h2>Выручка по часам, тыс. Kč</h2><div class="hrs">${h.map((x,i)=>`<div class="${i===8?'now':''}" title="${HR[i]}:00 — ${kc(x)}"><span>${f(x/1000,1)}</span><i style="height:${x/mx*72}%"></i>${HR[i]}:00</div>`).join('')}</div></section>`},
+ord(){const C=[['Новые','В работу'],['Готовятся','Готово'],['Готовы к подаче','Оплачен']];
+ return head('Заказы и кухня',newBtn)+`<div class="cols">${C.map(([n,b],s)=>{const os=S.ord.filter(o=>o.s===s);return`<section class="col"><h2>${n}: ${os.length}</h2>${os.map(o=>`<div class="tk"><div class="h"><span>Стол ${o.t}</span><span>${kc(total(o))}</span></div><p class="sm mut">Заказ ${o.id}, ${o.m?o.m+' мин':'только что'}</p><ul>${ents(o.i).map(([d,q])=>`<li>${q} × ${DISH[d][0]}</li>`).join('')}</ul><button class="btn ${s===0?'p':''}" data-a="step" data-k="${o.id}">${b}</button></div>`).join('')||'<p class="mut">Пусто</p>'}</section>`}).join('')}</div><p class="mut sm" style="margin-top:16px">Продукты списываются по рецепту, когда кухня берёт заказ в работу. Выручка растёт после оплаты.</p>`},
+stock(){const q=S.q.toLowerCase(),ks=Object.keys(ING).filter(k=>ING[k][0].toLowerCase().includes(q)).sort((a,b)=>S.ing[a].q/ING[a][3]-S.ing[b].q/ING[b][3]);
+ return head('Склад',`<label class="sm" for="sq">Поиск</label><input class="in" id="sq" value="${esc(S.q)}" placeholder="Например, сыр"><button class="btn p" data-a="go" data-k="buy">К закупкам</button>`)+
+ `<div class="kpi" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div style="border-top:0"><span>Запасы на сумму</span><b>${kc(sum(Object.values(S.ing),x=>x.q*x.p))}</b></div><div><span>Ниже минимума</span><b>${low().length}</b></div><div style="border-top:0"><span>Уже в пути</span><b>${low().filter(coming).length}</b></div></div>
+ <table class="stack"><thead><tr><th>Продукт<th>Запас до нормы<th class="n">Остаток<th class="n">Минимум<th class="n">Цена<th>Статус</tr></thead><tbody>${ks.map(k=>{const a=ING[k],x=S.ing[k],l=x.q<a[3];return`<tr><td><b style="font-weight:600">${a[0]}</b><td><div class="lv ${l?'l':''}"><i style="width:${Math.min(100,x.q/a[4]*100)}%"></i><u style="left:${a[3]/a[4]*100}%"></u></div><td class="n">${f(x.q,2)} ${a[1]}<td class="n">${f(a[3],1)} ${a[1]}<td class="n">${f(x.p,2)} Kč<td>${l?(coming(k)?'<span class="tag w">в пути</span>':'<span class="tag b">пора заказать</span>'):'<span class="tag">в норме</span>'}</tr>`}).join('')||'<tr><td>Ничего не найдено</tr>'}</tbody></table>`},
+buy(){const g={};for(const k of toBuy())(g[ING[k][6]]??=[]).push(k);const op=S.po.filter(p=>!p.done),dn=S.po.filter(p=>p.done);
+ return head('Закупки')+(S.note?`<div class="po" style="background:var(--warnbg);border:0">${esc(S.note)} <button class="btn" data-a="go" data-k="menu" style="margin-left:8px">Проверить меню</button></div>`:'')+
+ `<div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))"><section><h2>Система предлагает заказать</h2>${ents(g).map(([s,ks])=>`<div class="po"><p style="font-weight:600">${SUP[s]}</p><ul class="list">${ks.map(k=>{const q=need(k);return`<li><span>${ING[k][0]}, ${f(q,1)} ${ING[k][1]}</span><span class="n">${kc(q*S.ing[k].p)}</span></li>`}).join('')}</ul><button class="btn p" data-a="send" data-k="${s}">Отправить заказ на ${kc(sum(ks,k=>need(k)*S.ing[k].p))}</button></div>`).join('')||'<p class="mut">Все запасы выше минимума или уже в пути.</p>'}</section>
+ <section><h2>Ждём поставку</h2>${op.map(p=>`<div class="po"><p style="font-weight:600">${SUP[p.s]}</p><p class="sm mut">Заказ ${p.id}. При приёмке укажите цену из накладной.</p><ul class="list">${p.l.map(l=>`<li><label for="pr-${p.id}-${l.k}">${ING[l.k][0]}, ${f(l.q,1)} ${ING[l.k][1]}</label><span class="row" style="flex:none;flex-wrap:nowrap"><input class="in" id="pr-${p.id}-${l.k}" data-po="${p.id}" data-i="${l.k}" type="number" min="0.1" step="0.1" inputmode="decimal" value="${l.p}">Kč</span></li>`).join('')}</ul><button class="btn p" data-a="recv" data-k="${p.id}">Принять на склад</button></div>`).join('')||'<p class="mut">Отправленные заказы появятся здесь.</p>'}
+ ${dn.length?`<h2 style="margin-top:20px">Принято</h2><ul class="list">${dn.map(p=>`<li><span>${SUP[p.s]}</span><span class="n">${kc(sum(p.l,l=>l.q*l.p))}</span></li>`).join('')}</ul>`:''}</section></div>`},
+menu(){const r=free(),ds=Object.keys(DISH).sort((a,b)=>fc(b)/DISH[b][6]-fc(a)/DISH[a][6]),o=S.open;
+ return head('Меню и прибыль')+(o?`<section class="rec"><div><h2>${DISH[o][0]}: состав порции</h2><ul class="list">${ents(DISH[o][3]).map(([k,q])=>`<li><span>${ING[k][0]}, ${ING[k][1]==='шт'?q+' шт':f(q*1000)+(ING[k][1]==='л'?' мл':' г')}</span><span class="n">${f(q*S.ing[k].p,1)} Kč</span></li>`).join('')}<li><b>Себестоимость</b><b class="n">${f(cost(o),1)} Kč</b></li></ul></div><div><h2><label for="pr">Цена в меню</label></h2><p class="big" id="pv"></p><input type="range" id="pr" min="${Math.round(DISH[o][1]*.7)}" max="${Math.round(DISH[o][1]*1.5)}" value="${S.price[o]}"><p id="pi" style="min-height:4.5em"></p><div class="row" style="margin-top:12px"><button class="btn p" data-a="price">Сохранить цену</button><button class="btn" data-a="close">Закрыть</button></div></div></section>`:'<p class="mut" style="margin-bottom:12px">Нажмите на блюдо, чтобы увидеть состав и подобрать цену.</p>')+
+ `<table class="stack"><thead><tr><th>Блюдо<th class="n">Цена<th class="n">Себестоимость<th class="n">Фудкост<th class="n">Заработок с порции<th class="n">Продано в декабре<th class="n">Хватит порций</tr></thead><tbody>${ds.map(d=>{const b=fc(d)>DISH[d][6],p=portions(d,r);return`<tr><td><button class="dish" data-a="dish" data-k="${d}">${DISH[d][0]}</button><td class="n">${kc(S.price[d])}<td class="n">${f(cost(d),1)} Kč<td class="n">${b?`<span class="tag b">${pc(fc(d))}, выше нормы</span>`:pc(fc(d))}<td class="n">${kc(net(d)-cost(d))}<td class="n">${f(DISH[d][5]+sold(d))}<td class="n">${p<8?`<span class="bad">${p}</span>`:p}</tr>`}).join('')}</tbody></table><p class="mut sm" style="margin-top:14px">Фудкост и заработок считаются от цены без НДС: 12 % на еду, 21 % на напитки.</p>`},
+team(){return head('Смены, 14–20 декабря')+`<div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>Зарплата за неделю</span><b>${kc(wages())}</b><span>с отчислениями работодателя 33,8 %</span></div><div><span>Часов в графике</span><b>${f(sum(S.rota,r=>sum(r,x=>SH[x][1])))}</b><span>на ${STAFF.length} сотрудников</span></div></div>
+ <div class="scroll"><table class="rota"><thead><tr><th>Сотрудник${DAY.map(d=>`<th>${d}`).join('')}<th class="n">Часы</tr></thead><tbody>${STAFF.map((s,i)=>`<tr><td><b style="font-weight:600">${s[0]}</b><br><span class="sm mut">${s[1]}</span>${S.rota[i].map((x,j)=>`<td><button class="sh s${x}" data-a="shift" data-k="${i}" data-d="${j}" aria-label="${s[0]}, ${DAY[j]}: ${SH[x][0]}">${SH[x][0]}</button>`).join('')}<td class="n">${sum(S.rota[i],x=>SH[x][1])}</tr>`).join('')}<tr><td>Выходит / нужно${DAY.map((_,j)=>`<td style="text-align:center" class="${staffDay(j)<NEED[j]?'bad':''}">${staffDay(j)} / ${NEED[j]}`).join('')}<td></tr></tbody></table></div><p class="mut sm" style="margin-top:14px">Нажмите на ячейку, чтобы сменить смену. Красным отмечены дни, где людей не хватает.</p>`},
+fin(){const D=Object.keys(DISH),q=d=>DISH[d][5]+sold(d),r=sum(D,d=>net(d)*q(d)),c=sum(D,d=>cost(d)*q(d)),w=wages()*18/7,a=45000*18/31,e=21000*18/31,p=r-c-w-a-e;
+ const L=[['Выручка без НДС',r,''],['Продукты',c,'c'],['Зарплата',w,'c'],['Аренда',a,'c'],['Энергия и прочее',e,'c'],['Прибыль до налога',p,'t']];
+ return head('Финансы, 1–18 декабря')+`<p style="margin-bottom:18px;max-width:62ch">Из каждых 100 Kč выручки остаётся <b>${f(p/r*100,1)} Kč</b>. Измените цену блюда, закупку или смену, и расчёт обновится.</p>${L.map(l=>`<div class="pl ${l[2]}"><span>${l[0]}</span><i style="width:${Math.max(0,l[1]/r*100)}%"></i><span class="n">${l[2]==='c'?'−':''}${kc(l[1])}<span class="mut sm">, ${pc(l[1]/r)}</span></span></div>`).join('')}<p class="mut sm" style="margin-top:16px">Упрощённый управленческий расчёт для демо: продажи пересчитаны по текущим ценам и рецептам, зарплата взята по графику недели, аренда и энергия по долям месяца.</p>`}
+};
+const need=k=>{const q=ING[k][4]-S.ing[k].q;return ING[k][1]==='шт'?Math.ceil(q):Math.ceil(q*2)/2};
+function priceInfo(){const e=$('#pr');if(!e)return;const d=S.open,p=+e.value,m=(net(d,p)-net(d))*(DISH[d][5]+sold(d)),x=fc(d,p);$('#pv').textContent=kc(p);
+ $('#pi').innerHTML=`Фудкост <b class="${x>DISH[d][6]?'bad':''}">${pc(x)}</b> при норме до ${pc(DISH[d][6])}. Заработок с порции ${kc(net(d,p)-cost(d))}.${p!==S.price[d]?` При тех же продажах это ${m>0?'+':'−'}${kc(Math.abs(m))} за 1–18 декабря.`:''}`}
+function draw(){
+ $('#nav').innerHTML=NAV.map(([k,n])=>{const c={ord:S.ord.filter(o=>!o.s).length,buy:toBuy().length,menu:over().length}[k];return`<button data-a="go" data-k="${k}" ${S.v===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${n}${c?`<b>${c}</b>`:''}</button>`}).join('');
+ $('#view').innerHTML=V[S.v]();document.querySelectorAll('.stack td').forEach(c=>c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||'');
+ priceInfo();const t=$('#tour');t.hidden=S.tour<0;if(S.tour>=0)t.innerHTML=`<p><b>Шаг ${S.tour+1} из ${TOUR.length}.</b> ${TOUR[S.tour][1]}</p><div class="row"><button class="btn" data-a="tend">Закрыть</button><button class="btn p" data-a="tnext">${S.tour<TOUR.length-1?'Дальше':'Завершить'}</button></div>`;
+ if(document.activeElement!==$('#rname'))$('#rname').value=S.name;save()}
+function go(v){S.v=v;draw();scrollTo(0,0);$('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function dlg(){const r=free();for(const[d,n]of ents(draft.i))for(const[k,q]of ents(DISH[d][3]))r[k]-=q*n;const s=total(draft);
+ $('#dlg').innerHTML=`<div class="top"><h2 style="margin:0">Новый заказ</h2><label class="row">Стол <select class="in" id="dt">${TB.map(([t])=>`<option ${t===draft.t?'selected':''}>${t}</option>`).join('')}</select></label></div>${Object.keys(DISH).map(d=>{const p=portions(d,r),n=draft.i[d]||0;return`<div class="pick"><div>${DISH[d][0]}<p class="sm ${p<8?'bad':'mut'}">${kc(S.price[d])}, ${p?'ещё '+p+' порц.':'закончилось'}</p></div><div class="st"><button data-a="dec" data-k="${d}" aria-label="Убрать: ${DISH[d][0]}" ${n?'':'disabled'}>−</button><b>${n}</b><button data-a="inc" data-k="${d}" aria-label="Добавить: ${DISH[d][0]}" ${p?'':'disabled'}>+</button></div></div>`}).join('')}<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-a="dx">Отмена</button><button class="btn p" data-a="place" ${s?'':'disabled'}>На кухню, ${kc(s)}</button></div>`}
+const openNew=t=>{draft={t:t||TB.map(x=>x[0]).find(x=>!S.ord.some(o=>o.t===x))||1,i:{}};dlg();$('#dlg').showModal()};
+const A={go(k,d){if(d)S.open=d;go(k)},new(){openNew()},table(k){S.ord.some(o=>o.t===+k)?go('ord'):openNew(+k)},
+ step(k){const o=S.ord.find(o=>o.id===+k),s=o.s;act(()=>{if(s===0)for(const[d,n]of ents(o.i))for(const[i,q]of ents(DISH[d][3]))S.ing[i].q=Math.max(0,S.ing[i].q-q*n);
+  if(s===2){S.rev+=total(o);S.chk++;for(const[d,n]of ents(o.i))S.live[d]=(S.live[d]||0)+n;S.ord=S.ord.filter(x=>x!==o)}else o.s++},s===0?`Стол ${o.t}: продукты списаны со склада`:s===1?`Стол ${o.t}: можно подавать`:`Стол ${o.t}: оплачено ${kc(total(o))}`)},
+ send(s){act(()=>{S.note='';S.po.unshift({id:S.pon++,s:+s,done:false,l:toBuy().filter(k=>ING[k][6]===+s).map(k=>({k,q:need(k),p:S.ing[k].p}))})},'Заказ создан: '+SUP[s])},
+ recv(id){const p=S.po.find(p=>p.id===+id);if(p.l.some(l=>!(l.p>0)))return toast('Укажите цену больше нуля');act(()=>{const was=over(),up=p.l.filter(l=>l.p>S.ing[l.k].p);for(const l of p.l){S.ing[l.k].q+=l.q;S.ing[l.k].p=l.p}p.done=true;const nw=over().filter(d=>!was.includes(d));S.note=up.length?`Подорожало: ${up.map(l=>ING[l.k][0]).join(', ')}. ${nw.length?'Выше нормы фудкоста теперь: '+nw.map(d=>DISH[d][0]).join(', ')+'.':'Себестоимость блюд пересчитана.'}`:''},'Поставка принята, остатки обновлены')},
+ dish(k){S.open=k;draw();scrollTo(0,0)},close(){S.open=null;draw()},price(){const v=+$('#pr').value;act(()=>{S.price[S.open]=v},`${DISH[S.open][0]}: новая цена ${kc(v)}`)},
+ shift(i,j){act(()=>{S.rota[i][j]=(S.rota[i][j]+1)%4},`${STAFF[i][0]}, ${DAY[j]}: смена изменена`);$(`[data-a=shift][data-k="${i}"][data-d="${j}"]`)?.focus()},
+ undo(){if(undo){S=JSON.parse(undo);undo=null;draw();$('#toast').hidden=true}},reset(){const b=JSON.stringify(S),n=S.name;S=fresh();S.name=n;undo=b;draw();toast('Демо возвращено к началу',1)},
+ tour(){S.tour=0;go('day')},tend(){S.tour=-1;draw()},tnext(){S.tour=S.tour<TOUR.length-1?S.tour+1:-1;S.tour<0?draw():go(TOUR[S.tour][0])},
+ inc(k){draft.i[k]=(draft.i[k]||0)+1;redo('inc',k)},dec(k){if(!--draft.i[k])delete draft.i[k];redo('dec',k)},dx(){$('#dlg').close()},
+ place(){$('#dlg').close();act(()=>{S.ord.push({id:S.next++,t:draft.t,s:0,m:0,i:draft.i})},`Стол ${draft.t}: заказ на кухне`)}};
+const redo=(a,k)=>{const y=$('#dlg').scrollTop;dlg();$('#dlg').scrollTop=y;$(`#dlg [data-a=${a}][data-k=${k}]`)?.focus({preventScroll:true})};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.k,b.dataset.d)});
+addEventListener('input',e=>{const t=e.target;if(t.id==='rname'){S.name=t.value;save()}else if(t.id==='pr')priceInfo();else if(t.id==='dt')draft.t=+t.value;else if(t.id==='sq'){S.q=t.value;const c=t.selectionStart;draw();$('#sq').focus();$('#sq').setSelectionRange(c,c)}
+ else if(t.dataset.po){S.po.find(p=>p.id===+t.dataset.po).l.find(l=>l.k===t.dataset.i).p=+t.value;save()}});
+const start=d=>{if(ok(d))S=d;else try{const x=JSON.parse(localStorage.getItem(KEY));if(ok(x))S=x}catch{}draw()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
