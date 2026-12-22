@@ -115,7 +115,7 @@ let fr=[],set='',count=0,last='';
 const pick=()=>{const v=$('view'),s=v.clientWidth>v.clientHeight?'w':'p';if(s===set)return;set=s;fr=[];count=0;last='';load(s)};
 async function load(s){for(let k=0;k<PACKS;k++){try{const list=await(await fetch(`film/${s}${k}.json`)).json();if(s!==set)return;
   await Promise.all(list.map(([i,b])=>new Promise(ok=>{const u=atob(b),a=new Uint8Array(u.length);for(let j=0;j<u.length;j++)a[j]=u.charCodeAt(j);const m=new Image();m.onload=()=>{if(s===set){fr[i]=m;count++;last=''}ok()};m.onerror=ok;m.src=URL.createObjectURL(new Blob([a],{type:'image/webp'}))})))}catch(e){}
-  $('bar').style.transform=`scaleX(${(k+1)/PACKS})`}$('bar').style.opacity=0}
+  $('bar').style.transform=`scaleX(${(k+1)/PACKS})`}$('bar').style.opacity=0;if(!count&&s==='w'){set='p';load('p')}}
 const paint=f=>{let a=-1,b=-1;for(let i=Math.floor(f);i>=0;i--)if(fr[i]){a=i;break}for(let i=Math.floor(f)+1;i<N;i++)if(fr[i]){b=i;break}if(a<0)a=b;if(a<0)return;if(b<0)b=a;
   let u=b>a?(f-a)/(b-a):0;if(b-a>1)u=Math.round(u);const key=a+' '+b+' '+u.toFixed(2);if(key===last)return;last=key;
   const m=fr[a];if(cv.width!==m.naturalWidth){cv.width=m.naturalWidth;cv.height=m.naturalHeight}cx.globalAlpha=1;cx.drawImage(u>=1?fr[b]:m,0,0);if(u>.02&&u<1){cx.globalAlpha=u;cx.drawImage(fr[b],0,0)}};
