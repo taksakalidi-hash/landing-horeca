@@ -14,7 +14,7 @@ hero=bpy.data.objects.new('hero',None); bpy.context.collection.objects.link(hero
 b=ball(0,0,0,.165,FR); b.modifiers[0].render_levels=2; b.rotation_euler=(0,0,0); b.parent=hero; st=stem(0,0,.12,.52,-.16,.07); st.parent=hero
 # стол, подставка, фон
 lathe('stand',[(.001,-.86),(.62,-.86),(.66,-.83),(.60,-.78),(.26,-.70),(.13,-.55),(.12,-.36),(.20,-.20),(.40,-.12),(1.56,-.09),(1.66,-.05),(1.67,.015),(1.63,.01),(1.55,-.02),(.001,-.02)],mat('gold',(.80,.42,.16),.22,1),128,sub=1)
-bpy.ops.mesh.primitive_plane_add(size=160,location=(0,0,-.86)); bpy.context.object.data.materials.append(mat('table',(.085,.003,.010),.22,0,Coat_Weight=.4))
+bpy.ops.mesh.primitive_plane_add(size=160,location=(0,0,-.86)); bpy.context.object.data.materials.append(mat('table',(.085,.003,.010),.34,0,Specular_IOR_Level=.12))
 nt=s.world.node_tree; tc=nt.nodes.new('ShaderNodeTexCoord'); sp=nt.nodes.new('ShaderNodeSeparateXYZ'); rp=nt.nodes.new('ShaderNodeValToRGB'); mr=nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=-1
 nt.links.new(tc.outputs['Generated'],sp.inputs[0]); nt.links.new(sp.outputs[2],mr.inputs[0]); nt.links.new(mr.outputs[0],rp.inputs[0]); nt.links.new(rp.outputs[0],nt.nodes['Background'].inputs[0]); nt.nodes['Background'].inputs[1].default_value=1
 el=rp.color_ramp.elements; el[0].position=.42; el[0].color=(.05,.002,.007,1); el[1].position=1; el[1].color=(.035,.006,.012,1); e_=el.new(.52); e_.color=(.21,.016,.022,1); e_=el.new(.66); e_.color=(.065,.004,.010,1)
@@ -25,10 +25,11 @@ q=np.random.default_rng(11)
 for i in range(150):
     a=q.uniform(0,6.283); r=q.uniform(8,17); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=q.uniform(.025,.075),location=(r*math.cos(a),r*math.sin(a),q.uniform(-.4,20))); bpy.context.object.data.materials.append(E3[i%3])
 # сахарная пыль
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); _i=bpy.context.object; IV=[np.array(v.co) for v in _i.data.vertices]; IF=[tuple(f.vertices) for f in _i.data.polygons]; bpy.data.objects.remove(_i)
 V,F=[],[]
 for i in range(900):
     a=q.uniform(0,6.283); r=q.uniform(.25,3.4)**1.0; p=np.array([r*math.cos(a),r*math.sin(a),q.uniform(.5,15.5)]); d=q.uniform(.004,.013); k=len(V)
-    V+= [tuple(p+np.array(v)*d) for v in((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1))]; F+=[(k,k+1,k+2),(k,k+3,k+1),(k,k+2,k+3),(k+1,k+3,k+2)]
+    V+=[tuple(p+v*d*1.25) for v in IV]; F+=[tuple(k+j for j in f) for f in IF]
 me=bpy.data.meshes.new('dust'); me.from_pydata(V,[],F); dust=bpy.data.objects.new('dust',me); bpy.context.collection.objects.link(dust); me.materials.append(mat('sug',(.95,.90,.86),.4))
 # летящие продукты
 SH=mat('egg',(.86,.62,.43),.35,0,Subsurface_Weight=.1); BU=mat('but',(.95,.72,.25),.35,0,Subsurface_Weight=.15); NU=mat('nut',(.36,.15,.05),.4)
@@ -50,7 +51,7 @@ for i in range(40):
     for j in range(20): z_=i/39*6; r=.085+.030*math.exp(-z_*5)+.012*math.sin(z_*3); P[i,j]=(r*math.cos(j/19*6.2832)+.02*math.sin(z_*2),r*math.sin(j/19*6.2832),z_)
 jet=grid('jet',P,GL,sub=1)
 # свет
-def lt(loc,size,pw,col,to): return area(loc,size,pw,col,to)
+def lt(loc,size,pw,col,to): l=area(loc,size,pw,col,to); l.visible_camera=False; return l
 lt((-5,-3.5,6.5),2.6,900,(1,.80,.62),(0,0,.8)); lt((5.5,3.5,4),2.2,700,(1,.36,.30),(0,0,.8)); lt((1,6,5.5),3,420,(1,.72,.50),(0,0,1)); lt((3,-7,2.5),3,150,(1,.75,.70),(0,0,.7))
 hl=[(lt((0,0,0),.9,34,(1,.84,.70),(0,0,-1)),(-1.0,-1.0,1.1)),(lt((0,0,0),.7,42,(1,.42,.30),(0,0,-1)),(1.1,1.0,.5)),(lt((0,0,0),.5,16,(1,.80,.60),(0,0,-1)),(-.7,1.2,.9))]
 for l,o in hl: l.rotation_euler=(Vector((0,0,0))-Vector(o)).to_track_quat('-Z','Y').to_euler()

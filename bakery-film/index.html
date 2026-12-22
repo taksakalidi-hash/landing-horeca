@@ -35,6 +35,7 @@ header .btn{min-height:44px;padding:0 20px}
 .say p{font-size:clamp(18px,1.6vw,24px);margin-top:14px;text-shadow:0 1px 14px #1a0104}
 @media(min-aspect-ratio:1/1){.say{text-align:left;right:auto;width:42vw;bottom:9svh}.say h1{font-size:6.3vw}.say h2{font-size:4.7vw;line-height:1.02}#c5{left:auto;right:0;width:33vw}#shade{height:100%;background:linear-gradient(75deg,#1a0104c9,#1a010466 30%,#0000 52%)}}
 #bar{left:0;bottom:0;height:4px;width:100%;background:#fff;transform-origin:0 0;transform:scaleX(0);transition:opacity .6s}
+html:not(.ready){overflow:hidden}html:not(.ready) #go{display:none}.ready #bar,.ready #wait{opacity:0}#wait{left:0;right:0;bottom:16px;text-align:center;font-size:15px;transition:opacity .4s}
 #go{left:50%;bottom:16px;width:2px;height:34px;margin-left:-1px;background:linear-gradient(#fff0,#fff);animation:go2 1.8s infinite}@keyframes go2{0%{transform:scaleY(0);transform-origin:0 0}50%{transform:none;transform-origin:0 0}51%{transform-origin:0 100%}100%{transform:scaleY(0);transform-origin:0 100%}}
 .band{padding:clamp(64px,9vw,130px) var(--g)}
 .in{max-width:1240px;margin:auto}
@@ -87,7 +88,7 @@ footer{background:var(--mint);padding:0 var(--g) 34px}footer p{max-width:1240px;
   <div class="say" id="c4"><h2>Глазурь льём тёплой</h2></div>
   <div class="say" id="c5"><h2>И ваш кусочек</h2></div>
   <header><b id="logo">Косточка</b><a href="#shop">Прилавок</a><a href="#where">Адрес</a><a class="btn" href="#order">Заказать торт</a></header>
-  <div id="go"></div><div id="bar"></div>
+  <div id="go"></div><div id="wait">Загружаем кино <b id="pct">0</b>%</div><div id="bar"></div>
 </div></section>
 
 <section class="band" id="order"><div class="in">
@@ -109,18 +110,36 @@ footer{background:var(--mint);padding:0 var(--g) 34px}footer p{max-width:1240px;
 <footer><p>Это сайт-пример AX Studio. Пекарня, цены и адрес выдуманы.</p></footer>
 <script>{
 const $=i=>document.getElementById(i),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
-// ————— фильм: 132 кадра, прокрутка их перематывает —————
-// Кадры лежат пачками film/p0.json… (телефон) и film/w0.json… (компьютер): первая пачка — редкие кадры, дальше — промежуточные.
-const N=132,PACKS=6,cv=$('cv'),cx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let fr=[],set='',count=0,last='';
-const pick=()=>{const v=$('view'),s=v.clientWidth>v.clientHeight?'w':'p';if(s===set)return;set=s;fr=[];count=0;last='';load(s)};
-async function load(s){for(let k=0;k<PACKS;k++){try{const list=await(await fetch(`film/${s}${k}.json`)).json();if(s!==set)return;
-  await Promise.all(list.map(([i,b])=>new Promise(ok=>{const u=atob(b),a=new Uint8Array(u.length);for(let j=0;j<u.length;j++)a[j]=u.charCodeAt(j);const m=new Image();m.onload=()=>{if(s===set){fr[i]=m;count++;last=''}ok()};m.onerror=ok;m.src=URL.createObjectURL(new Blob([a],{type:'image/webp'}))})))}catch(e){}
-  $('bar').style.transform=`scaleX(${(k+1)/PACKS})`}$('bar').style.opacity=0;if(!count&&s==='w'){set='p';load('p')}}
-const paint=f=>{let a=-1,b=-1;for(let i=Math.floor(f);i>=0;i--)if(fr[i]){a=i;break}for(let i=Math.floor(f)+1;i<N;i++)if(fr[i]){b=i;break}if(a<0)a=b;if(a<0)return;if(b<0)b=a;
-  let u=b>a?(f-a)/(b-a):0;if(b-a>1)u=Math.round(u);const key=a+' '+b+' '+u.toFixed(2);if(key===last)return;last=key;
-  const m=fr[a];if(cv.width!==m.naturalWidth){cv.width=m.naturalWidth;cv.height=m.naturalHeight}cx.globalAlpha=1;cx.drawImage(u>=1?fr[b]:m,0,0);if(u>.02&&u<1){cx.globalAlpha=u;cx.drawImage(fr[b],0,0)}};
-new ResizeObserver(pick).observe($('view'));pick();
+// ————— фильм: прокрутка перематывает кадры —————
+// film/p*.json — телефон, film/w*.json — компьютер. Сначала качаем все кадры, потом разрешаем листать.
+// Распакованными держим только кадры рядом с текущим: их готовит браузер в фоне, поэтому прокрутка не ждёт.
+const N=132,PACKS=6,AHEAD=10,BEHIND=5,KEEP=14,cv=$('cv'),cx=cv.getContext('2d',{alpha:false}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+let blobs=[],full=new Map(),small=new Map(),busy=new Set(),set='',last='',head=0,dir=1,got=0;
+const go=()=>root.classList.add('ready');
+const drop=()=>{for(const m of[full,small]){m.forEach(b=>b.close&&b.close());m.clear()}busy.clear();blobs=[];got=0;last=''};
+const pick=()=>{const v=$('view'),s=v.clientWidth>v.clientHeight?'w':'p';if(s!==set){set=s;drop();load(s)}};
+const unpack=(b,o)=>o?createImageBitmap(b,o).catch(()=>createImageBitmap(b)):createImageBitmap(b);
+const rest=()=>new Promise(r=>setTimeout(r));
+async function load(s){
+  for(let k=0;k<PACKS;k++){try{const list=await(await fetch(`film/${s}${k}.json`)).json();if(s!==set)return;
+    for(let n=0;n<list.length;n++){const[i,t]=list[n],u=atob(t),a=new Uint8Array(u.length);for(let j=0;j<u.length;j++)a[j]=u.charCodeAt(j);blobs[i]=new Blob([a],{type:'image/webp'});got++;if(i===0)feed();if(n%4===3){await rest();if(s!==set)return}}}catch(e){}
+    $('pct').textContent=Math.round((k+1)/PACKS*100);$('bar').style.transform=`scaleX(${(k+1)/PACKS})`}
+  // мелкие копии каждого 6-го кадра: запас на случай очень резкого свайпа
+  await Promise.all(Array.from({length:Math.ceil(N/6)},(_,k)=>k*6).filter(i=>blobs[i]).map(i=>unpack(blobs[i],{resizeWidth:s==='w'?480:270,resizeQuality:'medium'}).then(b=>{s===set?small.set(i,b):b.close()}).catch(()=>{})));
+  if(s!==set)return;feed();go()}
+function feed(){const s=set,c=Math.round(head);
+  full.forEach((b,i)=>{if(Math.abs(i-c)>KEEP){b.close();full.delete(i)}});
+  for(let d=0;d<=AHEAD&&busy.size<3;d++)for(const i of d?[c+d*dir,...(d<=BEHIND?[c-d*dir]:[])]:[c]){
+    if(busy.size>=3||!blobs[i]||full.has(i)||busy.has(i))continue;busy.add(i);
+    unpack(blobs[i]).then(b=>{if(s!==set)return b.close();busy.delete(i);full.set(i,b);last='';feed()}).catch(()=>{if(s===set){busy.delete(i);delete blobs[i]}})}}
+const near=f=>{let r=null,q=1e9;full.forEach((b,i)=>{const d=Math.abs(i-f);if(d<q){q=d;r=b}});if(q>3)small.forEach((b,i)=>{const d=Math.abs(i-f);if(d<q-2){q=d;r=b}});return r};
+const paint=f=>{if(Math.abs(f-head)>.01)dir=f>head?1:-1;if(Math.round(f)!==Math.round(head)){head=f;feed()}head=f;
+  const i=Math.floor(f),u=f-i,a=full.get(i),b=full.get(i+1),mix=a&&b&&u>.03&&u<.97,m=mix?a:(u<.5?a:b)||near(f);if(!m)return;
+  const key=(mix?i+u.toFixed(2):'')+m.width+'/'+(mix?'':[...full].find(x=>x[1]===m)?.[0]??'s'+f.toFixed(0));if(key===last)return;last=key;
+  if(m.width>cv.width||cv.dataset.s!==set){cv.dataset.s=set;cv.width=m.width;cv.height=m.height}
+  cx.globalAlpha=1;cx.drawImage(m,0,0,cv.width,cv.height);if(mix){cx.globalAlpha=u;cx.drawImage(b,0,0,cv.width,cv.height)}};
+setTimeout(go,15000);document.querySelector('header').addEventListener('click',go);
+history.scrollRestoration='manual';new ResizeObserver(pick).observe($('view'));pick();
 const CAP=[[-1,-.5,.05,.10],[.13,.17,.21,.25],[.26,.30,.33,.37],[.42,.46,.53,.57],[.59,.62,.67,.71],[.83,.86,.91,.94]];
 const scene=(p,n)=>{const idle=calm?0:(1-Math.cos(n/2600))/2*9*(1-seg(p,0,.05));paint(Math.max(idle,clamp(p/.985)*(N-1)));
   CAP.forEach(([a,b,c,d],i)=>{const x=seg(p,a,b),y=seg(p,c,d),s=$('c'+i).style,o=x-y;s.opacity=o;s.visibility=o<.01?'hidden':'visible';s.transform=`translateY(${70*(1-x)-70*y}px) scale(${.9+.1*x+.12*y})`});
