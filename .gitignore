@@ -4,3 +4,5 @@ ad-video-test/mix.wav
 ad-video-test/*.mp4
 ad-video-reels/mix.wav
 ad-video-reels/*.mp4
+ad-video-own/mix.wav
+ad-video-own/*.mp4
