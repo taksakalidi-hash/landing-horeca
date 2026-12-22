@@ -33,6 +33,7 @@ header .btn{min-height:44px;padding:0 20px}
 .say h1,.say h2{font-size:clamp(38px,8.4vw,132px);line-height:.98;text-shadow:0 4px 40px #1a0104b0}
 .say h1{font-size:min(15.4vw,210px);letter-spacing:-.02em}
 .say p{font-size:clamp(18px,1.6vw,24px);margin-top:14px;text-shadow:0 1px 14px #1a0104}
+@media(min-aspect-ratio:1/1){.say{text-align:left;right:auto;width:42vw;bottom:9svh}.say h1{font-size:6.3vw}.say h2{font-size:4.7vw;line-height:1.02}#c5{left:auto;right:0;width:33vw}#shade{height:100%;background:linear-gradient(75deg,#1a0104c9,#1a010466 30%,#0000 52%)}}
 #bar{left:0;bottom:0;height:4px;width:100%;background:#fff;transform-origin:0 0;transform:scaleX(0);transition:opacity .6s}
 #go{left:50%;bottom:16px;width:2px;height:34px;margin-left:-1px;background:linear-gradient(#fff0,#fff);animation:go2 1.8s infinite}@keyframes go2{0%{transform:scaleY(0);transform-origin:0 0}50%{transform:none;transform-origin:0 0}51%{transform-origin:0 100%}100%{transform:scaleY(0);transform-origin:0 100%}}
 .band{padding:clamp(64px,9vw,130px) var(--g)}
