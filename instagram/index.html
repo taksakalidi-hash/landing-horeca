@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новый Instagram AX Studio</title>
+<meta name="claude:search" content="Пакет переделки Instagram-профиля AX Studio: макет профиля в телефоне, три варианта описания с кнопкой копирования, аватар, обложки хайлайтов, девять постов с подписями и порядок публикации. Тёмный сливовый фон, золото.">
+<style>
+@font-face{font-family:T;font-weight:400;src:url(fonts/inter-tight-cyrillic-400-normal.woff2);unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:T;font-weight:400;src:url(fonts/inter-tight-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:T;font-weight:500;src:url(fonts/inter-tight-cyrillic-500-normal.woff2);unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:T;font-weight:500;src:url(fonts/inter-tight-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#170C1C;color:#fbf6fc;font:400 17px/1.55 T,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(36px,6vw,76px) max(16px,calc(50vw - 580px))}
+h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:21px}
+p{margin:0 0 14px;max-width:66ch}.dim{opacity:.76}img{display:block;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:clamp(28px,5vw,70px);align-items:start}
+.gold{background:#E8B85A;color:#170C1C}.cream{background:#F6E7C8;color:#170C1C}
+button{font:500 16px/1.2 T,sans-serif;min-height:44px;padding:10px 18px;border-radius:22px;border:0;background:#E8B85A;color:#170C1C;cursor:pointer}
+.gold button,.cream button{background:#170C1C;color:#F6E7C8}:focus-visible{outline:3px solid #fff;outline-offset:2px}.cream :focus-visible,.gold :focus-visible{outline-color:#7a3b12}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tabs button{background:#33203c;color:#fbf6fc}.tabs button[aria-pressed=true]{background:#E8B85A;color:#170C1C}
+.fld{border-top:1px solid rgba(255,255,255,.2);padding:16px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}.fld>div{flex:1}.fld small,.cap small{display:block;font-size:14px;opacity:.76}.fld span{white-space:pre-line;overflow-wrap:anywhere}
+.ph{background:#fff;color:#111;border-radius:34px;overflow:hidden;font-size:14px;line-height:1.35;box-shadow:0 0 0 9px #000}.ph .top{padding:18px 16px 12px}
+.ph .u{font-weight:500;font-size:18px;margin-bottom:14px}.who{display:flex;gap:16px;align-items:center;margin-bottom:10px}.who img{width:84px;border-radius:50%}.who b{font-weight:500;font-size:15px}
+#pbio{white-space:pre-line;margin:2px 0 4px}.lnk{color:#00376b;font-weight:500}.act{display:flex;gap:6px;margin-top:12px}.act span{flex:1;text-align:center;background:#efefef;border-radius:8px;padding:8px;font-weight:500}
+.hls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px;text-align:center;font-size:13px}.hls img{aspect-ratio:1;object-fit:cover;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.grid img{aspect-ratio:3/4;object-fit:cover}
+.post{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,4vw,48px);padding:32px 0;border-top:1px solid rgba(23,12,28,.25)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px}.strip img{flex:0 0 100%;scroll-snap-align:start;object-fit:contain}
+.cap .txt{white-space:pre-line;margin-bottom:16px;max-width:60ch}
+.sts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+ol{padding-left:22px;margin:0;max-width:70ch}li{margin-bottom:12px}
+@media(max-width:820px){.two,.post{grid-template-columns:minmax(0,1fr)}.ph{max-width:390px;width:100%;margin:auto}.strip{max-width:380px}.sts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header class="two"><div><h1>Ваш Instagram, каким он станет</h1><p>Скопируйте тексты в настройки профиля, картинки выложите по порядку. Выберите описание и посмотрите, как оно выглядит в телефоне.</p>
+<div class="tabs" id="tabs"></div><p class="dim" id="why"></p><div id="flds"></div></div>
+<div class="ph"><div class="top"><div class="u">taksakalidi.aleks</div><div class="who"><img src="avatar.jpg" alt="Аватар"><div><b id="pname"></b><br><span style="color:#666">Веб-дизайнер</span></div></div><div id="pbio"></div><div class="lnk">Посмотреть, как это работает</div><div class="act"><span>Подписаться</span><span>Написать</span></div><div class="hls" id="hls"></div></div><div class="grid" id="grid"></div></div></header>
+<section class="gold"><h2>В каком порядке делать</h2><ol>
+<li>Проверьте, что аккаунт профессиональный. Поставьте имя, описание, категорию, ссылку и аватар.</li>
+<li>Выложите пять сторис и соберите из них хайлайты с готовыми обложками.</li>
+<li>Публикуйте посты с девятого по первый, по одному или два в день. Тогда сетка сложится как в макете.</li>
+<li>Закрепите третий пост, потом второй, потом первый. Если порядок вышел другим, открепите и повторите.</li>
+<li>Старые личные посты, которые не про сайты, уберите в архив. Удалять не нужно.</li>
+<li>На постах с картинками ИИ включите пометку «Создано ИИ» при публикации.</li></ol></section>
+<section class="cream"><h2>Девять постов с подписями</h2><p>Первые три закрепляются. Карусели листаются вбок.</p><div id="posts"></div></section>
+<section><h2>Сторис для хайлайтов</h2><p class="dim">Цены, Как работаю, Примеры, Обо мне, Вопросы.</p><div class="sts" id="sts"></div></section>
+<section style="background:#0c0610"><h2>Ответы в директ</h2><p class="dim">Сохраните как быстрые ответы. В первый вставьте ссылку на статью.</p><div id="quick"></div></section>
+<script>{
+const HL=[['1-ceny','Цены'],['2-kak-rabotayu','Как работаю'],['3-primery','Примеры'],['4-obo-mne','Обо мне'],['5-voprosy','Вопросы']],$=i=>document.getElementById(i);
+const D={
+"name":["Александр | Сайты для бизнеса","Александр | Сайты для салонов","AX Studio | Сайты для бизнеса"],
+"bio":[
+ {"t":"Основное","why":"Для кого, что изменится, цена и что делать. Советую его.","v":"Клиент сразу видит цены, фото и адрес\nСайты для салонов, барбершопов, кафе\nОт 390 €, 3 рабочих дня после фото и цен\nБесплатное демо: ДЕМО в директ"},
+ {"t":"Через боль","why":"Если почти весь трафик идёт с рилса про барбера.","v":"Клиент спросил цену и ушёл? Делаю страницу, где всё видно сразу\nСалоны, мастера, кафе. От 390 €\nПокажу вашу бесплатно: ДЕМО в директ"},
+ {"t":"Личное","why":"Если подписчики в основном знакомые и коллеги с кухни.","v":"10 лет был поваром, теперь делаю сайты салонам, мастерам и кафе\nЦены, фото и адрес на одной странице\nБесплатное демо: ДЕМО в директ"}],
+"link":"https://claude.ai/artifact/LxCAzYf3iTJxS42nYnEjqX",
+"linkTitle":"Посмотреть, как это работает",
+"quick":[
+ {"k":"ЦЕНА","v":"Держите статью о том, куда пропадают клиенты, которые спросили цену. В конце проверка профиля на 5 минут.\n[ссылка на статью]\n\nЕсли вы спрашивали о цене сайта: от 390 €, с записью от 590 €.\n\nПройдите проверку и напишите, сколько пунктов не сошлось. Бесплатно подскажу, что поправить."},
+ {"k":"ДЕМО","v":"Здравствуйте! Это Александр. Профиль ваш вижу, присылать ничего не нужно.\n\nОдин вопрос: какая услуга у вас главная? Поставлю её первой. Демо пришлю сюда на следующий рабочий день."}],
+"posts":[
+ {"n":1,"pin":1,"title":"Рилс «Клиент спросил цену и ушёл»","files":["posts/1-reel-cover.jpg"],"kind":"рилс, 38 секунд","v":"Клиент спросил цену, пока вы работали. Вечером вы ответили, а он уже записан к другому.\n\nВы стригли, ответить не могли. А он ждать не стал.\n\nЯ написал статью, куда пропадают такие клиенты. Внутри проверка профиля за 5 минут, можно пройти прямо с телефона.\n\nНапишите ЦЕНА в директ, пришлю.\n\nРолик сделан с помощью ИИ, барбер и переписка придуманы для примера.\n\n#барбершоп #бьютимастер #малыйбизнес"},
+ {"n":2,"pin":1,"title":"Карусель «Сайт за 3 рабочих дня»","files":7,"kind":"карусель, 7 слайдов","v":"Сколько стоит сайт и что от вас нужно. Всё по шагам, с ценами.\n\nОт вас 15–20 минут: прислать фото и цены. Остальное делаю я. Сначала показываю демо, и до него вы ничего не платите.\n\nЕсть вопрос, которого нет на слайдах? Спросите в комментариях.\n\nА чтобы увидеть свою страницу, напишите ДЕМО в директ.\n\nФото на четвёртом слайде сделано ИИ по моему снимку.\n\n#сайтдлябизнеса #созданиесайтов #малыйбизнес"},
+ {"n":3,"pin":1,"title":"Карусель «10 лет был поваром»","files":6,"kind":"карусель, 6 слайдов","v":"Десять лет я был поваром. Теперь делаю сайты.\n\nНа кухне быстро понимаешь: гостя можно потерять на мелочи, и он тебе об этом не скажет. Просто больше не придёт.\n\nС записью так же. Человек спросил цену, не дождался и ушёл. Молча.\n\nСейчас набираю первых трёх клиентов. Скидка 30% за разрешение показать ваш сайт как пример. Напишите ДЕМО в директ.\n\nКартинки сделаны ИИ по моим фото.\n\n#историямастера #сайтдлябизнеса #малыйбизнес"},
+ {"n":4,"title":"«36 человек в месяц»","files":["posts/4-schitaem.jpg"],"kind":"картинка","v":"Возьмите свой телефон и посчитайте за вчера: сколько человек спросили цену и сколько из них записались.\n\nВ моём примере 5 вопросов в день, трое из десяти уходят, месяц 24 рабочих дня. Получается 36 человек. При чеке 35 € это около 1 260 €.\n\nУ вас цифры другие. Может, и меньше. Но пока не посчитаешь, не узнаешь.\n\nНапишите ЦЕНА в директ, пришлю статью с расчётом.\n\n#малыйбизнес #салонкрасоты #бьютимастер"},
+ {"n":5,"title":"«Три вопроса»","files":["posts/5-tri-voprosa.jpg"],"kind":"картинка","v":"Сколько стоит? Где вы? Можно записаться?\n\nОткройте директ и посмотрите последние десять переписок. Сколько из них начались с одного из этих вопросов?\n\nНапишите число в комментариях, интересно сравнить.\n\n#бьютимастер #барбершоп #маникюр"},
+ {"n":6,"title":"«Instagram остаётся»","files":["posts/6-instagram-ostaetsya.jpg"],"kind":"картинка","v":"«Мне хватает Instagram». Понимаю и не спорю.\n\nРаботы в профиле видно, людям нравится. Только прайс лежит в хайлайтах, адрес в описании, а запись в переписке. Чтобы собрать всё вместе, человеку надо постараться.\n\nСсылка в шапке делает это за него.\n\nКак выглядело бы у вас? Напишите ДЕМО в директ, покажу бесплатно.\n\nФото сделано ИИ.\n\n#пекарня #кафе #сайтдлябизнеса"},
+ {"n":7,"title":"«Сайт сам клиентов не приведёт»","files":["posts/7-bez-illyuziy.jpg"],"kind":"картинка","v":"Странно слышать это от человека, который делает сайты. Но так и есть.\n\nЕсли о вас никто не знает, страница не поможет. Сначала нужны люди: Instagram, карты, сарафанное радио.\n\nА вот если вам уже пишут «сколько стоит» и пропадают, тут страница работает. Человек уже знает цену и сразу пишет, когда хочет прийти.\n\nКак у вас: мало пишут или пишут и пропадают?\n\n#малыйбизнес #созданиесайтов #бьютимастер"},
+ {"n":8,"title":"«Запись приходит сама»","files":["posts/8-do-posle.jpg"],"kind":"картинка","v":"Клиент открывает страницу, выбирает стрижку и субботу, 16:30. Вам в WhatsApp приходит готовое сообщение: услуга, день, время.\n\nВы его увидите, когда освободятся руки. Отвечать «сколько стоит» уже не нужно.\n\nЭто пакет «Запись», от 590 €. Напишите ДЕМО в директ, покажу на вашем профиле.\n\nФото сделано ИИ.\n\n#барбершоп #барбер #онлайнзапись"},
+ {"n":9,"title":"«Кому я не подойду»","files":["posts/9-komu-ne-podoydet.jpg"],"kind":"картинка","v":"Интернет-магазин не сделаю. Сайт на двадцать страниц тоже. Честно отправлю к другим.\n\nЯ делаю одну страницу, где видно цены, фото, адрес и запись. Для мастера, салона, кафе или сервиса обычно больше и не надо.\n\nНе уверены, ваш ли случай? Опишите бизнес в комментариях, отвечу прямо.\n\n#сайтдлябизнеса #малыйбизнес #созданиесайтов"}]
+};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const img=(s,a)=>{const e=el('img');e.src=s;e.alt=a;e.loading='lazy';return e};
+const copy=(v,l)=>{const b=el('button','',l||'Копировать');b.onclick=async()=>{try{await navigator.clipboard.writeText(v);b.textContent='Скопировано'}catch(e){b.textContent='Выделите текст вручную'}setTimeout(()=>b.textContent=l||'Копировать',1600)};return b};
+const fld=(k,v,n)=>{const r=el('div','fld'),d=el('div');d.append(el('small','',k+(n?', '+v.length+' из '+n:'')),el('span','',v));r.append(d,copy(v));return r};
+const show=i=>{const b=D.bio[i];$('pbio').textContent=b.v;$('pname').textContent=D.name[0];$('why').textContent=b.why;[...$('tabs').children].forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
+$('flds').replaceChildren(fld('Имя',D.name[0],30),fld('Описание',b.v,150),fld('Название ссылки',D.linkTitle),fld('Ссылка',D.link),fld('Категория','Веб-дизайнер'))};
+D.bio.forEach((b,i)=>{const x=el('button','',b.t);x.onclick=()=>show(i);$('tabs').append(x)});show(0);
+HL.forEach(([f,t])=>{const d=el('div');d.append(img('highlights/cover-'+f+'.jpg',''),document.createTextNode(t));$('hls').append(d);$('sts').append(img('highlights/story-'+f+'.jpg','Сторис: '+t))});
+const files=p=>Array.isArray(p.files)?p.files:Array.from({length:p.files},(_,i)=>'posts/'+(p.n===2?'2-kak-rabotayu-':'3-obo-mne-')+(i+1)+'.jpg');
+D.posts.forEach(p=>{const F=files(p);$('grid').append(img(F[0],p.title));const a=el('article','post'),s=el('div','strip'),c=el('div','cap');s.tabIndex=0;s.setAttribute('aria-label',p.title);F.forEach((f,i)=>s.append(img(f,p.title+', '+(i+1))));c.append(el('h3','',p.n+'. '+p.title),el('small','',p.kind+(p.pin?', закрепить':'')),el('p'),el('div','txt',p.v),copy(p.v,'Копировать подпись'));a.append(s,c);$('posts').append(a)});
+D.quick.forEach(q=>$('quick').append(fld('Когда пишут '+q.k,q.v)));
+}</script></body></html>
