@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Пекарня Косточка</title>
+<meta name="claude:search" content="Сайт-пример пекарни с анимацией при прокрутке: объёмный вишнёвый торт разлетается по слоям с подписями, собирается обратно и отдаёт кусочек. Ниже выбор торта, размера и даты с готовым сообщением для пекаря, прилавок с ценами и адрес. Яркие розовый, жёлтый, мятный и вишнёвый. Bakery landing page, scrollytelling, exploded cake, image sequence.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Dela;src:url(fonts/dela-cyrillic.woff2);unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Dela;src:url(fonts/dela-latin.woff2);unicode-range:U+0000-02FF,U+2000-20CF}
+@font-face{font-family:Golos;font-weight:400;src:url(fonts/golos-cyrillic-400.woff2);unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Golos;font-weight:600;src:url(fonts/golos-cyrillic-600.woff2);unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Golos;font-weight:400;src:url(fonts/golos-latin-400.woff2);unicode-range:U+0000-02FF,U+2000-20CF}
+@font-face{font-family:Golos;font-weight:600;src:url(fonts/golos-latin-600.woff2);unicode-range:U+0000-02FF,U+2000-20CF}
+:root{color-scheme:light;--cherry:#7a0a1e;--red:#b40f26;--pink:#f9b9c6;--butter:#ffd36b;--mint:#bfe5d2;--g:max(20px,4vw)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;background:var(--pink)}
+body{font:400 17px/1.5 Golos,system-ui,sans-serif;color:var(--cherry);overflow-x:clip}
+h1,h2,h3{font-family:Dela,Impact,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px)}
+a{color:inherit}
+header{z-index:9;inset:0 0 auto;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);padding:14px var(--g)}
+header b{font:400 21px/1 Dela,sans-serif;margin-right:auto;transition:opacity .3s}
+header a{text-decoration:none;font-weight:600;padding:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:0;background:var(--red);color:#fff;font:600 17px/1 Golos,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--cherry)}.btn:active{transform:scale(.97)}
+header .btn{min-height:44px;padding:0 20px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#story{height:640vh}
+#view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--pink)}
+#view>*{position:absolute}
+h1{left:0;right:0;top:13svh;text-align:center;font-size:min(16.2vw,36svh);letter-spacing:-.02em;color:var(--red);white-space:nowrap}
+#cake{left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);will-change:transform}
+#cake canvas{width:100%;height:100%;display:block}
+.say{left:var(--g);bottom:max(34px,6svh);max-width:360px;will-change:opacity,transform}
+.say p{font-size:19px;line-height:1.4;margin:12px 0 20px}
+.say h2{font-size:clamp(33px,3.7vw,58px)}
+.say h2+p{margin-bottom:0}
+#price{left:auto;right:var(--g);text-align:right}
+#price span{display:block;font:400 clamp(40px,5.4vw,76px)/1 Dela,sans-serif}
+#s2{top:calc(76px + 3svh);bottom:auto}
+#s4{left:auto;right:var(--g);max-width:400px}
+#tags{inset:0;pointer-events:none}
+#tags i{position:absolute;height:2px;background:var(--cherry);transform-origin:0 50%}
+#tags i::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:9px;background:var(--cherry)}
+#tags div{position:absolute;font-weight:600;font-size:18px;line-height:1.15;transform:translateY(-50%)}
+#tags div.l{text-align:right}
+#tags small{display:block;font-weight:400;font-size:15px;margin-top:3px}
+.band{padding:clamp(64px,9vw,130px) var(--g)}
+.in{max-width:1240px;margin:auto}
+#order{background:var(--cherry);color:#ffe3e8}
+#order .in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+#pic{position:sticky;top:90px;aspect-ratio:1;border-radius:36px;background:var(--pink);overflow:hidden;transition:background .5s}
+#pic img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.86) rotate(-5deg);transition:opacity .4s,transform .6s cubic-bezier(.2,1.3,.4,1)}
+#pic img.on{opacity:1;transform:none}
+fieldset{border:0;padding:0;margin:28px 0 0}legend,label.t{font-weight:600;margin-bottom:10px;padding:0;display:block}
+.opts{display:grid;gap:10px}.two{grid-template-columns:1fr 1fr}
+.opts label{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:10px 18px;border-radius:18px;background:#93172d;cursor:pointer;transition:background .2s,color .2s}
+.opts label:hover{background:#a31f37}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opts label:has(:checked){background:var(--pink);color:var(--cherry)}.opts label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.opts small{display:block;font-size:15px;line-height:1.3}.opts span b{font-weight:600}
+input.f{width:100%;height:56px;border:0;border-radius:18px;padding:0 18px;background:#93172d;color:#fff;font:400 17px Golos,sans-serif;color-scheme:dark}
+input.f::placeholder{color:#f1b4c0}
+#order .btn{width:100%;margin-top:26px;min-height:60px;background:var(--butter);color:var(--cherry);font-size:18px}#order .btn:hover{background:#ffe094}
+#chat{margin-top:26px;background:#efe7de;color:#1f2b26;border-radius:24px;padding:16px;font-size:16px}
+#chat>p{font-size:15px;color:#5c5a52;margin-bottom:10px}
+#msg{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px;width:min(100%,360px);white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 1px 1px #0002}
+#msg.go{animation:go .5s cubic-bezier(.2,1.4,.4,1)}@keyframes go{from{transform:translateY(40px) scale(.8);opacity:0}}
+#ok{min-height:24px;margin:10px 0 0!important}
+#shop{background:var(--butter)}
+#shop ul{list-style:none;padding:0;margin-top:clamp(24px,4vw,50px)}
+#shop li{display:flex;align-items:baseline;gap:18px;padding:clamp(12px,1.6vw,20px) 0;border-top:3px solid var(--cherry);font:400 clamp(23px,3.8vw,48px)/1.1 Dela,sans-serif;transition:padding .3s,color .3s}
+#shop li:last-child{border-bottom:3px solid var(--cherry)}
+#shop li:hover{padding-left:20px;color:var(--red)}
+#shop li span:first-child{flex:1}#shop li span:last-child{white-space:nowrap}
+#where{background:var(--mint)}
+#where .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+#where dl{display:grid;grid-template-columns:auto 1fr;gap:8px 26px;font-size:19px}#where dt{font-weight:600}#where dd{margin:0}
+#where p{font-size:19px;margin-top:16px;max-width:34ch}
+footer{background:var(--mint);padding:0 var(--g) 34px}footer p{max-width:1240px;margin:auto;border-top:2px solid #7a0a1e55;padding-top:20px;font-size:15px}
+@media(max-width:820px){
+  header a:not(.btn){display:none}
+  h1{top:19svh;font-size:15.6vw}
+  .say{bottom:max(22px,3svh);right:var(--g);max-width:none}.say p{font-size:17px;margin:8px 0 14px}
+  #price{display:none}
+  #s2,#s3,#s4{top:76px;bottom:auto;left:var(--g);right:var(--g);text-align:center}
+  #tags div{font-size:15px}#tags small{display:none}
+  #order .in,#where .in{grid-template-columns:minmax(0,1fr)}#pic{position:relative;top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<section id="story"><div id="view">
+  <header><b id="logo">Косточка</b><a href="#shop">Прилавок</a><a href="#where">Адрес</a><a class="btn" href="#order">Заказать торт</a></header>
+  <h1>Косточка</h1>
+  <div id="cake"><canvas id="cv" width="760" height="760" role="img" aria-label="Вишнёвый торт: при прокрутке разлетается по слоям, собирается и отдаёт кусочек"></canvas></div>
+  <div id="tags"></div>
+  <div class="say" id="s1"><p>Торты с живой вишней на заказ. Листайте, покажем, что внутри.</p><a class="btn" href="#order">Выбрать торт</a></div>
+  <div class="say" id="price"><span>от 46 €</span>за торт 1,5 кг</div>
+  <div class="say" id="s2"><h2>Восемь слоёв</h2></div>
+  <div class="say" id="s3"><h2>Собираем утром</h2><p>В тот же день, когда вы его забираете.</p></div>
+  <div class="say" id="s4"><h2>Вот ваш кусочек</h2><p>В торте 1,5 кг таких восемь.</p></div>
+</div></section>
+
+<section class="band" id="order"><div class="in">
+  <div id="pic"><img src="img/cherry.webp" alt="" class="on"><img src="img/pist.webp" alt=""><img src="img/choc.webp" alt=""></div>
+  <form id="form"><h2>Соберите свой торт</h2>
+    <fieldset><legend>Вкус</legend><div class="opts" id="taste"></div></fieldset>
+    <fieldset><legend>Размер</legend><div class="opts two" id="size"></div></fieldset>
+    <fieldset><label class="t" for="day">Когда заберёте</label><input class="f" type="date" id="day" required></fieldset>
+    <fieldset><label class="t" for="who">Как вас зовут</label><input class="f" id="who" autocomplete="given-name" placeholder="Имя" maxlength="40"></fieldset>
+    <button class="btn" type="submit">Отправить заказ</button>
+    <div id="chat"><p>Так заказ придёт пекарю в WhatsApp</p><div id="msg"></div><p id="ok" role="status"></p></div>
+  </form>
+</div></section>
+
+<section class="band" id="shop"><div class="in"><h2>Сегодня на прилавке</h2><ul id="list"></ul></div></section>
+<section class="band" id="where"><div class="in"><div><h2>Садовая, 12</h2><p>Вход со двора, под полосатым навесом. По запаху не ошибётесь.</p></div>
+<dl><dt>Вт–Пт</dt><dd>7:30–18:00</dd><dt>Сб–Вс</dt><dd>8:30–15:00</dd><dt>Пн</dt><dd>спим</dd></dl></div></section>
+</main>
+<footer><p>Это сайт-пример AX Studio. Пекарня, цены и адрес выдуманы.</p></footer>
+<script src="pos.js"></script>
+<script>{
+const $=i=>document.getElementById(i),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
+// ————— подписи к слоям, снизу вверх —————
+const LAYERS=[['Шоколадный бисквит','на тёмном какао'],['Сливочный крем','из жирных сливок'],['Вишнёвое конфи','вишня и сахар'],['Ванильный бисквит','на сливочном масле'],['Ещё крем','много не бывает'],['Снова шоколад','держит глазурь'],['Вишнёвая глазурь','та самая, блестит'],['Живая вишня','с косточкой']];
+const tags=LAYERS.map(([a,b],i)=>{const l=document.createElement('i'),d=document.createElement('div'),s=document.createElement('small');d.textContent=a;s.textContent=b;d.append(s);d.className=i%2?'r':'l';$('tags').append(l,d);return{l,d,right:i%2}});
+// ————— кадры торта: сначала каждый восьмой, потом остальные —————
+const N=64,fr=[],order=[];for(const st of [8,4,2,1])for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i);if(!order.includes(63))order.push(63);
+const cx=$('cv').getContext('2d');let shown=-1,want=0,q=0;
+const paint=()=>{let b=-1;for(let i=0;i<N;i++)if(fr[i]&&(b<0||Math.abs(i-want)<Math.abs(b-want)))b=i;if(b<0||b===shown)return;shown=b;cx.clearRect(0,0,760,760);cx.drawImage(fr[b],0,0,760,760)};
+const next=()=>{if(q>=order.length)return;const i=order[q++],m=new Image();m.onload=()=>{fr[i]=m;paint();next()};m.onerror=next;m.src=`img/f${String(i).padStart(3,'0')}.webp`};
+for(let i=0;i<5;i++)next();
+// ————— сцена: одно число p от 0 до 1 —————
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),PINK=[249,185,198],BUT=[255,211,107],MINT=[191,229,210];
+let W,H,Z,small;const size=()=>{W=$('view').clientWidth;H=$('view').clientHeight;small=W<=820;Z=small?Math.min(W*1.22,H*.80):Math.min(H*1.04,W*.68);$('view').style.setProperty('--s',Z+'px')};
+new ResizeObserver(size).observe($('view'));size();
+const show=(id,o,y=0)=>{const s=$(id).style;s.opacity=o;s.transform=`translateY(${y}px)`;s.visibility=o<.01?'hidden':'visible'};
+const scene=p=>{
+  const f=clamp((p-.03)/.90)*(N-1);want=Math.round(f);paint();const t=f/(N-1);
+  let c=mix(PINK,BUT,seg(p,.10,.26));c=mix(c,MINT,seg(p,.66,.82));$('view').style.background=`rgb(${c})`;
+  const h=seg(p,.03,.15),e=seg(p,.10,.24)-seg(p,.58,.70),k=seg(p,.80,.94);
+  const x=small?0:-W*.13*k,y=small?H*(.10*(1-h)+.05*h+.02*k):H*(.12*(1-h)+.02*h);
+  $('cake').style.transform=`translate(${x}px,${y}px)`;
+  const h1=document.querySelector('h1').style;h1.transform=`translateY(${-H*.45*h}px)`;h1.opacity=1-h;$('logo').style.opacity=h;
+  show('s1',1-seg(p,.02,.08),-60*h);show('price',1-seg(p,.02,.08),-60*h);
+  show('s2',e);show('s3',seg(p,.68,.73)-seg(p,.79,.83));show('s4',seg(p,.87,.94),40*(1-k));
+  const i=Math.min(N-2,Math.floor(f)),u=f-i,A=POS[i],B=POS[i+1],ox=W/2+x-Z/2,oy=H/2+y-Z/2;
+  tags.forEach((g,n)=>{const o=clamp(seg(p,.20+(7-n)*.012,.26+(7-n)*.012)-seg(p,.52+n*.006,.57+n*.006)),v=j=>A[n][j]+(B[n][j]-A[n][j])*u,gx=g.right?v(2):v(0),gy=g.right?v(3):v(1),px=ox+gx*Z+(g.right?-6:6),py=oy+gy*Z,L=(small?16:Math.min(120,W*.07))*o;
+    g.l.style.cssText=`left:${px}px;top:${py}px;width:${L}px;opacity:${o};transform:rotate(${g.right?0:180}deg)`;
+    const room=small?(g.right?W-px-L-8-12:px-L-8-12):260;g.d.style.cssText=`top:${py}px;opacity:${o};width:${room}px;`+(g.right?`left:${px+L+10}px`:`left:${px-L-10-room}px`)});
+};
+let cur=0,at=performance.now();
+const tick=n=>{const dt=Math.min(.05,(n-at)/1000);at=n;const r=$('story').getBoundingClientRect(),to=clamp(-r.top/(r.height-H));if(r.bottom>-50||cur!==to){cur+=(to-cur)*(1-Math.exp(-dt*8));if(Math.abs(to-cur)<.0003)cur=to;scene(cur)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+// ————— заказ —————
+const TASTE=[['Вишня и шоколад','шоколадный и ванильный бисквит, вишнёвое конфи',48,76,'#f9b9c6'],['Фисташка и малина','фисташковый бисквит, малина, сливочный крем',56,88,'#ffd36b'],['Шоколад и карамель','три шоколадных бисквита, солёная карамель',46,72,'#bfe5d2']],SIZE=['1,5 кг','2,5 кг'],PEOPLE=['на 8 человек','на 14 человек'];
+const radio=(box,name,i,a,b,c)=>{const l=document.createElement('label'),n=document.createElement('input'),s=document.createElement('span'),t=document.createElement('b'),m=document.createElement('small'),e=document.createElement('b');n.type='radio';n.name=name;n.id=name+i;n.value=i;n.checked=!i;t.textContent=a;m.textContent=b;s.append(t,m);e.textContent=c;e.className='p';e.style.whiteSpace='nowrap';l.append(n,s,e);$(box).append(l)};
+TASTE.forEach((t,i)=>radio('taste','t',i,t[0],t[1],''));SIZE.forEach((t,i)=>radio('size','s',i,t,PEOPLE[i],''));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,early=new Date();early.setDate(early.getDate()+2);while(early.getDay()===1)early.setDate(early.getDate()+1);
+$('day').min=iso(early);$('day').value=iso(early);
+const val=n=>+document.querySelector(`[name=${n}]:checked`).value;
+const draw=()=>{const t=val('t'),s=val('s'),T=TASTE[t];document.querySelectorAll('#pic img').forEach((m,i)=>m.classList.toggle('on',i===t));$('pic').style.background=T[4];
+  document.querySelectorAll('#taste .p').forEach((e,i)=>e.textContent=TASTE[i][2+s]+' €');document.querySelectorAll('#size .p').forEach((e,i)=>e.textContent=T[2+i]+' €');
+  const d=$('day').value?new Date($('day').value+'T12:00'):null,w=$('who').value.trim();
+  $('msg').textContent=`Здравствуйте!${w?' Это '+w+'.':''}\nХочу торт «${T[0]}», ${SIZE[s]}, ${T[2+s]} €.\nЗаберу ${d?d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}):'…'}.`;$('ok').textContent=''};
+$('form').addEventListener('input',draw);
+$('day').addEventListener('change',e=>{const d=new Date(e.target.value+'T12:00');e.target.setCustomValidity(d.getDay()===1?'В понедельник пекарня закрыта, выберите другой день':'')});
+$('form').addEventListener('submit',e=>{e.preventDefault();draw();$('msg').classList.remove('go');void $('msg').offsetWidth;$('msg').classList.add('go');$('ok').textContent='Это пример, поэтому сообщение никуда не ушло.';$('chat').scrollIntoView({block:'nearest',behavior:'smooth'})});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:val('t'),s:val('s'),d:$('day').value,w:$('who').value}));
+const boot=d=>{if(d&&d.d){$('t'+d.t).checked=$('s'+d.s).checked=true;$('day').value=d.d;$('who').value=d.w}draw()};hot?.ready?hot.ready(boot):boot(hot?.data);draw();
+[['Круассан на масле','2,40 €'],['Булочка с корицей','2,80 €'],['Пирог с вишней, кусок','3,60 €'],['Эклер с кофе','3,20 €'],['Ржаной на закваске','4,90 €']].forEach(r=>{const l=document.createElement('li');r.forEach(x=>{const s=document.createElement('span');s.textContent=x;l.append(s)});$('list').append(l)});
+}</script></body></html>
