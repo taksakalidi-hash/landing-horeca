@@ -1,0 +1,14 @@
+/* Правки поверх шаблона salon. Файлы шаблона не менялись. */
+/* Подбор времени отправляет текст в Telegram или WhatsApp, а их нет: запись идёт через Booksy */
+#kviz, a[href$="#kviz"] { display: none !important; }
+/* Часы неизвестны. Появятся в sajt.js: убрать эту строку */
+.dvi-facts .right-card[data-i="2"] { display: none; }
+.award-price:empty { display: none; }
+.dvi-facts .right-card[data-i="0"] { min-height: 100%; border-bottom: 0; }
+.dvi-dots:empty { display: none; }
+/* Пока нет адреса, на месте карты фото. С адресом карта вернётся сама */
+.dvi-contacts:not(:has(iframe))::after { content: ''; min-height: 420px; background: url(media/masaz.webp) 50% 30% / cover; }
+@media (max-width: 767px) {
+  .dvi-facts .right-card[data-i="0"] { min-height: 0; }
+  .dvi-contacts:not(:has(iframe))::after { min-height: 300px; }
+}
