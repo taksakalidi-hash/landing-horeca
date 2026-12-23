@@ -127,3 +127,5 @@ export function initPh(){const s=world(ENV,.7,2,[-3,5,6],0);s.floor.visible=fals
  add(g,new THREE.ExtrudeGeometry(rs(1.5,3.16,.24),{depth:.12,bevelSize:.03,bevelThickness:.03,bevelSegments:5,curveSegments:20}),phy({color:'#c79a4b',metalness:.9,roughness:.25}),0,0,-.15);
  const bz=new THREE.Mesh(new THREE.ShapeGeometry(rs(1.5,3.16,.24),20),phy({color:'#060606',roughness:.1}));bz.position.z=.003;g.add(bz);
  const sg=new THREE.ShapeGeometry(rs(1.4,3.04,.2),20),u=sg.attributes.uv,q=sg.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,q.getX(i)/1.4+.5,q.getY(i)/3.04+.5);const scr=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({toneMapped:false}));scr.position.z=.006;g.add(scr);const isl=new THREE.Mesh(new THREE.CapsuleGeometry(.05,.26,6,14),new THREE.MeshBasicMaterial({color:'#000'}));isl.rotation.z=Math.PI/2;isl.position.set(0,1.41,.0);isl.scale.z=.1;isl.position.z=.012;g.add(isl);w.ph=s;s.g=g;s.scr=scr}
+
+/*EXPORTS2*/export {add,phy,world,tube,ENV,DARK,V,env};

@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -i fr2/%05d.jpg -i a2.wav -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:v libx264 -preset medium -crf 19 -maxrate 13M -bufsize 30M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart AX-Studio-CZ.mp4
