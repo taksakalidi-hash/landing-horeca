@@ -1,11 +1,12 @@
-// Телеграм-бот: подсказывает ответ на ежедневные пожелания одного человека.
-// Работает через Telegram Business: бот подключён к личному аккаунту владельца,
-// видит пожелание в чате и присылает владельцу 5 благодарностей + 5 пожеланий.
-// Ничего не отправляет сам, только по кнопке «Отправить».
+// Телеграм-бот: сам отвечает на ежедневные пожелания одного человека.
+// Работает через Telegram Business: бот подключён к личному аккаунту владельца
+// и пишет от его имени. Отвечает не чаще раза в 12 часов и присылает владельцу отчёт.
+// Если в сообщении есть вопрос или оно длинное, сам не отвечает, а предлагает варианты с кнопками.
 //
 // Переменные окружения в Vercel:
 //   BOT_TOKEN  токен от @BotFather
 //   HER_ID     её @username или числовой id (если пусто, бот пришлёт id автора пожелания)
+//   AUTO       off = не отвечать самому, только предлагать варианты
 // После деплоя один раз открыть /api/greeting-bot, чтобы включить вебхук.
 import { createHash } from 'node:crypto';
 
@@ -41,6 +42,10 @@ const isHer = (user, target) =>
   String(user.id) === target ||
   (user.username || '').toLowerCase() === target.replace(/^@/, '').toLowerCase();
 const reply = (t, w) => `${THANKS[t]}\n${WISHES[w]}`;
+const AUTO_GAP = 12 * 3600;
+// Вопрос или длинный текст требует живого ответа.
+const canAutoReply = (text) => process.env.AUTO !== 'off' && !text.includes('?') && text.length <= 200;
+const linkOf = (msg) => msg?.entities?.find((e) => e.type === 'text_link')?.url;
 const secret = () => createHash('sha256').update(`webhook:${process.env.BOT_TOKEN}`).digest('hex');
 
 async function tg(method, body) {
@@ -81,9 +86,17 @@ function card(link, t, w) {
   };
 }
 
+// Время последнего автоответа хранится в закреплённом сообщении в чате владельца с ботом.
+async function lastAutoReply(ownerChat) {
+  const { pinned_message: pinned } = await tg('getChat', { chat_id: ownerChat });
+  const link = linkOf(pinned);
+  return link ? Number(new URL(link).searchParams.get('d')) || 0 : 0;
+}
+
 async function onBusinessMessage(msg) {
   // В личном чате chat.id совпадает с id собеседника, так отсекаются сообщения самого владельца.
-  if (msg.from?.id !== msg.chat.id || !isGreeting(msg.text || msg.caption || '')) return;
+  const text = msg.text || msg.caption || '';
+  if (msg.from?.id !== msg.chat.id || !isGreeting(text)) return;
   const target = (process.env.HER_ID || '').trim();
   if (target && !isHer(msg.from, target)) return;
 
@@ -99,15 +112,37 @@ async function onBusinessMessage(msg) {
   const day = Math.floor(msg.date / 86400);
   const t = day % THANKS.length;
   const w = (day + Math.floor(day / THANKS.length)) % WISHES.length;
-  const link = `https://telegram.org/?${new URLSearchParams({ c: msg.business_connection_id, u: msg.chat.id })}`;
-  await tg('sendMessage', { chat_id: conn.user_chat_id, ...card(link, t, w) });
+  const link = `https://telegram.org/?${new URLSearchParams({ c: msg.business_connection_id, u: msg.chat.id, d: msg.date })}`;
+  const auto = canAutoReply(text);
+  if (auto && msg.date - (await lastAutoReply(conn.user_chat_id)) < AUTO_GAP) return;
+
+  const notice = await tg('sendMessage', { chat_id: conn.user_chat_id, ...card(link, t, w) });
+  if (!auto) return;
+  // Сначала закрепляем отметку, потом отвечаем: при любом сбое останется карточка с кнопками, а не дубль.
+  const at = { chat_id: conn.user_chat_id, message_id: notice.message_id };
+  const morning = /утр|ранок|ранк/i.test(text);
+  const answer = morning ? reply(t, w) : reply(t, w).replace('Доброе утро!', 'Привет!');
+  try {
+    await tg('pinChatMessage', { ...at, disable_notification: true });
+    await tg('sendMessage', { business_connection_id: msg.business_connection_id, chat_id: msg.chat.id, text: answer });
+  } catch (e) {
+    console.error(e.message);
+    return;
+  }
+  // Ссылка с отметкой времени должна остаться в тексте закреплённого сообщения.
+  await tg('editMessageText', {
+    ...at,
+    text: `💌 Ответ отправлен автоматически:\n\n${answer}`,
+    entities: [{ type: 'text_link', offset: 0, length: 2, url: link }],
+    link_preview_options: { is_disabled: true },
+  }).catch((e) => console.error(e.message));
 }
 
 async function onButton(query) {
   const answer = (text, show_alert = false) =>
     tg('answerCallbackQuery', { callback_query_id: query.id, text, show_alert }).catch(() => {});
   const msg = query.message;
-  const link = msg?.entities?.find((e) => e.type === 'text_link')?.url;
+  const link = linkOf(msg);
   if (!link) return answer('Сообщение слишком старое');
   const at = { chat_id: msg.chat.id, message_id: msg.message_id };
   const [action, a, b] = query.data.split(':');
@@ -160,7 +195,7 @@ export async function POST(request) {
     else if (update.message?.text?.startsWith('/start')) {
       await tg('sendMessage', {
         chat_id: update.message.chat.id,
-        text: 'Привет! Подключи меня к своему аккаунту в настройках Telegram и разреши отвечать на сообщения. Когда придёт пожелание, я пришлю варианты ответа.',
+        text: 'Привет! Подключи меня к своему аккаунту в настройках Telegram и разреши отвечать на сообщения. Когда придёт пожелание, я отвечу и пришлю отчёт.',
       });
     }
   } catch (e) {
@@ -181,6 +216,7 @@ export async function GET() {
     await tg('setWebhook', {
       url: `https://${host}/api/greeting-bot`,
       secret_token: secret(),
+      max_connections: 1, // события по одному, чтобы два пожелания подряд не дали два ответа
       allowed_updates: ['message', 'business_message', 'callback_query'],
     });
     return text('Бот включён.');
