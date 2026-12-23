@@ -16,3 +16,11 @@
 Сцены и переходы: `SC` и `TX` в `film2.js`, макеты: `art2.js`.
 - Автомобиль: Car Concept, Eric Chadwick / Darmstadt Graphics Group GmbH, CC BY 4.0 (изменены стёкла и номерной знак), glTF-Sample-Assets.
 - Авокадо: Microsoft, CC0. HDR-панорамы взяты из примеров three.js.
+
+## Чешская версия на основе первого ролика (34,4 с)
+
+Первые 147 кадров (взрыв и машина) берутся из `film2.js`, остальное: `film3.js`, `art3.js`, `w3d3.js`.
+Нужен сервер в этой папке: `python3 -m http.server 8123 --bind 127.0.0.1`.
+
+    python3 audio2.py && bash all2.sh   # кадры fr2 и a2.wav
+    python3 audio3.py && bash all3.sh && bash enc3.sh
