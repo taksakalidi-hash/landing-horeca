@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -i fr/%05d.jpg -i a.wav -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:v libx264 -preset medium -crf 17 -maxrate 18M -bufsize 30M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart AX-Studio-showreel.mp4
