@@ -1,0 +1,2 @@
+# 92 кадра взрыва (op) + 1065 кадров film4
+ffmpeg -v error -y -framerate 30 -i op/%05d.jpg -framerate 30 -i fr4/%05d.jpg -i a2.wav -i a4b.wav -filter_complex "[0:v][1:v]concat=n=2:v=1,format=yuv420p[v];[2:a]atrim=0:3.066667,afade=t=out:st=2.75:d=0.3,asetpts=PTS-STARTPTS[c];[3:a]asetpts=PTS-STARTPTS[d];[c][d]concat=n=2:v=0:a=1,loudnorm=I=-14:TP=-1.5[s]" -map "[v]" -map "[s]" -ar 48000 -c:v libx264 -preset slow -crf 16 -maxrate 20M -bufsize 40M -c:a aac -b:a 256k -movflags +faststart AX-Studio-CZ-3.mp4

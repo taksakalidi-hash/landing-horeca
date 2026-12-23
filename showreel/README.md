@@ -24,3 +24,9 @@
 
     python3 audio2.py && bash all2.sh   # кадры fr2 и a2.wav
     python3 audio3.py && bash all3.sh && bash enc3.sh
+
+## Текущая чешская версия: без машины, медленные визитки (38,6 с)
+
+`film4.js` + `w3d4.js` + `art3.js`, рендер с разрешением 1,5x. Кадры fr2 и a2.wav нужны только для вступления.
+
+    python3 opening.py && python3 audio4.py && bash all4.sh && bash enc4.sh
