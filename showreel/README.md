@@ -30,3 +30,9 @@
 `film4.js` + `w3d4.js` + `art3.js`, рендер с разрешением 1,5x. Кадры fr2 и a2.wav нужны только для вступления.
 
     python3 opening.py && python3 audio4.py && bash all4.sh && bash enc4.sh
+
+## Продуктовый ролик в стиле интерфейса (36,2 с, 129,2 BPM)
+
+`film5.js` (сцены: `SC`, время в долях такта) + `ui5.js` (макеты и курсоры). Бистро U Karla и все цифры вымышлены.
+
+    python3 audio5.py && mkdir -p fr5 && bash all5.sh && bash enc5.sh
