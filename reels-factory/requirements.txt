@@ -1,0 +1,5 @@
+faster-whisper
+edge-tts>=7.2
+piper-tts
+playwright
+numpy
