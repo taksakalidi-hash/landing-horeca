@@ -36,3 +36,10 @@
 `film5.js` (сцены: `SC`, время в долях такта) + `ui5.js` (макеты и курсоры). Бистро U Karla и все цифры вымышлены.
 
     python3 audio5.py && mkdir -p fr5 && bash all5.sh && bash enc5.sh
+
+## Та же лента в 3D (36,2 с)
+
+`film6.js` + `stage.js` (процедурные PBR-карты, планарное отражение, объёмный свет, InstancedMesh, блум и цветокоррекция) + `ui6.js`.
+Фото: Unsplash (Unsplash License), burger2.jpg = photo-1586190848861-99aa4a171e90, pasta2.jpg = photo-1551892374-ecf8754cf8b0.
+
+    python3 audio5.py && bash all6.sh && bash enc6.sh
