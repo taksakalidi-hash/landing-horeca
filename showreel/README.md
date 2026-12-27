@@ -43,3 +43,6 @@
 Фото: Unsplash (Unsplash License), burger2.jpg = photo-1586190848861-99aa4a171e90, pasta2.jpg = photo-1551892374-ecf8754cf8b0.
 
     python3 audio5.py && bash all6.sh && bash enc6.sh
+
+## Звук «кино» для 3D-ролика
+`sounds6.sh` скачивает записи (все CC0), `SND=sounds python3 audio6.py` собирает `a6.wav`, `enc6s.sh` подкладывает звук к готовому видео без пережатия картинки.
