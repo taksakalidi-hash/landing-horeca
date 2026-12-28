@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thor Auto Service: ремонт автомобилей в Алматы, Туркебаева 220</title>
+<meta name="description" content="Ремонт двигателей, ходовой и электрики, компьютерная диагностика. Алматы, Туркебаева 220. Телефон 8 707 222 02 16.">
+<!-- Демо: убрать noindex, когда владелец сервиса одобрит сайт -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1420">
+<meta property="og:title" content="Thor Auto Service, Алматы">
+<meta property="og:description" content="Ремонт двигателей, ходовой и электрики. Компьютерная диагностика.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="icon" href="img/logo-small.webp">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2);font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Golos;src:url(fonts/golos-text-cyrillic-wght-normal.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(fonts/golos-text-latin-wght-normal.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--cream:#FBF4E6;--ink:#0B1420;--red:#D42E2A;--red-d:#B5211F;--steel:#1B628C;--line:#0B142026;--soft:#4A5058;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:67px;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:400 18px/1.5 Golos,system-ui,sans-serif}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,.big{font-family:Sofia,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;text-wrap:balance}
+h2{font-size:clamp(46px,6.4vw,92px)}
+.wrap{max-width:1360px;margin:auto;padding-inline:var(--pad)}
+:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:#fff;padding:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border:3px solid var(--ink);border-radius:6px;font-weight:700;text-decoration:none;background:var(--cream);box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .15s;cursor:pointer;color:var(--ink);font-family:inherit;font-size:18px;text-align:center}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-d)}
+
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--cream)}
+header .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font:900 28px/1 Sofia,sans-serif;text-transform:uppercase;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand img{width:52px;height:50px}
+nav{display:flex;gap:28px}
+nav a,.tel{text-decoration:none;padding:12px 0;font-size:16px;white-space:nowrap}
+nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.tel{font-weight:700;font-size:18px}
+
+.hero{display:grid;grid-template-columns:1.08fr .92fr;min-height:min(calc(100svh - 68px),860px);overflow:hidden}
+.hero-t{align-self:center;padding:48px 32px 56px max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)))}
+h1{font-size:clamp(58px,8.1vw,132px);line-height:.86}
+.hero p{max-width:30em;margin:26px 0 32px;font-size:20px}
+.acts{display:flex;flex-wrap:wrap;gap:16px}
+.hero-l{position:relative;display:grid;place-items:center;padding:40px;background:var(--red);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);overflow:hidden}
+.hero-l::before{content:"";position:absolute;width:220%;aspect-ratio:1;left:-60%;top:50%;translate:0 -50%;background:repeating-conic-gradient(var(--red-d) 0 7.5deg,transparent 7.5deg 15deg);animation:spin 120s linear infinite}
+.hero-l img{position:relative;width:min(88%,600px);animation:land .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes spin{to{rotate:360deg}}
+@keyframes land{from{transform:translateY(-60px) scale(1.12);opacity:0}}
+
+.pick{background:var(--ink);color:var(--cream);padding-block:clamp(64px,8vw,112px)}
+.pick .lead{max-width:34em;margin-top:18px;color:#C9CDD0}
+.rig{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:clamp(28px,5vw,72px);margin-top:44px;align-items:center}
+.zones{display:grid}
+.zones button{all:unset;box-sizing:border-box;cursor:pointer;font:800 32px/1.05 Sofia,sans-serif;text-transform:uppercase;padding:13px 0 13px 0;border-top:1px solid #FBF4E633;transition:padding .18s,color .15s}
+.zones button:last-child{border-bottom:1px solid #FBF4E633}
+.zones button:hover{color:#fff;padding-left:8px}
+.zones button[aria-pressed=true]{padding-left:20px;box-shadow:inset 8px 0 0 var(--red);color:#fff}
+.zones button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.car .b{fill:none;stroke:var(--cream);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.car .thin{stroke-width:3;opacity:.45}
+.car .z{cursor:pointer}
+.car .z *{transition:fill .2s,stroke .2s}
+.car .z .f{fill:#1B628C;stroke:var(--cream);stroke-width:3;stroke-linejoin:round}
+.car .z .s{fill:none;stroke:#4C93BD;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.car .z .hit{fill:transparent}
+.car .z:hover .f{fill:#2E86BA}
+.car .z.on .f{fill:var(--red)}.car .z.on .s{stroke:#FF4B45}
+.ask{margin-top:44px;background:var(--cream);color:var(--ink);border-radius:10px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px)}
+.ask h3{font-size:36px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:500 17px/1.25 Golos,sans-serif;color:inherit;background:none;border:2px solid var(--ink);border-radius:6px;padding:10px 16px;min-height:46px;cursor:pointer;transition:background .15s,color .15s;text-align:left}
+.chips button:hover{background:#0B142014}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+label{display:block;font-weight:600;margin:24px 0 8px}
+input{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:12px 14px;min-height:52px}
+input::placeholder{color:#666C73;opacity:1}
+.msg{background:#DDF3D0;border-radius:10px 10px 2px 10px;padding:18px 20px;margin-bottom:22px;min-height:124px;overflow-wrap:anywhere}
+.ask .btn{width:100%}
+.ask small{display:block;margin-top:18px;font-size:15px;color:var(--soft)}
+
+.work{padding-block:clamp(64px,8vw,112px)}
+.work-h{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-bottom:44px}
+.work-h a{font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px;padding:10px 0}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px)}
+.reels a{text-decoration:none;display:block}
+.ph{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:8px;background:var(--ink)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.reels a:hover img{transform:scale(1.03)}
+.ph::after{content:"";position:absolute;left:14px;top:14px;width:46px;height:46px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M18 14l15 9-15 9z' fill='%23fff'/%3E%3C/svg%3E")}
+.reels h3{font-size:30px;line-height:1;margin-top:16px}
+.reels a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.reels p{color:var(--soft);font-size:16px;margin-top:6px}
+
+.rowe{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:clamp(28px,6vw,96px);align-items:center;border-top:3px solid var(--ink);padding-block:clamp(56px,7vw,96px)}
+.rowe img{width:100%;border-radius:8px}
+.rowe p{max-width:32em;margin:20px 0 28px}
+
+.find{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-block:clamp(64px,8vw,112px)}
+.find::before{content:"";position:absolute;inset:-60% -20%;background:repeating-conic-gradient(from 3deg at 78% 60%,var(--red-d) 0 7.5deg,transparent 7.5deg 15deg)}
+.find .wrap{position:relative}
+.addr{font-size:clamp(64px,12.4vw,190px);line-height:.84}
+.find dl{display:grid;grid-template-columns:auto auto 1fr;gap:24px clamp(32px,6vw,96px);margin:40px 0 36px}
+.find dt{font-size:16px}
+.find dd{margin:0;font:800 38px/1.1 Sofia,sans-serif}
+.find dd a{text-decoration:none;display:inline-block;padding:6px 0}.find dd a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.find :focus-visible{outline-color:#fff}
+
+footer{background:var(--ink);color:#C9CDD0;font-size:16px;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:8px 32px;flex-wrap:wrap}
+.bar{display:none}
+
+@media(max-width:1000px){nav{display:none}.reels{grid-template-columns:repeat(2,1fr)}.ask{grid-template-columns:1fr}.rig{grid-template-columns:1fr}.car{order:-1}.zones{grid-template-columns:1fr 1fr;column-gap:24px}.zones button:nth-last-child(2){border-bottom:1px solid #FBF4E633}}
+@media(max-width:760px){
+body{font-size:17px;padding-bottom:76px}
+header .tel{display:none}
+.hero{grid-template-columns:1fr;min-height:0}
+.hero-l{order:-1;clip-path:polygon(0 0,100% 0,100% 100%,0 92%);padding:22px 20px 34px}
+.hero-l img{width:min(66vw,300px)}
+.hero-t{padding:26px var(--pad) 48px}
+h1{font-size:clamp(50px,16.5vw,92px)}
+.hero p{font-size:18px;margin:18px 0 24px}
+.acts .btn{width:100%}
+.zones button{font-size:25px}
+.rowe{grid-template-columns:1fr}
+.find dl{grid-template-columns:1fr;gap:18px}
+.find .btn{width:100%}
+.reels h3{font-size:25px}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:20;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar a{display:grid;place-items:center;min-height:54px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
+.bar a+a{background:var(--cream);color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap">
+  <a class="brand" href="#main"><img src="img/logo-small.webp" alt="" width="52" height="50">Thor Auto Service</a>
+  <nav aria-label="Разделы"><a href="#remont">Что ремонтируем</a><a href="#raboty">Работы</a><a href="#adres">Адрес</a></nav>
+  <a class="tel" href="tel:+77072220216">8 707 222 02 16</a>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-t">
+    <h1>Чиним двигатели, ходовую и&nbsp;электрику</h1>
+    <p>Автосервис в Алматы на Туркебаева, 220. Есть компьютерная диагностика.</p>
+    <div class="acts"><a class="btn red" href="tel:+77072220216">Позвонить в сервис</a><a class="btn" href="#remont">Описать поломку</a></div>
+  </div>
+  <div class="hero-l"><img src="img/logo.webp" width="1000" height="957" alt="Логотип Thor Auto Service: Тор с гаечными ключами за капотом машины"></div>
+</section>
+
+<section class="pick" id="remont"><div class="wrap">
+  <h2>Что с машиной?</h2>
+  <p class="lead">Нажмите на узел и отметьте, что беспокоит. Сообщение мастеру соберётся само, останется его отправить.</p>
+  <div class="rig">
+    <div class="zones" id="zones" role="group" aria-label="Узел автомобиля"></div>
+    <svg class="car" viewBox="0 0 960 430" aria-hidden="true">
+      <path class="b thin" d="M20 392H940"/>
+      <path class="b" d="M206 334H640M810 334H880q22 0 22-24V206q0-18-8-34L842 74q-8-16-28-16H428q-20 0-33 15L306 178 116 200q-36 5-42 40l-10 62q-3 32 22 32"/>
+      <path class="b" d="M66 334q0-2 0 0M52 312H74M902 306h16"/>
+      <path class="b" d="M340 176 416 92q6-8 18-8H548V176ZM572 84H706V176H572ZM730 84H806q10 0 15 9l42 83H730Z"/>
+      <path class="b thin" d="M560 190V322M718 190V260M340 190V322M580 214h38M738 214h38M440 44H800M470 44v14M770 44v14"/>
+      <path class="b" d="M324 176l-26-22h-14v24"/>
+      <g class="z" data-z="el"><path class="s" d="M118 226H282L330 206H880"/><path class="f" d="M80 218h42l-8 34H74ZM880 204h20v52h-20Z"/><path class="hit" d="M70 205h60v50H70Z"/></g>
+      <g class="z" data-z="dv"><path class="f" d="M156 244h22v-14h70v14h26v20h14v44h-14v14H178l-22-20Z"/><path class="b thin" style="opacity:.9" d="M192 246v34M213 246v34M234 246v34"/></g>
+      <g class="z" data-z="ak"><path class="f" d="M298 262h34l28 16h52v30h-52l-28 12h-34Z"/><path class="s" d="M416 293H716"/><path class="hit" d="M298 255h420v70H298Z"/></g>
+      <g class="z" data-z="pe"><path class="f" d="M352 200h70q8 0 8 8v30h-60q-18 0-18-18Z"/><path class="s" d="M444 206q12-10 24 0t24 0M444 226q12-10 24 0t24 0"/><path class="hit" d="M345 194h155v50H345Z"/></g>
+      <g class="z" data-z="di"><path class="f" d="M596 226h92q6 0 6 6v44q0 6-6 6h-92q-6 0-6-6v-44q0-6 6-6Z"/><path class="b" style="stroke-width:4" d="M602 256h18l8-16 14 30 9-14h32"/></g>
+      <g class="z" data-z="ho"><circle class="f" cx="146" cy="334" r="57"/><circle class="f" cx="726" cy="334" r="57"/><circle cx="146" cy="334" r="29" fill="#0B1420" stroke="#FBF4E6" stroke-width="4"/><circle cx="726" cy="334" r="29" fill="#0B1420" stroke="#FBF4E6" stroke-width="4"/><path class="b" style="stroke-width:4" d="M146 310v48M122 334h48M726 310v48M702 334h48"/></g>
+    </svg>
+  </div>
+  <div class="ask">
+    <div>
+      <h3 id="q">Что беспокоит</h3>
+      <div class="chips" id="chips" role="group" aria-labelledby="q"></div>
+      <label for="auto">Марка, модель и год</label>
+      <input id="auto" maxlength="80" autocomplete="off" placeholder="Например, Range Rover Sport, 2016">
+    </div>
+    <div>
+      <h3>Ваше сообщение</h3>
+      <p class="msg" id="msg" aria-live="polite">Здравствуйте! Хочу записаться на ремонт.</p>
+      <a class="btn red" id="wa" href="https://wa.me/77072220216" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+      <small>Сайт ничего не сохраняет: сообщение откроется в вашем WhatsApp.</small>
+    </div>
+  </div>
+</div></section>
+
+<section class="work" id="raboty"><div class="wrap">
+  <div class="work-h"><h2>Машины у нас в боксе</h2><a href="https://www.instagram.com/thor_auto/" target="_blank" rel="noopener">Все видео в Instagram</a></div>
+  <div class="reels">
+    <a href="https://www.instagram.com/reel/DhCliBvgJEG/" target="_blank" rel="noopener"><div class="ph"><img src="img/akpp.jpg" alt="Белый Range Rover в боксе, кадр из видео о замене масла АКПП" width="558" height="740" loading="lazy"></div><h3>Замена масла АКПП</h3><p>Range Rover L494</p></a>
+    <a href="https://www.instagram.com/reel/Dg_xh_zIS8D/" target="_blank" rel="noopener"><div class="ph"><img src="img/pechka.jpg" alt="Белый внедорожник Toyota Land Cruiser в боксе" width="558" height="740" loading="lazy"></div><h3>Печка дует прохладным, мотор прогрет</h3><p>Toyota Land Cruiser 200</p></a>
+    <a href="https://www.instagram.com/reel/Dg9h1-CIRM1/" target="_blank" rel="noopener"><div class="ph"><img src="img/discovery.jpg" alt="Серый Land Rover Discovery, передняя фара и крыло" width="558" height="686" loading="lazy"></div><h3>Внедорожник в ремонте</h3><p>Land Rover Discovery</p></a>
+    <a href="https://www.instagram.com/reel/DhfG_obgv_w/" target="_blank" rel="noopener"><div class="ph"><img src="img/service.jpg" alt="Сотрудник сервиса в боксе с подъёмником, позади два Range Rover" width="558" height="740" loading="lazy"></div><h3>Видео из нашего бокса</h3><p>Алматы, Туркебаева 220</p></a>
+  </div>
+</div></section>
+
+<div class="wrap"><section class="rowe">
+  <img src="img/rowe.jpg" alt="Два человека в жилетах ROWE у стойки с моторным маслом" width="558" height="720" loading="lazy">
+  <div><h2>Моторное масло ROWE</h2><p>Не знаете, какое масло нужно вашей машине? Позвоните и назовите марку, год и двигатель.</p><a class="btn" href="https://www.instagram.com/reel/DFDACnVi-Sr/" target="_blank" rel="noopener">Смотреть видео</a></div>
+</section></div>
+
+<section class="find" id="adres"><div class="wrap">
+  <h2 class="addr">Туркебаева, 220</h2>
+  <dl><div><dt>Телефон</dt><dd><a href="tel:+77072220216">8 707 222 02 16</a></dd></div><div><dt>Город</dt><dd style="padding:6px 0">Алматы</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/thor_auto/" target="_blank" rel="noopener">@thor_auto</a></dd></div></dl>
+  <a class="btn" href="https://2gis.kz/almaty/geo/70000001089149151" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Thor Auto Service, Алматы</span><span>Ремонт и обслуживание автомобилей</span></div></footer>
+<div class="bar"><a href="tel:+77072220216">Позвонить</a><a href="https://wa.me/77072220216" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const PHONE='77072220216';
+const Z={
+ dv:['Двигатель',['Троит или теряет тягу','Перегревается','Ест масло','Стучит']],
+ ho:['Ходовая',['Стучит на кочках','Тянет в сторону','Вибрация на скорости','Скрип при повороте руля']],
+ el:['Электрика',['Не заводится','Садится аккумулятор','Не горит свет','Отказывает электроника']],
+ di:['Диагностика',['Горит Check Engine','Машина в аварийном режиме','Не понимаю, что сломалось']],
+ ak:['Масло АКПП',['Пора менять масло','Дёргает при переключении','Подтекает масло']],
+ pe:['Печка',['Дует холодным','Слабо дует','Запах в салоне']]
+};
+const $=i=>document.getElementById(i);let cur='dv';const picked={};
+const press=(b,v)=>b.setAttribute('aria-pressed',v);
+function msg(){
+  const car=$('auto').value.trim(),p=Object.keys(Z).filter(k=>picked[k]&&picked[k].size);
+  let t='Здравствуйте! ';
+  if(car)t+='Машина: '+car+'. ';
+  t+=p.length?p.map(k=>Z[k][0]+': '+[...picked[k]].map(s=>s.replace(/^[А-Я](?=[а-я])/,c=>c.toLowerCase())).join(', ')+'.').join(' ')+' Когда можно подъехать?':'Хочу записаться: '+Z[cur][0].toLowerCase().replace('акпп','АКПП')+'. Когда можно подъехать?';
+  $('msg').textContent=t;$('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+}
+function pick(k){
+  cur=k;picked[k]=picked[k]||new Set();
+  document.querySelectorAll('#zones button').forEach(b=>press(b,b.dataset.z===k));
+  document.querySelectorAll('.car .z').forEach(g=>g.classList.toggle('on',g.dataset.z===k));
+  $('q').textContent=Z[k][0]+': что беспокоит';
+  $('chips').replaceChildren(...Z[k][1].map(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;press(b,picked[k].has(s));
+    b.onclick=()=>{picked[k].has(s)?picked[k].delete(s):picked[k].add(s);press(b,picked[k].has(s));msg()};return b}));
+  msg();
+}
+for(const k in Z){const b=document.createElement('button');b.type='button';b.dataset.z=k;b.textContent=Z[k][0];b.onclick=()=>pick(k);$('zones').append(b)}
+document.querySelectorAll('.car .z').forEach(g=>g.onclick=()=>pick(g.dataset.z));
+$('auto').oninput=msg;pick('dv');
+</script>
+</body>
+</html>
