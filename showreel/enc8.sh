@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -i fr7/%05d.jpg -i a8.wav -af "volume=3dB,alimiter=limit=0.8:attack=5:release=120:level=0:latency=1" -ar 48000 -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -c:a aac -b:a 320k -shortest -movflags +faststart ../AX-Studio-host.mp4
