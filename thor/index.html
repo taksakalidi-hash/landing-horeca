@@ -50,8 +50,14 @@ h1{font-size:clamp(58px,8.1vw,132px);line-height:.86}
 .hero p{max-width:30em;margin:26px 0 32px;font-size:20px}
 .acts{display:flex;flex-wrap:wrap;gap:16px}
 .hero-l{position:relative;display:grid;place-items:center;padding:40px;background:var(--red);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);overflow:hidden}
-.hero-l::before{content:"";position:absolute;width:220%;aspect-ratio:1;left:-60%;top:50%;translate:0 -50%;background:repeating-conic-gradient(var(--red-d) 0 7.5deg,transparent 7.5deg 15deg);animation:spin 120s linear infinite}
+.hero-l::before{content:"";position:absolute;width:max(220%,240svh);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:repeating-conic-gradient(var(--red-d) 0 7.5deg,transparent 7.5deg 15deg);animation:spin 120s linear infinite}
 .hero-l img{position:relative;width:min(88%,600px);animation:land .55s cubic-bezier(.2,1.3,.4,1) both}
+.hero-l::after{content:"";position:absolute;inset:0;background:#070D16;opacity:calc(var(--dark,0)*.93)}
+.hero-l canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.fx .hero-l img{animation:none}
+.fx.go .hero-l img{visibility:hidden}
+.fx.pin .storm{height:calc(100svh - 68px + 170svh)}
+.fx.pin .hero{position:sticky;top:68px;height:calc(100svh - 68px);min-height:0}
 @keyframes spin{to{rotate:360deg}}
 @keyframes land{from{transform:translateY(-60px) scale(1.12);opacity:0}}
 
@@ -64,6 +70,7 @@ h1{font-size:clamp(58px,8.1vw,132px);line-height:.86}
 .zones button:hover{color:#fff;padding-left:8px}
 .zones button[aria-pressed=true]{padding-left:20px;box-shadow:inset 8px 0 0 var(--red);color:#fff}
 .zones button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.car{overflow:visible}
 .car .b{fill:none;stroke:var(--cream);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .car .thin{stroke-width:3;opacity:.45}
 .car .z{cursor:pointer}
@@ -71,6 +78,8 @@ h1{font-size:clamp(58px,8.1vw,132px);line-height:.86}
 .car .z .f{fill:#1B628C;stroke:var(--cream);stroke-width:3;stroke-linejoin:round}
 .car .z .s{fill:none;stroke:#4C93BD;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .car .z .hit{fill:transparent}
+.car .z.on{animation:zap .5s}.car .z.on .f{filter:drop-shadow(0 0 10px #FF4B45)}
+@keyframes zap{0%{filter:brightness(3.2)}30%{filter:brightness(1)}45%{filter:brightness(2.2)}100%{filter:none}}
 .car .z:hover .f{fill:#2E86BA}
 .car .z.on .f{fill:var(--red)}.car .z.on .s{stroke:#FF4B45}
 .ask{margin-top:44px;background:var(--cream);color:var(--ink);border-radius:10px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px)}
@@ -128,6 +137,14 @@ header .tel{display:none}
 h1{font-size:clamp(50px,16.5vw,92px)}
 .hero p{font-size:18px;margin:18px 0 24px}
 .acts .btn{width:100%}
+.acts .red{display:none}
+.fx.pin .storm{height:calc(100svh - 68px + 130svh)}
+.fx.pin .hero{display:flex;flex-direction:column;height:calc(100svh - 144px)}
+.fx.pin .hero-l{flex:1 1 0;min-height:0;padding:14px 20px 26px}
+.fx.pin .hero-l img{width:auto;max-width:86%;height:100%;object-fit:contain;min-height:0}
+.fx.pin .hero-t{align-self:stretch;padding:18px var(--pad) 26px}
+.fx.pin h1{font-size:min(15.5vw,8.4svh)}
+.fx.pin .hero p{margin:12px 0 16px}
 .zones button{font-size:25px}
 .rowe{grid-template-columns:1fr}
 .find dl{grid-template-columns:1fr;gap:18px}
@@ -137,6 +154,7 @@ h1{font-size:clamp(50px,16.5vw,92px)}
 .bar a{display:grid;place-items:center;min-height:54px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
 .bar a+a{background:var(--cream);color:var(--ink)}
 }
+@media(max-width:760px) and (max-height:720px){.fx.pin h1{font-size:min(15.5vw,6.3svh)}.fx.pin .hero-t{padding-block:14px 20px}.fx.pin .hero-l{padding:8px 20px 20px}}
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -149,14 +167,14 @@ h1{font-size:clamp(50px,16.5vw,92px)}
 </div></header>
 
 <main id="main">
-<section class="hero">
+<div class="storm" id="storm"><section class="hero" id="hero">
   <div class="hero-t">
     <h1>Чиним двигатели, ходовую и&nbsp;электрику</h1>
     <p>Автосервис в Алматы на Туркебаева, 220. Есть компьютерная диагностика.</p>
     <div class="acts"><a class="btn red" href="tel:+77072220216">Позвонить в сервис</a><a class="btn" href="#remont">Описать поломку</a></div>
   </div>
-  <div class="hero-l"><img src="img/logo.webp" width="1000" height="957" alt="Логотип Thor Auto Service: Тор с гаечными ключами за капотом машины"></div>
-</section>
+  <div class="hero-l" id="panel"><img src="img/logo.webp" width="1011" height="972" alt="Логотип Thor Auto Service: Тор с гаечными ключами за капотом машины" id="logo"><canvas id="bolt" aria-hidden="true"></canvas></div>
+</section></div>
 
 <section class="pick" id="remont"><div class="wrap">
   <h2>Что с машиной?</h2>
@@ -164,9 +182,14 @@ h1{font-size:clamp(50px,16.5vw,92px)}
   <div class="rig">
     <div class="zones" id="zones" role="group" aria-label="Узел автомобиля"></div>
     <svg class="car" viewBox="0 0 960 430" aria-hidden="true">
+      <defs><linearGradient id="gb" x2="0" y2="1"><stop stop-color="#2B4256"/><stop offset=".55" stop-color="#172736"/><stop offset="1" stop-color="#0E1A27"/></linearGradient><linearGradient id="gw" x2="1" y2="1"><stop stop-color="#7CC8F2" stop-opacity=".5"/><stop offset=".5" stop-color="#3E9BD6" stop-opacity=".16"/><stop offset="1" stop-color="#3E9BD6" stop-opacity=".05"/></linearGradient><linearGradient id="gl" x1="1" x2="0"><stop stop-color="#FFF3C9" stop-opacity=".5"/><stop offset="1" stop-color="#FFF3C9" stop-opacity="0"/></linearGradient><radialGradient id="gs"><stop stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="470" cy="394" rx="450" ry="20" fill="url(#gs)"/>
+      <path d="M80 220-40 176V356L74 252Z" fill="url(#gl)"/>
+      <path fill="url(#gb)" d="M86 334q-25 0-22-32l10-62q6-35 42-40l190-22L393 74q13-15 33-15H806q20 0 28 16l46 97q8 16 8 34V312q0 22-22 22Z"/>
+      <path fill="url(#gw)" d="M340 176 416 92q6-8 18-8H548V176ZM572 84H706V176H572ZM730 84H806q10 0 15 9l42 83H730Z"/>
       <path class="b thin" d="M20 392H940"/>
       <path class="b" d="M206 334H640M810 334H880q22 0 22-24V206q0-18-8-34L842 74q-8-16-28-16H428q-20 0-33 15L306 178 116 200q-36 5-42 40l-10 62q-3 32 22 32"/>
-      <path class="b" d="M66 334q0-2 0 0M52 312H74M902 306h16"/>
+      <path class="b" d="M50 312H70M890 306h18"/>
       <path class="b" d="M340 176 416 92q6-8 18-8H548V176ZM572 84H706V176H572ZM730 84H806q10 0 15 9l42 83H730Z"/>
       <path class="b thin" d="M560 190V322M718 190V260M340 190V322M580 214h38M738 214h38M440 44H800M470 44v14M770 44v14"/>
       <path class="b" d="M324 176l-26-22h-14v24"/>
@@ -175,7 +198,7 @@ h1{font-size:clamp(50px,16.5vw,92px)}
       <g class="z" data-z="ak"><path class="f" d="M298 262h34l28 16h52v30h-52l-28 12h-34Z"/><path class="s" d="M416 293H716"/><path class="hit" d="M298 255h420v70H298Z"/></g>
       <g class="z" data-z="pe"><path class="f" d="M352 200h70q8 0 8 8v30h-60q-18 0-18-18Z"/><path class="s" d="M444 206q12-10 24 0t24 0M444 226q12-10 24 0t24 0"/><path class="hit" d="M345 194h155v50H345Z"/></g>
       <g class="z" data-z="di"><path class="f" d="M596 226h92q6 0 6 6v44q0 6-6 6h-92q-6 0-6-6v-44q0-6 6-6Z"/><path class="b" style="stroke-width:4" d="M602 256h18l8-16 14 30 9-14h32"/></g>
-      <g class="z" data-z="ho"><circle class="f" cx="146" cy="334" r="57"/><circle class="f" cx="726" cy="334" r="57"/><circle cx="146" cy="334" r="29" fill="#0B1420" stroke="#FBF4E6" stroke-width="4"/><circle cx="726" cy="334" r="29" fill="#0B1420" stroke="#FBF4E6" stroke-width="4"/><path class="b" style="stroke-width:4" d="M146 310v48M122 334h48M726 310v48M702 334h48"/></g>
+      <g class="z" data-z="ho"><circle cx="146" cy="334" r="66" fill="#0B1420"/><circle class="f" cx="146" cy="334" r="56"/><circle cx="146" cy="334" r="37" fill="#0B1420" stroke="#FBF4E6" stroke-width="3"/><g stroke="#FBF4E6" stroke-width="9" stroke-linecap="round"><path d="M146 334v-30" transform="rotate(0 146 334)"/><path d="M146 334v-30" transform="rotate(72 146 334)"/><path d="M146 334v-30" transform="rotate(144 146 334)"/><path d="M146 334v-30" transform="rotate(216 146 334)"/><path d="M146 334v-30" transform="rotate(288 146 334)"/></g><circle cx="146" cy="334" r="10" fill="#0B1420" stroke="#FBF4E6" stroke-width="3"/><circle cx="726" cy="334" r="66" fill="#0B1420"/><circle class="f" cx="726" cy="334" r="56"/><circle cx="726" cy="334" r="37" fill="#0B1420" stroke="#FBF4E6" stroke-width="3"/><g stroke="#FBF4E6" stroke-width="9" stroke-linecap="round"><path d="M726 334v-30" transform="rotate(0 726 334)"/><path d="M726 334v-30" transform="rotate(72 726 334)"/><path d="M726 334v-30" transform="rotate(144 726 334)"/><path d="M726 334v-30" transform="rotate(216 726 334)"/><path d="M726 334v-30" transform="rotate(288 726 334)"/></g><circle cx="726" cy="334" r="10" fill="#0B1420" stroke="#FBF4E6" stroke-width="3"/></g>
     </svg>
   </div>
   <div class="ask">
@@ -199,7 +222,7 @@ h1{font-size:clamp(50px,16.5vw,92px)}
   <div class="reels">
     <a href="https://www.instagram.com/reel/DhCliBvgJEG/" target="_blank" rel="noopener"><div class="ph"><img src="img/akpp.jpg" alt="Белый Range Rover в боксе, кадр из видео о замене масла АКПП" width="558" height="740" loading="lazy"></div><h3>Замена масла АКПП</h3><p>Range Rover L494</p></a>
     <a href="https://www.instagram.com/reel/Dg_xh_zIS8D/" target="_blank" rel="noopener"><div class="ph"><img src="img/pechka.jpg" alt="Белый внедорожник Toyota Land Cruiser в боксе" width="558" height="740" loading="lazy"></div><h3>Печка дует прохладным, мотор прогрет</h3><p>Toyota Land Cruiser 200</p></a>
-    <a href="https://www.instagram.com/reel/Dg9h1-CIRM1/" target="_blank" rel="noopener"><div class="ph"><img src="img/discovery.jpg" alt="Серый Land Rover Discovery, передняя фара и крыло" width="558" height="686" loading="lazy"></div><h3>Внедорожник в ремонте</h3><p>Land Rover Discovery</p></a>
+    <a href="https://www.instagram.com/reel/Dg9h1-CIRM1/" target="_blank" rel="noopener"><div class="ph"><img src="img/discovery.jpg" alt="Серый Land Rover Discovery, передняя фара и крыло" width="558" height="686" loading="lazy"></div><h3>Внедорожник в боксе</h3><p>Land Rover Discovery</p></a>
     <a href="https://www.instagram.com/reel/DhfG_obgv_w/" target="_blank" rel="noopener"><div class="ph"><img src="img/service.jpg" alt="Сотрудник сервиса в боксе с подъёмником, позади два Range Rover" width="558" height="740" loading="lazy"></div><h3>Видео из нашего бокса</h3><p>Алматы, Туркебаева 220</p></a>
   </div>
 </div></section>
@@ -249,6 +272,121 @@ function pick(k){
 for(const k in Z){const b=document.createElement('button');b.type='button';b.dataset.z=k;b.textContent=Z[k][0];b.onclick=()=>pick(k);$('zones').append(b)}
 document.querySelectorAll('.car .z').forEach(g=>g.onclick=()=>pick(g.dataset.z));
 $('auto').oninput=msg;pick('dv');
+</script>
+<script>
+/* Логотип раскалывается по скроллу и собирается под удар молнии */
+(()=>{
+const root=document.documentElement,storm=$('storm'),hero=$('hero'),panel=$('panel'),img=$('logo'),cv=$('bolt'),g=cv.getContext('2d');
+if(!g||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+root.classList.add('fx');
+const HIT=.74,clamp=x=>x<0?0:x>1?1:x,seg=(p,a,b)=>clamp((p-a)/(b-a)),rnd=(a,b)=>a+Math.random()*(b-a);
+let bolt=[],W=0,H=0,D=1,L={},shards=[],arcs=[],arcT=0,p=0,target=0,pin=false,t0=0,hitT=-1e9,strike=[],sparks=[],seen=true,raf=0;
+
+function layout(){
+  // закрепляем первый экран, только если всё его содержимое помещается
+  root.classList.add('pin');
+  const t=hero.querySelector('.hero-t'),small=innerWidth<=760;
+  pin=small?panel.clientHeight>=160&&hero.scrollHeight<=hero.clientHeight+1:t.scrollHeight<=hero.clientHeight&&hero.clientHeight>=440;
+  root.classList.toggle('pin',pin);
+  W=panel.clientWidth;H=panel.clientHeight;D=Math.min(devicePixelRatio||1,2);
+  cv.width=W*D;cv.height=H*D;
+  const k=Math.min(img.offsetWidth/img.naturalWidth,img.offsetHeight/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;
+  L={w,h,x:img.offsetLeft+(img.offsetWidth-w)/2,y:img.offsetTop+(img.offsetHeight-h)/2};
+  cut();shape();measure();p=target;wake();
+}
+function cut(){
+  // ячейки Вороного с постоянным зерном: осколки всегда одинаковые
+  let q=7;const R=()=>(q=q*16807%2147483647)/2147483647,n=innerWidth<=760?5:6,S=[];
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)S.push([(i+.5+(R()-.5)*.85)/n*L.w,(j+.5+(R()-.5)*.85)/n*L.h]);
+  shards=S.map((a,i)=>{
+    let P=[[0,0],[L.w,0],[L.w,L.h],[0,L.h]];
+    S.forEach((b,j)=>{if(i===j||!P.length)return;
+      const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,nx=b[0]-a[0],ny=b[1]-a[1],f=v=>(v[0]-mx)*nx+(v[1]-my)*ny,o=[];
+      P.forEach((v,k)=>{const u=P[(k+1)%P.length],fv=f(v),fu=f(u);if(fv<=0)o.push(v);if(fv*fu<0){const t=fv/(fv-fu);o.push([v[0]+(u[0]-v[0])*t,v[1]+(u[1]-v[1])*t])}});P=o});
+    const xs=P.map(v=>v[0]),ys=P.map(v=>v[1]),x=Math.floor(Math.min(...xs))-1,y=Math.floor(Math.min(...ys))-1,w=Math.ceil(Math.max(...xs))+1-x,h=Math.ceil(Math.max(...ys))+1-y;
+    const c=document.createElement('canvas');c.width=w*D;c.height=h*D;const k=c.getContext('2d',{willReadFrequently:true});k.scale(D,D);k.translate(-x,-y);
+    k.beginPath();P.forEach(v=>k.lineTo(v[0],v[1]));k.closePath();k.clip();k.drawImage(img,0,0,L.w,L.h);
+    // пустые углы не рисуем
+    let ink=0;try{const d=k.getImageData(0,0,c.width,c.height).data;for(let z=3;z<d.length;z+=64)if(d[z]>60)ink++;ink/=d.length/64}catch(e){ink=1}
+    if(ink<.04)return null;
+    const cx=a[0]-L.w/2,cy=a[1]-L.h/2,m=Math.hypot(cx,cy)||1,far=.35+R()*.75;
+    return{c,x:x-a[0],y:y-a[1],w,h,hx:a[0],hy:a[1],dx:cx/m*L.w*.2*far+cx*.42,dy:cy/m*L.h*.16*far+cy*.36,r:(R()-.5)*2.1,z:.72+R()*.62,f:R()*6.28,lag:R()*.22};
+  }).filter(Boolean).sort((a,b)=>a.z-b.z);
+}
+function shape(){
+  // силуэт молнии и место каждого осколка внутри него
+  const bh=Math.min(H*.92,W*1.25),bw=bh*.74,ox=(W-bw)/2+(innerWidth>760?W*.03:0),oy=(H-bh)/2;
+  bolt=[[.6,0],[.06,.57],[.43,.57],[.24,1],[.95,.39],[.57,.39],[.9,0]].map(v=>[ox+v[0]*bw,oy+v[1]*bh]);
+  let area=0;bolt.forEach((v,i)=>{const u=bolt[(i+1)%bolt.length];area+=v[0]*u[1]-u[0]*v[1]});area=Math.abs(area/2);
+  g.setTransform(1,0,0,1,0,0);path();const C=[],st=bh/44;for(let y=oy+st;y<oy+bh;y+=st)for(let x=ox;x<ox+bw;x+=st)if(g.isPointInPath(x,y))C.push([x,y]);
+  const T=[C[0]],n=innerWidth<=760?5:6;while(T.length<shards.length&&T.length<C.length){let best=C[0],bd=-1;for(const c of C){let d=1e9;for(const t of T)d=Math.min(d,(c[0]-t[0])**2+(c[1]-t[1])**2);if(d>bd){bd=d;best=c}}T.push(best)}
+  T.sort((a,b)=>a[1]-b[1]);const k=Math.sqrt(area/shards.length/(L.w*L.h/n/n))*1.5;
+  [...shards].sort((a,b)=>a.hy-b.hy).forEach((o,i)=>{const t=T[i%T.length];o.bx=t[0];o.by=t[1];o.bz=k;o.br=o.r*.35});
+}
+function path(){g.beginPath();bolt.forEach(v=>g.lineTo(v[0],v[1]));g.closePath()}
+function measure(){const r=storm.getBoundingClientRect(),d=storm.offsetHeight-hero.offsetHeight;target=pin&&d>0?clamp((68-r.top)/d):0}
+
+function jag(x1,y1,x2,y2,amp){let P=[[x1,y1],[x2,y2]];
+  while(amp>2.2){const o=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=rnd(-amp,amp);o.push([(a[0]+b[0])/2-(b[1]-a[1])/l*k,(a[1]+b[1])/2+(b[0]-a[0])/l*k],b)}P=o;amp*=.52}return P}
+function line(P,w,al){g.lineJoin='round';g.lineCap='round';g.beginPath();P.forEach(v=>g.lineTo(v[0],v[1]));
+  for(const[c,k,o]of[['#3E9BD6',7,.16],['#7CC8F2',3.2,.42],['#FFFBF0',1,1]]){g.strokeStyle=c;g.lineWidth=w*k;g.globalAlpha=al*o;g.stroke()}g.globalAlpha=1}
+function hit(now){
+  hitT=now;const x=L.x+L.w*.5,y=L.y+L.h*.1,main=jag(x+rnd(-.22,.22)*W,-20,x,y,Math.max(26,(y+20)*.2));
+  strike=[[main,3.4]];
+  for(let i=0;i<4;i++){const s=main[Math.floor(main.length*rnd(.15,.8))],q=i%2?1:-1;strike.push([jag(s[0],s[1],s[0]+q*rnd(.12,.34)*W,s[1]+rnd(.08,.26)*H,18),1.3])}
+  // разряды стекают по контуру логотипа вниз
+  for(const q of[-1,1])for(const e of[.32,.5])strike.push([jag(x,y,x+q*L.w*e,L.y+L.h*rnd(.55,.95),24),1.7]);
+  sparks=Array.from({length:innerWidth<=760?26:46},()=>{const a=rnd(0,6.28),v=rnd(.25,1)*L.w*1.5;return{x:L.x+L.w/2,y:L.y+L.h*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:rnd(.35,.9),b:Math.random()<.5}});
+}
+function frame(now){
+  raf=0;const dt=Math.min(.05,(now-t0)/1000||.016);t0=now;
+  const old=p;p+=(target-p)*(1-Math.exp(-dt*9));if(Math.abs(target-p)<.0004)p=target;
+  if(old<HIT&&p>=HIT)hit(now);
+  const a=seg(p,.03,.24),m=seg(p,.24,.44),b=seg(p,.58,HIT),age=(now-hitT)/1000,dark=Math.min(seg(p,.05,.3),1-seg(p,HIT,HIT+.03));
+  panel.style.setProperty('--dark',dark.toFixed(3));
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+  const sh=age<.45?(1-age/.45)**2*11:0;g.translate(rnd(-sh,sh),rnd(-sh,sh));
+  let maxS=0;const pos=[];
+  const pop=age<.35?1+.07*Math.sin(age/.35*Math.PI):1;
+  if(a<=0||b>=1){const w=L.w*pop,h=L.h*pop;g.drawImage(img,L.x-(w-L.w)/2,L.y-(h-L.h)/2,w,h)}
+  else{
+    const io=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,full=seg(p,.38,.45)*(1-seg(p,.58,.62)),draw=al=>{g.globalAlpha=al;for(const s of shards){g.save();g.translate(s.X,s.Y);g.rotate(s.Q);g.scale(s.Z,s.Z);g.drawImage(s.c,s.x,s.y,s.w,s.h);g.restore()}g.globalAlpha=1};
+    for(const s of shards){
+      const o=1-(1-clamp((a-s.lag*.5)/(1-s.lag*.5)))**3,k=io(clamp((m-s.lag)/(1-s.lag))),e=1-clamp((b-s.lag)/(1-s.lag))**3,mix=(h,far,bo)=>{const v=h+(far-h)*o;return h+(v+(bo-v)*k-h)*e},hx=L.x+s.hx,hy=L.y+s.hy,fl=o*(1-k*.7)*e;
+      s.X=mix(hx,hx+s.dx,s.bx)+Math.sin(now/900+s.f)*5*fl;s.Y=mix(hy,hy+s.dy,s.by)+Math.cos(now/1100+s.f)*7*fl;s.Q=mix(0,s.r,s.br);s.Z=mix(1,s.z,s.bz);
+      maxS=Math.max(maxS,o*e);pos.push([s.X,s.Y]);
+    }
+    if(full>0){
+      const hum=.85+.15*Math.sin(now/170);g.lineJoin='round';path();
+      for(const[w,al,c]of[[46,.1,'#3E9BD6'],[26,.2,'#3E9BD6'],[13,.5,'#7CC8F2']]){g.globalAlpha=full*al*hum;g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+      g.globalAlpha=full;g.fillStyle='#FFFBF0';g.fill();g.globalAlpha=1;
+    }
+    if(full<1)draw(1-full);
+    if(full>0){g.save();path();g.clip();draw(full);g.restore();path();g.globalAlpha=full;g.strokeStyle='#FFFBF0';g.lineWidth=innerWidth<=760?4:6;g.stroke();g.globalAlpha=1}
+  }
+  if(maxS>.12&&pos.length>3){
+    if(now-arcT>130){arcT=now;arcs=[];const n=Math.round((innerWidth<=760?4:7)*maxS);
+      for(let i=0;i<n;i++){const k=Math.random()*pos.length|0,A=pos[k],N=pos.map((v,j)=>[Math.hypot(v[0]-A[0],v[1]-A[1]),j]).sort((u,v)=>u[0]-v[0]),B=pos[N[1+(Math.random()*4|0)][1]];arcs.push(jag(A[0],A[1],B[0],B[1],Math.max(7,N[1][0]*.16)))}}
+    const al=.95*(1-(now-arcT)/130*.55)*clamp(maxS*1.6);for(const P of arcs)line(P,1.15,al);
+  }
+  if(age<.55){const al=(1-age/.55)**1.4;for(const[P,w]of strike)line(P,w,al);
+    const R=age/.55;g.globalAlpha=(1-R)*.7;g.strokeStyle='#FFFBF0';g.lineWidth=10*(1-R)+1;g.beginPath();g.arc(L.x+L.w/2,L.y+L.h*.48,L.w*(.3+R*.6),0,6.29);g.stroke();g.globalAlpha=1}
+  if(age<.9){g.lineCap='round';for(const s of sparks){if(age>s.l)continue;s.vy+=900*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;g.globalAlpha=1-age/s.l;g.strokeStyle=s.b?'#FFFBF0':'#7CC8F2';g.lineWidth=2.6;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-s.vx*.03,s.y-s.vy*.03);g.stroke()}g.globalAlpha=1}
+  if(age<.28){g.setTransform(D,0,0,D,0,0);g.globalAlpha=(1-age/.28)**2*.6;g.fillStyle='#FFFBF0';g.fillRect(0,0,W,H);g.globalAlpha=1}
+  if(seen&&(p!==target||maxS>.01||age<1))wake();
+}
+function wake(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(frame)}
+function start(){
+  layout();root.classList.add('go');
+  addEventListener('scroll',()=>{measure();wake()},{passive:true});
+  let w=innerWidth,h=innerHeight,T;addEventListener('resize',()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<130)return;w=innerWidth;h=innerHeight;clearTimeout(T);T=setTimeout(layout,120)});
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting;t0=performance.now();wake()}).observe(panel);
+  document.addEventListener('visibilitychange',wake);
+  const go=()=>{if((p<.03||p>=HIT)&&performance.now()-hitT>900){hit(performance.now());wake()}};
+  panel.addEventListener('click',go);setTimeout(go,450);
+}
+Promise.all([img.decode(),document.fonts.ready]).then(start).catch(()=>root.classList.remove('fx'));
+})();
 </script>
 </body>
 </html>
