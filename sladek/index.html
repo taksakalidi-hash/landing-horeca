@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>html,body{background:#F0AE2B}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Líný sládek: пивная в Брно, стол за минуту в WhatsApp</title>
+<meta name="description" content="Демо-сайт пивной: четыре крана, закуски к пиву и бронь стола на плане зала с отправкой в WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231009'/%3E%3Cpath d='M8 12h12v14H8z' fill='%23F0AE2B'/%3E%3Cpath d='M20 15h4v7h-4' fill='none' stroke='%23F0AE2B' stroke-width='2'/%3E%3Cpath d='M7 12a3 3 0 0 1 3-5 4 4 0 0 1 7 0 3 3 0 0 1 4 5z' fill='%23FFF3DA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--foam:#FFF3DA;--ink:#231009;--beer:#F0AE2B;--on:#231009;--u:1px;
+  --disp:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--ease:cubic-bezier(.22,.8,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:400 17px/1.5 "Sofia Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--foam)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:.88;letter-spacing:-.015em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--foam);font-weight:700;text-decoration:none;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+
+/* ---------- первый экран ---------- */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;touch-action:pan-y;user-select:none;color:var(--on);transition:color .5s .35s}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.slide.on{visibility:visible}
+.frame{position:absolute;left:50%;top:0;width:calc(1440*var(--u));height:calc(900*var(--u));margin-left:calc(-720*var(--u));transform:translateY(var(--fy,0px))}
+.layer{position:absolute;inset:0}
+.num{font:900 calc(var(--fs)*var(--u))/1 var(--disp);color:var(--foam);letter-spacing:-.03em;position:absolute;top:calc(var(--nt)*var(--u));white-space:nowrap}
+.num.l{right:calc(50% + var(--gap)*var(--u))}.num.r{left:calc(50% + var(--gap)*var(--u))}
+.glass{position:absolute;left:50%;width:calc(var(--gw)*var(--u));margin-left:calc(var(--gw)*var(--u)/-2);top:calc(var(--gt)*var(--u));overflow:visible}
+.shadow{position:absolute;left:50%;top:calc((var(--gt) + var(--gw)*1.155)*var(--u));width:calc(430*var(--u));height:calc(44*var(--u));margin-left:calc(-215*var(--u));border-radius:50%;background:radial-gradient(closest-side,rgba(20,5,0,.5),transparent)}
+.piece{position:absolute}.piece svg{display:block;width:100%;overflow:visible;animation:bob 4s ease-in-out infinite alternate}
+.piece.blur{filter:blur(calc(8*var(--u)))}
+@keyframes bob{from{transform:translateY(calc(-8*var(--u))) rotate(calc(var(--r) - 4deg))}to{transform:translateY(calc(8*var(--u))) rotate(calc(var(--r) + 4deg))}}
+.rise{animation:rise 3.4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:.75}85%{opacity:.6}to{transform:translateY(-300px);opacity:0}}
+#pour{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.ui{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ui a,.ui button{pointer-events:auto}
+.top{position:absolute;left:48px;right:48px;top:24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:900 34px/1 var(--disp);letter-spacing:-.01em;text-decoration:none;text-transform:uppercase}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.tabs button{padding:0 16px;min-height:44px;font-weight:700;font-size:16px;white-space:nowrap;opacity:.72;transition:opacity .3s}
+.tabs button:hover,.tabs [aria-pressed=true]{opacity:1}
+.tabs i{position:absolute;left:0;bottom:4px;height:3px;border-radius:3px;background:currentColor;transition:transform .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1)}
+.top .link{font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:0}
+.top .link:hover{text-decoration:underline;text-underline-offset:5px}
+.say{position:absolute;left:48px;bottom:40px}
+.say h1{font-size:clamp(48px,min(6.4vw,11vh),108px)}
+.info{position:absolute;right:48px;bottom:40px;width:300px}
+.info h2{font-size:38px;line-height:.95}
+.info p{margin:8px 0 18px;line-height:1.4;min-height:4.2em}
+.act{display:flex;gap:10px;align-items:center}
+.hero .btn{background:var(--on);color:var(--onx);transition:transform .25s var(--ease),background .5s .35s,color .5s .35s}
+.in{animation:in 1s var(--ease) backwards}@keyframes in{from{opacity:0;translate:0 18px}}
+
+/* ---------- к пиву ---------- */
+.food{background:var(--foam);padding:clamp(72px,11vw,150px) 48px}
+.food header{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(32px,5vw,64px)}
+.big{font-size:clamp(60px,10vw,168px)}
+.food header p{max-width:19em}
+.dish{position:relative;display:grid;grid-template-columns:1fr minmax(0,24em) 88px 84px;gap:28px;align-items:center;padding:20px 24px;margin:0 -24px;border-radius:20px;border:0;isolation:isolate;transition:color .35s}
+.dish::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;background:var(--c);clip-path:inset(100% 0 0 0 round 20px);transition:clip-path .45s var(--ease)}
+.dish h3{font-size:clamp(38px,5vw,76px);transition:translate .45s var(--ease)}
+.dish .deg{font:900 44px/1 var(--disp);color:var(--d);transition:color .35s;text-align:right}
+.dish b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(hover:hover){.dish:hover{color:var(--t)}.dish:hover::before{clip-path:inset(0 0 0 0 round 20px)}.dish:hover h3{translate:12px 0}.dish:hover .deg{color:var(--t)}}
+
+/* ---------- бронь ---------- */
+.book{background:var(--ink);color:var(--foam);padding:clamp(72px,10vw,140px) 48px}
+.book>p{max-width:34em;margin:20px 0 48px;color:#DCC8A6}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start}
+.plan{width:100%;display:block;overflow:visible}
+.tb{cursor:pointer}.tb .s{fill:#4A2A1B;transition:fill .25s}.tb .c{fill:#3A1F13}
+.tb text{font:900 30px var(--disp);fill:var(--foam);text-anchor:middle;pointer-events:none;transition:fill .25s}
+.tb:hover .s{fill:#6B3E27}.tb[aria-disabled=true]{cursor:not-allowed}.tb[aria-disabled=true] .s{fill:transparent;stroke:#6B4630;stroke-width:3;stroke-dasharray:7 7}.tb[aria-disabled=true] .c{fill:#2A150D}.tb[aria-disabled=true] text{fill:#8D7059}
+.tb[aria-checked=true] .s{fill:#F0AE2B}.tb[aria-checked=true] text{fill:var(--ink)}
+.tb:focus-visible{outline:none}.tb:focus-visible .s{stroke:var(--foam);stroke-width:4}
+.lab{font:500 17px "Sofia Sans",sans-serif;fill:#B99C7C}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:15px;color:#DCC8A6}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--k);margin-right:8px;vertical-align:-1px}
+.key .no::before{border:1.5px dashed #8A6A50}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+legend,.lbl{display:block;font-weight:700;margin-bottom:10px;padding:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days label{position:relative;text-align:center;border-radius:12px;background:#3A1F13;padding:9px 0;cursor:pointer;line-height:1.15;font-size:14px}
+.days b{display:block;font:900 27px/1 var(--disp)}
+.days input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.days label:has(:checked){background:#F0AE2B;color:var(--ink)}.days label:has(:focus-visible){outline:3px solid var(--foam)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{width:100%;height:52px;border-radius:12px;border:1px solid #8A6A50;background:#2E170E;padding:0 16px}
+.field::placeholder{color:#B99C7C}
+.step{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.step button{width:44px;height:44px;font-size:26px;line-height:1}
+.step output{font:900 30px/1 var(--disp)}
+.msg{background:#DDF6C8;color:#17250F;border-radius:16px 16px 4px 16px;padding:14px 18px;margin:0 0 18px;white-space:pre-line;line-height:1.45}
+.book .btn{width:100%;background:#F0AE2B;color:var(--ink);min-height:60px;font-size:18px}
+.note{font-size:15px;color:#DCC8A6;margin-top:12px}.err{color:#FFB199;font-weight:700;min-height:1.5em;margin-bottom:6px}
+
+footer{background:var(--beer);color:var(--on);padding:64px 48px 32px;transition:background .6s,color .6s}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;align-items:end}
+.foot .big{font-size:clamp(64px,11vw,190px);white-space:nowrap}
+.demo{margin-top:40px;font-size:15px;max-width:60em}
+
+@media(max-width:1080px){.tabs button{padding:0 10px}.top .link{display:none}.dish{grid-template-columns:1fr 70px 84px}.dish p{grid-column:1;grid-row:2}.dish{gap:6px 20px}.tabs{left:auto;right:0;transform:none}}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+  .hero{min-height:640px}.layer[data-f='.85'] .piece:nth-child(5){display:none}
+  .lab{font-size:28px}.tb text{font-size:40px}
+  .top{left:20px;right:20px;top:12px}.logo{font-size:29px}
+  .tabs{left:0;right:0;top:50px;transform:none;justify-content:space-between;gap:0}.tabs button{padding:0 4px;font-size:15px}
+  .say{left:20px;right:20px;bottom:218px}.say h1{font-size:clamp(42px,13.4vw,84px)}
+  .info{left:20px;right:20px;bottom:20px;width:auto}.info h2{font-size:28px}.info p{margin:4px 0 12px;font-size:16px;min-height:4.2em;max-width:26em}
+  .act .btn{flex:1}
+  .food,.book{padding-left:20px;padding-right:20px}.food header{display:block}.food header p{margin-top:16px}
+  .dish{margin:0 -12px;padding:16px 12px;grid-template-columns:1fr auto}.dish p{grid-column:1/-1;grid-row:2}.dish b{grid-column:2;grid-row:3}.dish .deg{grid-column:2;grid-row:1}.dish b{grid-row:3;grid-column:1/-1;text-align:left}
+  .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  footer{padding:48px 20px 28px}.foot{grid-template-columns:1fr 1fr}.foot .big{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.piece svg{transform:rotate(var(--r))}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="top" aria-label="Пиво на кранах">
+  <div id="slides" aria-hidden="true"></div>
+  <canvas id="pour" aria-hidden="true"></canvas>
+  <div class="ui">
+    <div class="top in">
+      <a class="logo" href="#top">Líný sládek</a>
+      <div class="tabs" role="group" aria-label="Выбор пива"></div>
+      <a class="link" href="#food">Что к пиву</a>
+    </div>
+    <div class="say in" style="animation-delay:.15s"><h1>Пиво не ждёт.<br>Стол подождёт.</h1></div>
+    <div class="info in" style="animation-delay:.3s">
+      <div id="live"><h2></h2><p></p></div>
+      <div class="act"><a class="btn" href="#book">Забронировать стол</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="food" id="food">
+  <header><h2 class="big">Что к пиву</h2><p>Коротко, сытно и по-чешски. Справа — градус пива, с которым блюдо дружит лучше всего.</p></header>
+  <div id="dishes"></div>
+</section>
+
+<section class="book" id="book">
+  <h2 class="big">Выберите стол</h2>
+  <p>Нажмите на свободный стол на плане. Заявка откроется готовым сообщением в WhatsApp: останется нажать «Отправить».</p>
+  <form class="grid" novalidate>
+    <div>
+      <svg class="plan" viewBox="0 0 800 600" role="radiogroup" aria-label="План зала"></svg>
+      <div class="key"><span style="--k:#4A2A1B">свободен</span><span style="--k:#F0AE2B">ваш выбор</span><span class="no">занят или мал для компании</span></div>
+    </div>
+    <div>
+      <fieldset><legend>День</legend><div class="days"></div></fieldset>
+      <div class="two">
+        <fieldset><label class="lbl" for="time">Время</label><select class="field" id="time"></select></fieldset>
+        <fieldset><span class="lbl" id="gl">Гостей</span><div class="field step" role="group" aria-labelledby="gl"><button type="button" data-d="-1" aria-label="Меньше гостей">−</button><output id="guests" aria-live="polite">2</output><button type="button" data-d="1" aria-label="Больше гостей">+</button></div></fieldset>
+      </div>
+      <fieldset><label class="lbl" for="name">Имя</label><input class="field" id="name" autocomplete="name" placeholder="На кого записать стол"></fieldset>
+      <div class="msg" id="msg"></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn">Отправить в WhatsApp</button>
+      <p class="note" id="note"></p>
+    </div>
+  </form>
+</section>
+</main>
+<footer>
+  <div class="foot"><div class="big" style="font-family:var(--disp);font-weight:900;line-height:.85;text-transform:uppercase">Na zdraví</div>
+    <p>[Адрес заведения]<br>Брно</p><p>[Часы работы]<br>[Телефон]</p></div>
+  <p class="demo">Это демонстрационный сайт. Пивная Líný sládek вымышлена; меню, цены и занятость столов приведены для примера.</p>
+</footer>
+
+<script>
+/* ===== НАСТРОЙКИ: номер в международном формате без «+», например 420123456789.
+   Пока пусто, WhatsApp сам предложит выбрать, кому отправить заявку. ===== */
+const WHATSAPP = '';
+
+const BEERS = [
+ {tab:'11° светлое',l:'1',r:'1°',name:'Světlý ležák 11°',txt:'Светлый лагер. Хлебный, сухой, с честной хмельной горчинкой.',price:'0,5 л — 62 Kč',bg:'#F0AE2B',on:'#231009',onx:'#FFF3DA',liq:['#FFD355','#E58A08','#B95A02'],glass:'mug',set:['hop','barley','hop','barley','hop']},
+ {tab:'12° янтарное',l:'1',r:'2°',name:'Polotmavý 12°',txt:'Полутёмный. Карамель, корочка хлеба и мягкая горечь в конце.',price:'0,5 л — 66 Kč',bg:'#A93E17',on:'#FFF3DA',onx:'#231009',liq:['#F08A3A','#B2400F','#6E1F05'],glass:'pils',set:['pretzel','barley','barley','pretzel','hop']},
+ {tab:'14° тёмное',l:'1',r:'4°',name:'Tmavý speciál 14°',txt:'Тёмное и плотное. Кофе, сухофрукты, горький шоколад.',price:'0,4 л — 74 Kč',bg:'#3A1A10',on:'#FFF3DA',onx:'#231009',liq:['#7A2E14','#2A0D06','#120402'],glass:'goblet',set:['malt','pretzel','malt','hop','malt']},
+ {tab:'0° малина',l:'0',r:'0°',name:'Malinovka 0°',txt:'Домашний малиновый лимонад для тех, кто за рулём.',price:'0,5 л — 58 Kč',bg:'#C22E4B',on:'#FFF3DA',onx:'#231009',liq:['#FF7E93','#D3163F','#860A28'],glass:'tumbler',set:['rasp','mint','rasp','mint','rasp']}
+];
+const DISHES = [
+ ['Утопенцы','Маринованные шпикачки с луком и перцем, ломоть тёмного хлеба.',0,95],
+ ['Гермелин','Мягкий сыр, неделю стоявший в масле с чесноком и чили.',1,129],
+ ['Татарак','Рубленая говядина и жареный хлеб, который вы сами трёте чесноком.',0,219],
+ ['Колено','Свиная рулька в тёмном пиве, хрен, горчица. Честно — на двоих.',2,349],
+ ['Лявенце','Пышные оладьи с тёплой малиной и сметаной.',3,135]
+];
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---------- рисованные предметы ---------- */
+const GL={
+ mug:{o:'M78 120L88 520Q90 548 118 548H282Q310 548 312 520L322 120Z',q:'M92 160L101 492Q103 508 120 508H280Q297 508 299 492L308 160Z',top:[84,316],y:150},
+ pils:{o:'M104 90C104 250 150 400 156 496Q158 536 120 548H280Q242 536 244 496C250 400 296 250 296 90Z',q:'M114 140C120 270 160 400 166 482Q200 498 234 482C240 400 280 270 286 140Z',top:[106,294],y:125},
+ goblet:{o:'M84 110C62 260 96 392 186 410L184 496Q178 530 112 548H288Q222 530 216 496L214 410C304 392 338 260 316 110Z',q:'M87 165C80 280 116 384 200 394C284 384 320 280 313 165Z',top:[84,316],y:150},
+ tumbler:{o:'M84 110L108 526Q110 548 134 548H266Q290 548 292 526L316 110Z',q:'M99 165L119 500Q121 514 136 514H264Q279 514 281 500L301 165Z',top:[94,306],y:158}
+};
+function glass(b,i){const g=GL[b.glass],[x0,x1]=g.top,id='g'+i,soft=b.glass==='tumbler';let extra='',foam='',bub='';
+ if(b.glass==='mug'){for(let r=0;r<4;r++)for(let c=0;c<3;c++){const w=60-r*1.2,x=200+(c-1)*66,y=232+r*68;extra+=`<rect x="${x-w/2}" y="${y-28}" width="${w}" height="57" rx="22" fill="url(#${id}d)"/><path d="M${x-w/2+9} ${y+6}q2-24 20-26" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`}}
+ else if(soft){for(let k=0;k<7;k++){const t=(k-3)/3.4;extra+=`<path d="M${200+t*104} 185L${200+t*84} 505" stroke="#fff" stroke-opacity=".2" stroke-width="7" stroke-linecap="round"/>`}
+  [[140,190,-14],[212,178,12],[176,258,24],[238,262,-8]].forEach(([x,y,a])=>extra+=`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-32" y="-32" width="64" height="64" rx="13" fill="#fff" fill-opacity=".24" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><path d="M-20 14V-14q0-7 7-7H10" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></g>`)}
+ if(b.glass==='mug'||b.glass==='pils'){const x=x0+(b.glass==='mug'?36:44),y=g.y;[[0,78,26],[25,34,20]].forEach(([d,h,w])=>foam+=`<path d="M${x+d} ${y-20}V${y+h}" stroke="#E9C88F" stroke-width="${w}" stroke-linecap="round"/><path d="M${x+d-2} ${y-20}V${y+h-2}" stroke="#FFF4DC" stroke-width="${w-6}" stroke-linecap="round"/>`)}
+ const n=soft?17:15,rows=soft?1:3;
+ for(let r=rows-1;r>=0;r--)for(let k=0;k<=n;k++){const t=k/n,dome=Math.sin(t*Math.PI),x=x0+4+(x1-x0-8)*t,rad=soft?9+rnd()*6:17+rnd()*11;foam+=`<circle cx="${x.toFixed(1)}" cy="${(g.y-(soft?0:r*22+dome*(r?20:4))+rnd()*8).toFixed(1)}" r="${rad.toFixed(1)}" fill="url(#${id}f)"/>`}
+  if(soft)foam+=`<g transform="translate(150 92) scale(.62)">${ART.rasp}</g><g transform="translate(222 70) rotate(28) scale(.6)">${ART.mint}</g>`;
+ for(let k=0;k<22;k++)bub+=`<circle class="rise" cx="${(135+rnd()*130).toFixed(0)}" cy="${470-rnd()*20|0}" r="${(1.6+rnd()*3).toFixed(1)}" fill="#fff" style="animation-delay:${(-rnd()*4).toFixed(2)}s;animation-duration:${(2.6+rnd()*2).toFixed(2)}s"/>`;
+ return `<svg class="glass" viewBox="-20 20 440 560"><defs>
+ <linearGradient id="${id}l" x2="0" y2="1"><stop stop-color="${b.liq[0]}"/><stop offset=".55" stop-color="${b.liq[1]}"/><stop offset="1" stop-color="${b.liq[2]}"/></linearGradient>
+ <linearGradient id="${id}s"><stop stop-color="#1a0500" stop-opacity=".5"/><stop offset=".2" stop-color="#1a0500" stop-opacity=".05"/><stop offset=".36" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0500" stop-opacity=".55"/></linearGradient>
+ <radialGradient id="${id}d" cx=".4" cy=".3"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".6" stop-color="${b.liq[1]}" stop-opacity=".25"/><stop offset="1" stop-color="${b.liq[2]}" stop-opacity=".75"/></radialGradient>
+ <radialGradient id="${id}f" cx=".4" cy=".3" r=".75"><stop stop-color="${soft?'#FFE1E6':'#fff'}"/><stop offset=".6" stop-color="${soft?'#FFB9C6':'#FFF4DC'}"/><stop offset="1" stop-color="${soft?'#F08BA0':'#EBCB95'}"/></radialGradient>
+ <clipPath id="${id}q"><path d="${g.q}"/></clipPath><filter id="${id}b"><feGaussianBlur stdDeviation="3"/></filter></defs>
+ ${b.glass==='mug'?`<path d="M310 200C414 184 414 440 302 432" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="42"/><path d="M314 186C432 168 432 456 304 448M310 218C392 206 392 422 302 414" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"/><path d="M356 226Q384 264 380 330" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="7" stroke-linecap="round"/>`:''}
+ <path d="${g.o}" fill="#fff" fill-opacity=".26" stroke="#fff" stroke-opacity=".62" stroke-width="3"/>
+ <path d="${g.q}" fill="url(#${id}l)"/><g clip-path="url(#${id}q)">${bub}</g>${extra}
+ <path d="${g.q}" fill="url(#${id}s)"/>
+ <path d="M${x0+30} ${g.y+(b.glass==='mug'?110:45)}Q${x0+34} 290 ${x0+(b.glass==='tumbler'?42:58)} ${b.glass==='goblet'?330:400}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="11" stroke-linecap="round" filter="url(#${id}b)"/>
+ <path d="M130 533H270" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>${foam}</svg>`}
+
+const ART={};
+ART.hop=(()=>{let s='<path d="M100 40Q96 10 112 -8" stroke="#4F7022" stroke-width="7" fill="none" stroke-linecap="round"/>';
+ for(let r=6;r>=0;r--){const w=[30,46,54,52,44,32,16][r],y=34+r*22,n=r%2?4:3;for(let k=0;k<n;k++){const x=100+(n===1?0:(k/(n-1)-.5)*2*w);s+=`<path d="M${x} ${y-14}C${x+30} ${y} ${x+22} ${y+34} ${x} ${y+48}C${x-22} ${y+34} ${x-30} ${y} ${x} ${y-14}Z" fill="${['#A9C84B','#93B63B','#7FA22E'][(k+r)%3]}" stroke="#5B7C20" stroke-width="2"/><path d="M${x} ${y}V${y+32}" stroke="#D6E88B" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`}}return s})();
+const ear=(a,b,c)=>{let s=`<path d="M100 20V216" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;for(let k=0;k<6;k++){const y=40+k*22;[-1,1].forEach(d=>s+=`<path d="M${100+d*20} ${y-10}L${100+d*46} ${y-74}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(${100+d*17} ${y}) rotate(${d*28})"><ellipse rx="11" ry="20" fill="${k%2?a:b}" stroke="${c}" stroke-width="2"/><path d="M-3-11V9" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></g>`)}return s};
+ART.barley=ear('#F6CE6A','#E9B54A','#A86C12');
+ART.malt=[[60,60,-30],[134,84,24],[82,146,62],[146,164,-20]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="22" ry="40" fill="#8A4A25" stroke="#C07A46" stroke-width="3"/><path d="M2-30Q-6 0 2 30" stroke="#3E1B0B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-12-16Q-15 0-11 12" stroke="#E5AA78" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('');
+const P='M58 176C120 150 176 92 160 54C146 22 106 36 100 74C94 36 54 22 40 54C24 92 80 150 142 176';
+ART.pretzel=`<path d="${P}" fill="none" stroke="#5E2608" stroke-width="34" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#B9601C" stroke-width="28" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#E79A45" stroke-width="9" stroke-linecap="round" transform="translate(-3 -5)"/>`+[[46,58],[62,36],[138,36],[158,72],[100,140],[72,122],[134,112],[38,88]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="7" rx="2" fill="#FFF6E4" transform="rotate(${x} ${x} ${y})"/>`).join('');
+ART.rasp=(()=>{let s='';for(let r=0;r<6;r++){const w=[44,56,54,44,30,10][r],n=[4,5,5,4,3,1][r];for(let k=0;k<n;k++){const x=100+(n>1?(k/(n-1)-.5)*2*w:0),y=58+r*23;s+=`<circle cx="${x}" cy="${y}" r="18" fill="${(k+r)%2?'#E0214A':'#C9143C'}" stroke="#8C0A28" stroke-width="2"/><circle cx="${x-5}" cy="${y-6}" r="5" fill="#FFB3C2"/>`}}return s+[-60,-25,10,45].map(a=>`<path d="M100 50Q88 28 100 6Q112 28 100 50Z" fill="#7FA22E" stroke="#4F7022" stroke-width="2" transform="rotate(${a+8} 100 50)"/>`).join('')})();
+ART.mint='<path d="M100 200C30 160 30 70 100 10C170 70 170 160 100 200Z" fill="#6FA83A" stroke="#3F6C1C" stroke-width="3"/><path d="M100 24V214M100 70L66 52M100 70L134 52M100 108L56 86M100 108L144 86M100 146L62 128M100 146L138 128" stroke="#BFE07F" stroke-width="4" stroke-linecap="round" fill="none"/>';
+
+/* x, y, ширина, поворот */
+const POS=[[448,148,104,-18],[884,196,112,22],[250,250,96,14],[1120,330,118,-20],[470,560,110,34]];
+$('#slides').innerHTML=BEERS.map((b,i)=>`<div class="slide" style="background:${b.bg}"><div class="frame">
+ <div class="layer" data-f=".5"><span class="num l">${b.l}</span><span class="num r">${b.r}</span></div>
+ <div class="layer" data-f=".18"><div class="shadow"></div>${glass(b,i)}</div>
+ <div class="layer" data-f=".85">${b.set.map((k,n)=>piece(k,POS[n],0)).join('')}</div>
+ <div class="layer" data-f="1.2">${piece(b.set[0],[-60,330,250,20],1)}${piece(b.set[1],[1270,40,240,-24],1)}</div></div></div>`).join('');
+function piece(k,[x,y,w,r],bl){return `<div class="piece${bl?' blur':''}" style="left:calc(${x}*var(--u));top:calc(${y}*var(--u));width:calc(${w}*var(--u))"><svg viewBox="0 -10 200 230" style="--r:${r}deg;animation-duration:${(3.4+rnd()*1.8).toFixed(2)}s;animation-delay:${(-rnd()*4).toFixed(2)}s">${ART[k]}</svg></div>`}
+const slides=[...document.querySelectorAll('.slide')],tabs=$('.tabs'),hero=$('.hero');
+tabs.innerHTML=BEERS.map((b,i)=>`<button type="button" data-i="${i}">${b.tab}</button>`).join('')+'<i></i>';
+
+/* ---------- размеры ---------- */
+let W,H;const cv=$('#pour'),cx=cv.getContext('2d');
+function size(){W=hero.clientWidth;H=hero.clientHeight;const m=W<=820||W<=H,s=document.documentElement.style,set=(o)=>Object.entries(o).forEach(([k,v])=>s.setProperty(k,v));
+ if(m){const h1=$('.say').offsetTop,room=h1-112;const u=Math.min(W/720,room/580);set({'--u':u+'px','--fs':390,'--nt':115,'--gap':104,'--gw':430,'--gt':10,'--fy':108+Math.max(0,room-580*u)/2+'px'})}
+ else{const u=Math.min(W/1440,H/900);set({'--u':u+'px','--fs':760,'--nt':22,'--gap':168,'--gw':530,'--gt':122,'--fy':Math.max(0,(H-900*u)/2-40)+'px'})}
+ const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);bar()}
+function bar(){const t=tabs.children[cur],i=tabs.lastChild;i.style.width=t.offsetWidth-(W<=820?8:32)+'px';i.style.transform=`translateX(${t.offsetLeft+(W<=820?4:16)}px)`}
+
+/* ---------- налив: новая волна поднимается снизу ---------- */
+let cur=0,busy=false;
+function text(i){const b=BEERS[i],r=document.documentElement.style;$('#live h2').textContent=b.name;$('#live p').innerHTML=b.txt+'<br><b>'+b.price+'</b>';
+ r.setProperty('--beer',b.bg);r.setProperty('--on',b.on);r.setProperty('--onx',b.onx);
+ [...tabs.querySelectorAll('button')].forEach((t,k)=>t.setAttribute('aria-pressed',k===i));bar()}
+const FO=Array.from({length:90},()=>[rnd(),rnd(),rnd()]);
+function go(i){i=(i+BEERS.length)%BEERS.length;if(busy||i===cur)return;const A=slides[cur],B=slides[i];cur=i;text(i);
+ if(calm){A.classList.remove('on');B.classList.add('on');return}
+ busy=true;B.classList.add('on');B.style.zIndex=2;const L=[...B.querySelectorAll('.layer')],t0=performance.now(),D=1250;
+ (function f(now){const t=Math.min(1,Math.max(0,(now-t0)/D)),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,amp=34*Math.sin(Math.PI*t)+6,base=H+70-(H+190)*e;
+  const wave=x=>base+Math.sin(x/W*7+t*9)*amp+Math.sin(x/W*15-t*13)*amp*.35;
+  let p=`M0 ${H}`;for(let k=0;k<=24;k++){const x=W*k/24;p+=`L${x.toFixed(1)} ${wave(x).toFixed(1)}`}
+  B.style.clipPath=`path("${p}L${W} ${H}Z")`;
+  L.forEach(l=>l.style.transform=`translateY(${(1-e)*l.dataset.f*H*.45}px)`);
+  A.firstElementChild.style.translate=`0 ${-e*H*.08}px`;
+  cx.clearRect(0,0,W,H);const s=Math.min(1,W/1100)*.5+.5;
+  cx.fillStyle='#FFF3DA';cx.beginPath();cx.moveTo(0,wave(0)+16*s);for(let k=0;k<=48;k++){const x=W*k/48;cx.lineTo(x,wave(x)-14*s)}for(let k=48;k>=0;k--){const x=W*k/48;cx.lineTo(x,wave(x)+18*s)}cx.fill();
+  for(const [a,b,c] of FO){const x=a*W;cx.fillStyle=c>.6?'#fff':c>.25?'#FFF3DA':'#F3DDB2';cx.beginPath();cx.arc(x,wave(x)+(b-.55)*46*s,(8+c*20)*s,0,7);cx.fill()}
+  if(t<1)requestAnimationFrame(f);else{cx.clearRect(0,0,W,H);A.classList.remove('on');A.firstElementChild.style.translate='';B.style.zIndex=B.style.clipPath='';L.forEach(l=>l.style.transform='');busy=false}
+ })(t0)}
+
+/* автосмена идёт, пока гость ничего не трогал */
+let auto=!calm;const stop=()=>auto=false;
+setInterval(()=>{if(auto&&!document.hidden&&scrollY<H*.4)go(cur+1)},5200);
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}});
+tabs.addEventListener('focusin',stop);
+addEventListener('keydown',e=>{if(scrollY>H*.5||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
+let down;hero.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+addEventListener('pointerup',e=>{if(!down)return;const x=e.clientX-down[0],y=e.clientY-down[1];down=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)){stop();go(cur+(x<0?1:-1))}});
+
+/* ---------- меню ---------- */
+$('#dishes').innerHTML=DISHES.map(([n,d,b,p])=>`<article class="dish" style="--c:${BEERS[b].bg};--d:${b?BEERS[b].bg:'#A86800'};--t:${BEERS[b].on}"><h3>${n}</h3><p>${d}</p><span class="deg" aria-label="К пиву ${BEERS[b].name}">${['11°','12°','14°','0°'][b]}</span><b>${p} Kč</b></article>`).join('');
+
+/* ---------- бронь ---------- */
+const T=[[1,2,110,120],[2,2,110,270],[3,2,110,420],[4,4,300,130],[5,4,300,300],[6,6,520,130],[7,6,520,300],[8,10,410,480]];
+const st={t:null,g:2,d:0};
+const DAYS=Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return d});
+const f=(d,o)=>d.toLocaleDateString('ru-RU',o);
+$('.days').innerHTML=DAYS.map((d,i)=>`<label><input type="radio" name="day" value="${i}" ${i?'':'checked'} aria-label="${f(d,{weekday:'long',day:'numeric',month:'long'})}">${f(d,{weekday:'short'})}<b>${d.getDate()}</b></label>`).join('');
+$('#time').innerHTML=['17:00','18:00','19:00','20:00','21:00'].map(t=>`<option ${t==='19:00'?'selected':''}>${t}</option>`).join('');
+/* Демо-занятость: условная. Здесь подключаются реальные брони заведения. */
+const taken=n=>(n*7+DAYS[st.d].getDay()*5+parseInt($('#time').value)*3)%4===0;
+const cap=n=>T.find(t=>t[0]===n)[1];
+const plan=$('.plan');
+plan.innerHTML=`<rect x="3" y="3" width="794" height="594" rx="28" fill="none" stroke="#5B3825" stroke-width="5"/><rect x="680" y="70" width="70" height="330" rx="16" fill="#5B3825"/><text class="lab" transform="translate(722 235) rotate(-90)" text-anchor="middle">барная стойка</text><text class="lab" x="110" y="46" text-anchor="middle">у окна</text><path d="M660 597h100" stroke="#231009" stroke-width="8"/><text class="lab" x="710" y="572" text-anchor="middle">вход</text>`+
+T.map(([n,c,x,y])=>{const w=c<=2?76:c===4?100:c===6?160:330,h=c<=2?76:100-(c>6?20:0),k=c<=2?1:c/2;let ch='';for(let i=0;i<k;i++){const px=x-w/2+w*(i+.5)/k-17;ch+=`<rect class="c" x="${px}" y="${y-h/2-19}" width="34" height="26" rx="9"/><rect class="c" x="${px}" y="${y+h/2-7}" width="34" height="26" rx="9"/>`}
+ return `<g class="tb" role="radio" data-n="${n}"><rect x="${x-w/2-14}" y="${y-h/2-22}" width="${w+28}" height="${h+44}" fill="transparent"/>${ch}<rect class="s" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${c<=2?38:18}"/><text x="${x}" y="${y+10}">${n}</text></g>`}).join('');
+const tbs=[...plan.querySelectorAll('.tb')];
+function draw(){const off=n=>taken(n)||cap(n)<st.g;if(st.t&&off(st.t))st.t=null;
+ const first=tbs.find(g=>!off(+g.dataset.n));
+ tbs.forEach(g=>{const n=+g.dataset.n,o=off(n);g.setAttribute('aria-disabled',o);g.setAttribute('aria-checked',n===st.t);g.setAttribute('tabindex',o?-1:(st.t?n===st.t:g===first)?0:-1);
+  g.setAttribute('aria-label',`Стол ${n}, до ${cap(n)} гостей${taken(n)?', занят':o?', мал для компании':''}`)});
+ $('#guests').textContent=st.g;$('#msg').textContent=compose()}
+const compose=()=>`Здравствуйте! Хочу забронировать стол${st.t?' № '+st.t:''}.\n${f(DAYS[st.d],{weekday:'long',day:'numeric',month:'long'})}, ${$('#time').value}. Гостей: ${st.g}.\nИмя: ${$('#name').value.trim()||'…'}`;
+const pick=g=>{if(g.getAttribute('aria-disabled')==='true')return;st.t=+g.dataset.n;$('#err').textContent='';draw()};
+plan.addEventListener('click',e=>{const g=e.target.closest('.tb');if(g)pick(g)});
+plan.addEventListener('keydown',e=>{const g=e.target.closest('.tb');if(!g)return;const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();pick(g)}else if(d){e.preventDefault();const L=tbs.filter(t=>t.getAttribute('aria-disabled')==='false'),n=L[(L.indexOf(g)+d+L.length)%L.length];pick(n);n.focus()}});
+$('.days').addEventListener('change',e=>{st.d=+e.target.value;draw()});$('#time').addEventListener('change',draw);$('#name').addEventListener('input',()=>{$('#err').textContent='';draw()});
+$('.step').addEventListener('click',e=>{const d=+e.target.dataset.d;if(d){st.g=Math.min(10,Math.max(1,st.g+d));draw()}});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!st.t){$('#err').textContent='Выберите свободный стол на плане.';return}if(!$('#name').value.trim()){$('#err').textContent='Напишите имя, на которое держать стол.';$('#name').focus();return}
+ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(compose())}`,'_blank','noopener')});
+$('#note').textContent=WHATSAPP?'Стол закреплён, когда пивная ответит на сообщение.':'Демо: номер заведения не подключён, WhatsApp предложит выбрать получателя.';
+
+text(0);slides[0].classList.add('on');size();draw();addEventListener('resize',size);document.fonts.ready.then(size);
+</script>
+</body>
+</html>
