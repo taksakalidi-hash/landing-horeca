@@ -108,7 +108,29 @@ input::placeholder{color:#666C73;opacity:1}
 .reels a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .reels p{color:var(--soft);font-size:16px;margin-top:6px}
 
-.rowe{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:clamp(28px,6vw,96px);align-items:center;border-top:3px solid var(--ink);padding-block:clamp(56px,7vw,96px)}
+.oil{background:var(--steel);color:#fff;padding-block:clamp(64px,8vw,112px)}
+.oil .lead{max-width:34em;margin-top:18px}
+.oil-g{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,80px);margin-top:44px;align-items:center}
+.oil form{background:var(--cream);color:var(--ink);border-radius:10px;padding:clamp(22px,2.6vw,36px)}
+fieldset{border:0;padding:0;min-width:0;margin-bottom:24px}
+legend{font-weight:600;margin-bottom:10px;padding:0}
+.oil form label.rl{display:flex;justify-content:space-between;gap:16px;margin:0 0 4px}
+.rl output{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;border:0;padding:0;background:none;min-height:44px;cursor:pointer;margin-bottom:12px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--v,0%),#0B142033 var(--v,0%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#0B142033}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--cream);border:4px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--cream);border:4px solid var(--ink)}
+input[type=range]:disabled{opacity:.35;cursor:default}
+.oil .chips button:hover:not([aria-pressed=true]){background:#0B142014}
+.big{font-size:clamp(50px,5.8vw,88px);min-height:1.84em;display:flex;align-items:end}
+.oil-r p{max-width:32em;margin:16px 0 26px;min-height:3em}
+.oil-r :focus-visible{outline-color:#fff}
+.dip{overflow:visible;margin-bottom:26px}
+.dip .fill{transition:transform .45s cubic-bezier(.2,.8,.2,1),fill .45s}
+.oil-r small{display:block;margin-top:22px;font-size:15px;max-width:36em}
+.rowe{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(56px,7vw,96px)}
 .rowe img{width:100%;border-radius:8px}
 .rowe p{max-width:32em;margin:20px 0 28px}
 
@@ -126,7 +148,8 @@ footer{background:var(--ink);color:#C9CDD0;font-size:16px;padding-block:28px}
 footer .wrap{display:flex;justify-content:space-between;gap:8px 32px;flex-wrap:wrap}
 .bar{display:none}
 
-@media(max-width:1000px){nav{display:none}.reels{grid-template-columns:repeat(2,1fr)}.ask{grid-template-columns:1fr}.rig{grid-template-columns:1fr}.car{order:-1}.zones{grid-template-columns:1fr 1fr;column-gap:24px}.zones button:nth-last-child(2){border-bottom:1px solid #FBF4E633}}
+@media(max-width:1000px){nav{display:none}.reels{grid-template-columns:repeat(2,1fr)}.ask,.oil-g{grid-template-columns:1fr}.rig{grid-template-columns:1fr}.car{order:-1}.zones{grid-template-columns:1fr 1fr;column-gap:24px}.zones button:nth-last-child(2){border-bottom:1px solid #FBF4E633}}
+@media(max-width:1000px){.oil-g{gap:0}.oil-r{display:contents}.dip{order:1;max-width:520px;margin-bottom:14px}.oil-r>div{order:2;min-height:150px}.oil form{order:3}.oil-r .btn{order:4;margin-top:26px;justify-self:start}.oil-r small{order:5}.big{min-height:0}.oil-r p{margin:10px 0 16px}}
 @media(max-width:760px){
 body{font-size:17px;padding-bottom:76px}
 header .tel{display:none}
@@ -148,7 +171,8 @@ h1{font-size:clamp(50px,16.5vw,92px)}
 .zones button{font-size:25px}
 .rowe{grid-template-columns:1fr}
 .find dl{grid-template-columns:1fr;gap:18px}
-.find .btn{width:100%}
+.find .btn,.oil-r .btn{width:100%}
+.big{min-height:0}
 .reels h3{font-size:25px}
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:20;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .bar a{display:grid;place-items:center;min-height:54px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
@@ -162,7 +186,7 @@ h1{font-size:clamp(50px,16.5vw,92px)}
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap">
   <a class="brand" href="#main"><img src="img/logo-small.webp" alt="" width="52" height="50">Thor Auto Service</a>
-  <nav aria-label="Разделы"><a href="#remont">Что ремонтируем</a><a href="#raboty">Работы</a><a href="#adres">Адрес</a></nav>
+  <nav aria-label="Разделы"><a href="#remont">Что ремонтируем</a><a href="#raboty">Работы</a><a href="#maslo">Когда менять масло</a><a href="#adres">Адрес</a></nav>
   <a class="tel" href="tel:+77072220216">8 707 222 02 16</a>
 </div></header>
 
@@ -227,6 +251,39 @@ h1{font-size:clamp(50px,16.5vw,92px)}
   </div>
 </div></section>
 
+<section class="oil" id="maslo"><div class="wrap">
+  <h2>Когда менять масло?</h2>
+  <p class="lead">Передвиньте два ползунка. Щуп покажет, сколько масло ещё прослужит.</p>
+  <div class="oil-g">
+    <form id="oil" onsubmit="return false">
+      <fieldset><legend>Какое масло</legend><div class="chips" data-g="t"><button type="button" data-v="benz" aria-pressed="true">Моторное, бензин</button><button type="button" data-v="diz" aria-pressed="false">Моторное, дизель</button><button type="button" data-v="akpp" aria-pressed="false">АКПП</button></div></fieldset>
+      <label class="rl" for="okm">Проехали после замены <output id="okmv" for="okm"></output></label>
+      <input type="range" id="okm" min="0" max="20000" step="500" value="6000">
+      <label class="rl" for="omo">Прошло времени <output id="omov" for="omo"></output></label>
+      <input type="range" id="omo" min="1" max="24" step="1" value="6">
+      <fieldset><legend>Как ездите</legend><div class="chips" data-g="h"><button type="button" aria-pressed="false">Пробки и короткие поездки</button><button type="button" aria-pressed="false">Пыль и бездорожье</button><button type="button" aria-pressed="false">Горы или прицеп</button></div></fieldset>
+      <div class="chips" data-g="n"><button type="button" aria-pressed="false">Не помню, когда меняли</button></div>
+      <label for="oauto">Марка, модель и год</label>
+      <input id="oauto" maxlength="80" autocomplete="off" placeholder="Например, Land Cruiser 200, 2014">
+    </form>
+    <div class="oil-r">
+      <svg class="dip" viewBox="0 0 640 120" aria-hidden="true">
+        <defs><clipPath id="dc"><path d="M196 44H604q24 0 24 16t-24 16H196Z"/></clipPath></defs>
+        <circle cx="48" cy="60" r="36" fill="none" stroke="#D42E2A" stroke-width="20"/>
+        <path d="M92 60H200" stroke="#FBF4E6" stroke-width="12"/>
+        <path d="M196 44H604q24 0 24 16t-24 16H196Z" fill="#D7DEE2"/>
+        <g clip-path="url(#dc)"><rect class="fill" id="dfill" x="196" y="40" width="432" height="40" fill="#E9A21B"/></g>
+        <path d="M196 44H604q24 0 24 16t-24 16H196Z" fill="none" stroke="#0B1420" stroke-width="5"/>
+        <path d="M282 34V86M541 34V86" stroke="#0B1420" stroke-width="5"/>
+        <g fill="#fff" font-family="Sofia,sans-serif" font-weight="800" font-size="26" text-anchor="middle"><text x="282" y="114">ПОРА</text><text x="541" y="114">СВЕЖЕЕ</text></g>
+      </svg>
+      <div aria-live="polite"><div class="big" id="obig"></div><p id="otxt"></p></div>
+      <a class="btn red" id="owa" href="https://wa.me/77072220216" target="_blank" rel="noopener">Записаться на замену масла</a>
+      <small id="onote"></small>
+    </div>
+  </div>
+</div></section>
+
 <div class="wrap"><section class="rowe">
   <img src="img/rowe.jpg" alt="Два человека в жилетах ROWE у стойки с моторным маслом" width="558" height="720" loading="lazy">
   <div><h2>Моторное масло ROWE</h2><p>Не знаете, какое масло нужно вашей машине? Позвоните и назовите марку, год и двигатель.</p><a class="btn" href="https://www.instagram.com/reel/DFDACnVi-Sr/" target="_blank" rel="noopener">Смотреть видео</a></div>
@@ -271,7 +328,45 @@ function pick(k){
 }
 for(const k in Z){const b=document.createElement('button');b.type='button';b.dataset.z=k;b.textContent=Z[k][0];b.onclick=()=>pick(k);$('zones').append(b)}
 document.querySelectorAll('.car .z').forEach(g=>g.onclick=()=>pick(g.dataset.z));
-$('auto').oninput=msg;pick('dv');
+$('auto').oninput=()=>{$('oauto').value=$('auto').value;msg();oil()};
+/* Калькулятор масла. Интервалы ориентировочные: владелец сервиса должен их подтвердить.
+   km и hard: пробег в обычных и тяжёлых условиях, mo: предел по времени в месяцах */
+const OIL={
+ benz:{n:'моторное масло, бензин',km:10000,hard:7000,mo:12,max:20000,step:500,mmax:24},
+ diz:{n:'моторное масло, дизель',km:8000,hard:6000,mo:12,max:20000,step:500,mmax:24},
+ akpp:{n:'масло АКПП',km:60000,hard:40000,mo:0,max:120000,step:2500,mmax:96}
+};
+const nf=n=>n.toLocaleString('ru-RU'),pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c,
+ span=m=>{const y=Math.floor(m/12),k=m%12;return[y&&y+' '+pl(y,'год','года','лет'),k&&k+' '+pl(k,'месяц','месяца','месяцев')].filter(Boolean).join(' ')};
+let ot='benz',lost=false;
+function oil(){
+  const O=OIL[ot],km=+$('okm').value,mo=+$('omo').value,hard=!!document.querySelector('[data-g=h] [aria-pressed=true]'),lim=hard?O.hard:O.km;
+  for(const i of['okm','omo']){const e=$(i);e.disabled=lost;e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%')}
+  $('okmv').textContent=lost?'не помню':nf(km)+' км';$('omov').textContent=lost?'не помню':span(mo);
+  const left=lim-km,byTime=O.mo&&mo>=O.mo,used=Math.max(km/lim,O.mo?mo/O.mo:0);let big,txt;
+  if(lost){big='Лучше проверить сейчас';txt='Раз даты нет, пусть мастер посмотрит уровень и состояние масла. После замены запишите пробег.'}
+  else if(left<=0){big=left<0?'Просрочено на '+nf(-left)+' км':'Пора менять';txt='Для вашего режима ориентир '+nf(lim)+' км. Не откладывайте замену.'}
+  else if(byTime){big='Пора менять по времени';txt='Пробег ещё позволяет, но прошло уже '+span(mo)+'. Моторное масло стареет и без поездок.'}
+  else{
+    big='Осталось '+nf(left)+' км';
+    let m=km?Math.round(left/(km/mo)):0;const cap=O.mo?O.mo-mo:1e9,t=km&&m<cap;if(!t)m=cap;
+    txt=m>120?'Масло ещё свежее.':m<1?'В вашем темпе это меньше месяца.':t?'В вашем темпе это примерно '+span(m)+'.':'Но по времени срок замены подойдёт раньше, осталось '+span(m)+'. Моторное масло меняют хотя бы раз в год.';
+  }
+  const life=lost?.2:Math.max(.04,1-used*.8),c=lost?.8:Math.min(1,used),mix=(a,b)=>Math.round(a+(b-a)*c);
+  $('dfill').style.transform='translateX('+(life-1)*432+'px)';$('dfill').style.fill='rgb('+[mix(240,52),mix(168,28),mix(28,14)]+')';
+  $('obig').textContent=big;$('otxt').textContent=txt;
+  $('onote').textContent='Расчёт ориентировочный: '+nf(lim)+' км'+(O.mo?' или '+span(O.mo):'')+'. Точный срок зависит от машины и масла, его подскажет мастер.';
+  const car=$('oauto').value.trim();
+  $('owa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Здравствуйте! Хочу записаться на замену: '+O.n+'.'+(car?' Машина: '+car+'.':'')+(lost?' Не помню, когда меняли в последний раз.':' После прошлой замены: '+nf(km)+' км, '+span(mo)+'.')+' Когда можно подъехать?');
+}
+document.querySelectorAll('#oil .chips button').forEach(b=>b.onclick=()=>{
+  const g=b.parentNode.dataset.g;
+  if(g==='t'){if(b.dataset.v===ot)return;const was=OIL[ot],now=OIL[ot=b.dataset.v];b.parentNode.querySelectorAll('button').forEach(x=>press(x,x===b));
+    if(was.max!==now.max){const k=$('okm'),m=$('omo');k.max=now.max;k.step=now.step;m.max=now.mmax;k.value=now.max*.3;m.value=now.mmax/4}}
+  else{const on=b.getAttribute('aria-pressed')!=='true';press(b,on);if(g==='n')lost=on}
+  oil()});
+$('okm').oninput=$('omo').oninput=oil;$('oauto').oninput=()=>{$('auto').value=$('oauto').value;msg();oil()};
+oil();pick('dv');
 </script>
 <script>
 /* Логотип раскалывается по скроллу и собирается под удар молнии */
