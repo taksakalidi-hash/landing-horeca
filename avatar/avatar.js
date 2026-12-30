@@ -1,4 +1,4 @@
-/* 3D body: loads body.bin, colours each muscle group, follows weight / fat / muscle numbers. */
+/* 3D body: loads body.json (base64 of a packed mesh), colours each muscle group, follows weight / fat / muscle numbers. */
 {
 const VERT = `
 attribute vec2 ga; uniform vec3 uCol[25]; uniform float uInf[25]; uniform float uHot[25]; uniform float uFat, uFem;
@@ -45,10 +45,10 @@ const BASE = { core: '#3d6f8f', skin: '#b9d4e2', bone: '#8fb0c4', other: '#7fa3b
 
 window.Avatar = async function (box, { onPick, onFrame, onProgress } = {}) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const res = await fetch('body.bin'); if (!res.ok) throw new Error('model');
-  const total = 1342722, rd = res.body.getReader(), chunks = []; let got = 0;
+  const res = await fetch('body.json'); if (!res.ok) throw new Error('model');
+  const total = 1790313, rd = res.body.getReader(), chunks = []; let got = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress?.(Math.min(1, got / total)); }
-  const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+  const raw = atob(JSON.parse(await new Blob(chunks).text()).data), buf = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
   const hl = new DataView(buf.buffer).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(buf.subarray(4, 4 + hl)));
   const up = n => Math.ceil(n / 4) * 4; let at = 4 + up(hl);
   const q = new Int16Array(buf.buffer, at, H.v * 3); at += up(H.v * 6);
