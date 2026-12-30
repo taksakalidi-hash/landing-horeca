@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мой аватар</title>
+<meta name="claude:search" content="Личный дашборд здоровья с 3D-телом: мышцы на модели подсвечиваются по записям тренировок, рядом сон, восстановление, еда, вода и шаги. Человек каждый день вносит данные или загружает фото еды и скриншоты, а аватар меняется вместе с весом и процентом жира. Тёмный синий экран с голограммой, похож на приложения Whoop и InBody. Трекер здоровья, фитнес-дневник, health dashboard, body avatar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav id="nav" aria-label="Разделы"></nav>
+
+<main>
+<section id="v-today" class="view">
+  <header class="top">
+    <div><h1 id="headline">Загружаю данные</h1><p id="sub">Секунду, собираю твой день.</p></div>
+    <a id="streak" class="streak" href="#profile" hidden></a>
+    <p id="now" class="now"></p>
+  </header>
+  <p id="demo" class="demo" hidden><span>Это пример с придуманными цифрами, они нигде не сохраняются.</span> <button id="demo-off" class="btn">Ввести свои данные</button></p>
+
+  <div class="stage fresh" id="stage">
+    <form novalidate id="start" class="card start" hidden>
+      <h2>Соберём твой аватар</h2>
+      <p>Пять цифр, и тело на экране станет похоже на твоё. Цели посчитаю сам, потом их можно поправить.</p>
+      <div class="f2">
+        <label>Пол для расчёта калорий<select id="st-sex"><option value="m">Мужской</option><option value="f">Женский</option></select></label>
+        <label>Возраст<input id="st-age" inputmode="numeric" placeholder="лет" required></label>
+        <label>Рост, см<input id="st-h" inputmode="decimal" placeholder="178" required></label>
+        <label>Вес, кг<input id="st-w" inputmode="decimal" placeholder="76" required></label>
+        <label>Жир, %<input id="st-fat" inputmode="decimal" placeholder="если знаешь"></label>
+        <label>Мышцы, кг<input id="st-mus" inputmode="decimal" placeholder="если знаешь"></label>
+        <label>Цель<select id="st-goal"><option value="cut">Убрать жир</option><option value="keep">Держать форму</option><option value="bulk">Набрать мышцы</option></select></label>
+        <label>Тренировок в неделю<select id="st-train"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      </div>
+      <p id="st-err" class="err" role="alert" hidden></p>
+      <div class="row"><button class="btn main">Создать аватар</button><button type="button" id="demo-on" class="btn">Посмотреть на примере</button></div>
+    </form>
+
+    <div class="col rings" id="rings"></div>
+
+    <div class="hero">
+      <div class="inbody" id="inbody"></div>
+      <div class="body3d" id="body3d">
+        <p class="load" id="body-load">Собираю аватар</p>
+        <svg id="wires" aria-hidden="true"></svg>
+        <div class="chips l" id="chips-l"></div><div class="chips r" id="chips-r"></div>
+        <div class="pop card" id="pop" hidden></div>
+      </div>
+      <div class="seg" id="views" role="group" aria-label="Ракурс"><button data-v="front" aria-pressed="true">Спереди</button><button data-v="back" aria-pressed="false">Сзади</button><button data-v="close" aria-pressed="false">Ближе</button></div>
+      <p class="legend" id="legend"></p>
+    </div>
+
+    <div class="col right" id="right">
+      <a class="card food" href="#food" id="t-food"></a>
+      <div class="duo">
+        <div class="card water" id="t-water"><i class="level" id="t-level"></i><h3>Вода</h3><p class="big" id="t-wnum"></p><div class="wbtn"><button data-water="250">+250 мл</button><button data-water="500">+500 мл</button></div></div>
+        <div class="card steps"><h3>Шаги</h3><p class="big" id="t-steps"></p><i class="bar"><b id="t-stepbar"></b></i><div class="minibars" id="t-stepbars" aria-hidden="true"></div>
+          <form novalidate id="steps-form" class="inline"><input id="steps-in" inputmode="numeric" placeholder="число" aria-label="Шагов сегодня"><button class="btn" aria-label="Записать шаги">Ок</button></form></div>
+      </div>
+      <a class="card train" href="#training" id="t-train"></a>
+    </div>
+  </div>
+
+  <div id="below">
+    <article class="card dyn">
+      <h2>Динамика и цель</h2><p class="note" id="dyn-note"></p>
+      <div class="dyn3">
+        <div><h3>Жир</h3><p class="big" id="dyn-fat"></p><svg class="chart" id="c-fat" role="img" aria-label="Процент жира по замерам"></svg></div>
+        <div><h3>Мышцы</h3><p class="big" id="dyn-mus"></p><svg class="chart" id="c-mus" role="img" aria-label="Масса мышц по замерам"></svg></div>
+        <div><h3>Как растёт сила</h3><div id="dyn-str"></div></div>
+      </div>
+      <h3 class="mt">От чего зависит результат: среднее за 7 дней</h3>
+      <div class="five" id="five"></div>
+    </article>
+
+    <div class="two">
+      <article class="card"><div class="hrow"><h2>Задания на сегодня</h2><span id="task-n"></span></div><div class="ticks" id="ticks"></div><div class="tasks" id="tasks"></div><a class="lnk" href="#profile">Настроить свои задания</a></article>
+      <article class="card"><div class="hrow"><h2>Неделя</h2><span>полный круг: цель взята</span></div><div class="week" id="week"></div></article>
+    </div>
+    <div class="four" id="sparks"></div>
+  </div>
+</section>
+
+<section id="v-training" class="view" hidden>
+  <header class="top"><div><h1>Тренировки</h1><p>Пиши как в блокноте. Мышцы на аватаре обновятся сами.</p></div></header>
+  <p class="warn" id="care-note" hidden></p>
+  <article class="card">
+    <h2>План тренировки</h2>
+    <div class="dates" id="plan-dates"></div>
+    <div class="plan">
+      <label>Каждое упражнение с новой строки<textarea id="plan-text" rows="7" placeholder="Жим ногами 4x12 60 кг&#10;Вертикальная тяга 3x12 40 кг&#10;Махи гирей 3x15 14 кг&#10;Планка 3x40 сек"></textarea></label>
+      <div class="planside">
+        <p class="note">Название, подходы на повторы, вес. Можно без веса.</p>
+        <div class="row"><button class="btn main" id="plan-done">Записать как выполненную</button><button class="btn" id="plan-save">Сохранить план</button><button class="btn" id="plan-last">Взять прошлую</button><label class="btn ai-img" hidden>Сфоткать листок<input type="file" id="plan-photo" accept="image/*"></label></div>
+        <div id="plan-prev"></div>
+      </div>
+    </div>
+  </article>
+  <div class="two even">
+    <article class="card"><h2>Мышцы за 7 дней</h2><p class="note">Подходы в неделю. Ориентир: 10 и больше на группу.</p><div id="mus-list"></div></article>
+    <article class="card"><h2>Рост по упражнениям</h2><div class="picks" id="ex-list"></div><p class="big" id="ex-big"></p><p class="note" id="ex-note"></p><svg class="chart" id="c-ex" role="img" aria-label="Самый тяжёлый подход по тренировкам"></svg></article>
+  </div>
+  <article class="card"><h2>История</h2><div id="hist"></div></article>
+</section>
+
+<section id="v-health" class="view" hidden>
+  <header class="top"><div><h1>Здоровье</h1><p>Нажми на карточку, и я объясню, что это значит.</p></div></header>
+  <div class="hcards" id="hcards"></div>
+  <article class="card explain"><div id="h-text"></div><div><h3 id="h-ctitle"></h3><svg class="chart tall" id="c-h" role="img" aria-label="График показателя"></svg><div class="seg" id="h-range" role="group" aria-label="Период"><button data-d="30" aria-pressed="true">30 дней</button><button data-d="90" aria-pressed="false">90 дней</button><button data-d="999" aria-pressed="false">Всё</button></div></div></article>
+  <div class="two even">
+    <form novalidate class="card" id="night"><h2>Утро: как прошла ночь</h2><p class="note">Перепиши цифры с часов или браслета. Достаточно одного сна.</p>
+      <label class="btn ai-img" hidden>Взять со скриншота<input type="file" id="night-photo" accept="image/*"></label>
+      <div class="f2"><label>Сон, часов<input id="n-sleep" inputmode="decimal" placeholder="7,5 или 7:30"></label><label>Оценка сна, 0–100<input id="n-score" inputmode="numeric"></label><label>HRV, мс<input id="n-hrv" inputmode="numeric"></label><label>Пульс покоя<input id="n-rhr" inputmode="numeric"></label><label>Восстановление, %<input id="n-rec" inputmode="numeric" placeholder="если даёт браслет"></label><label>Отбой и подъём<input id="n-bed" placeholder="23:40–07:10"></label></div>
+      <button class="btn main">Записать ночь</button></form>
+    <form novalidate class="card" id="measure"><h2>Замер тела</h2><p class="note">InBody, умные весы или просто вес. Раз в 2–4 недели достаточно.</p>
+      <label class="btn ai-img" hidden>Взять с листа InBody<input type="file" id="body-photo" accept="image/*"></label>
+      <div class="f2"><label>Дата<input id="b-date" type="date"></label><label>Вес, кг<input id="b-w" inputmode="decimal"></label><label>Жир, %<input id="b-f" inputmode="decimal"></label><label>Мышцы, кг<input id="b-m" inputmode="decimal"></label></div>
+      <button class="btn main">Записать замер</button><div id="body-list"></div></form>
+  </div>
+  <article class="card"><h2>Анализы</h2><p class="note">То, что вне нормы, соберётся в список вопросов к врачу. Диагнозы здесь не ставятся.</p>
+    <label class="btn ai-img" hidden>Взять с фото бланка<input type="file" id="lab-photo" accept="image/*"></label>
+    <div id="lab-list"></div>
+    <form novalidate id="lab" class="labform"><input id="l-name" placeholder="Показатель, например ферритин" aria-label="Показатель"><input id="l-val" inputmode="decimal" placeholder="Значение" aria-label="Значение"><input id="l-unit" placeholder="Единицы" aria-label="Единицы"><input id="l-lo" inputmode="decimal" placeholder="Норма от" aria-label="Норма от"><input id="l-hi" inputmode="decimal" placeholder="Норма до" aria-label="Норма до"><button class="btn">Добавить</button></form></article>
+</section>
+
+<section id="v-food" class="view" hidden>
+  <header class="top"><div><h1>Питание</h1><p id="food-sub"></p></div></header>
+  <div class="two foodgrid">
+    <article class="card">
+      <h2>Еда сегодня</h2>
+      <div class="foodtop"><div id="f-ring"></div><div id="f-mac" class="mac"></div></div>
+      <div class="ai" hidden><label for="f-text">Что было</label><textarea id="f-text" rows="3" placeholder="Омлет из трёх яиц и тост с авокадо"></textarea>
+        <div class="row"><button class="btn main" id="f-ask">Посчитать и записать</button><label class="btn ai-img" hidden>Фото еды<input type="file" id="f-photo" accept="image/*"></label></div>
+        <p class="note">Калории по описанию и фото считает Claude, это оценка.</p></div>
+      <div id="f-list"></div>
+      <details id="f-manual"><summary>Ввести числа вручную</summary><form novalidate id="f-form" class="f2"><label class="wide">Название<input id="m-name"></label><label>Калории<input id="m-kcal" inputmode="numeric"></label><label>Белки, г<input id="m-p" inputmode="decimal"></label><label>Жиры, г<input id="m-f" inputmode="decimal"></label><label>Углеводы, г<input id="m-c" inputmode="decimal"></label><button class="btn main wide">Записать</button></form></details>
+    </article>
+    <div class="col">
+      <article class="card water wide" id="f-water"><i class="level" id="f-level"></i><h2>Вода</h2><p class="big" id="f-wnum"></p><div class="row wbtn"><button data-water="250">+250 мл</button><button data-water="500">+500 мл</button><button data-water="-250">−250 мл</button></div></article>
+      <article class="card"><h2>БАДы сегодня</h2><div id="supp-list"></div>
+        <details id="supp-add"><summary>Добавить БАД</summary><form novalidate id="supp-form" class="f2"><label>Название<input id="s-name" placeholder="Магний"></label><label>Доза<input id="s-dose" placeholder="2 капсулы"></label><label>Время<input id="s-t1" type="time"></label><label>Ещё раз<input id="s-t2" type="time"></label><button class="btn main wide">Добавить</button></form></details></article>
+      <form novalidate class="card" id="goals"><h2>Цели на день</h2><div class="f2"><label>Калории<input id="g-kcal" inputmode="numeric"></label><label>Белки, г<input id="g-p" inputmode="numeric"></label><label>Жиры, г<input id="g-f" inputmode="numeric"></label><label>Углеводы, г<input id="g-c" inputmode="numeric"></label><label>Вода, л<input id="g-water" inputmode="decimal"></label><label>Шаги<input id="g-steps" inputmode="numeric"></label></div><button class="btn">Сохранить цели</button></form>
+    </div>
+  </div>
+</section>
+
+<section id="v-profile" class="view" hidden>
+  <header class="top"><div><h1>Профиль</h1><p id="store-note"></p></div></header>
+  <div class="five" id="known"></div>
+  <div class="two even">
+    <form novalidate class="card" id="me"><h2>О тебе</h2><div class="f2"><label>Пол для расчёта<select id="p-sex"><option value="m">Мужской</option><option value="f">Женский</option></select></label><label>Возраст<input id="p-age" inputmode="numeric"></label><label>Рост, см<input id="p-h" inputmode="decimal"></label><label>Сон, цель в часах<input id="p-sleep" inputmode="decimal"></label><label>Цель по жиру, %<input id="p-gfat" inputmode="decimal"></label><label>Цель по мышцам, кг<input id="p-gmus" inputmode="decimal"></label><label class="wide">Ограничения для тренировок<input id="p-care" placeholder="Например: поясница, без осевой нагрузки"></label></div>
+      <h3 class="mt">Что беречь</h3><p class="note">Эти мышцы на аватаре станут красными.</p><div class="tags" id="care-tags"></div>
+      <button class="btn main">Сохранить</button></form>
+    <div class="col">
+      <form novalidate class="card" id="sched"><h2>Дни тренировок</h2><div class="days" id="sched-days"></div><button class="btn">Сохранить расписание</button></form>
+      <form novalidate class="card" id="streakf"><h2>Счётчик без привычки</h2><div class="f2"><label>Дней без…<input id="k-name" placeholder="сахара"></label><label>С какого дня<input id="k-since" type="date"></label></div><button class="btn">Сохранить счётчик</button></form>
+      <article class="card"><h2>Свои задания</h2><div id="hab-list"></div><form novalidate id="hab" class="inline"><input id="hab-in" placeholder="10 минут на улице до полудня" aria-label="Новое задание"><button class="btn">Добавить</button></form></article>
+      <article class="card"><h2>Данные</h2><div class="row"><button class="btn" id="copy-all">Скопировать все данные</button><button class="btn" id="demo-on2">Показать пример</button></div></article>
+    </div>
+  </div>
+</section>
+
+<footer>3D-модель тела: <a href="https://github.com/MervinR07/open-anatomy-3d">open-anatomy-3d</a> и abussola-med-models, адаптировано из BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; широчайшие мышцы достроены, модель упрощена. Приложение помогает вести записи и не заменяет врача.</footer>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="avatar.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
